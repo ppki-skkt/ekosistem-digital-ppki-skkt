@@ -5826,7 +5826,10 @@ function populateRPHTemplateDropdowns() {
           const fallback = isBI ? (RPH_TEMPLATES["Bahasa Inggeris"] || base) : base;
 
           const subjTemplate = Object.entries(RPH_TEMPLATES).find(([k]) => norm(k) === subjNorm)?.[1] || fallback;
-          const mergeList = (sheetArr, fallbackArr) => unique([...sheetArr, ...(fallbackArr || [])]);
+          const mergeList = (sheetArr, fallbackArr) => {
+  const cleanSheet = unique(sheetArr);
+  return cleanSheet.length > 0 ? cleanSheet : unique(fallbackArr || []);
+};
 
           const mapFields = [
             ["rphTemaSelect", mergeList(matchedRows.map(r => r.tema), subjTemplate.tema), "-- Pilih Templat Tema --"],
