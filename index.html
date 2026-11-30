@@ -5790,24 +5790,42 @@ function populateRPHTemplateDropdowns() {
       const kelas = (document.getElementById("rphClass")?.value || "").trim().toLowerCase();
 
       if (SHEET_RPT_ROWS.length > 0 && subj) {
-        const matchedRows = SHEET_RPT_ROWS.filter(row => {
-          const s = row.subjek.toLowerCase();
-          const subjMatch = s.includes(subj) || subj.includes(s) ||
-            ((subj.includes("inggeris") || subj.includes("english")) && s.includes("inggeris"));
-          if (!subjMatch) return false;
-          const t = row.tahun.toLowerCase();
-          const yearNum = (kelas.match(/[1-6]/) || [])[0];
-          if (yearNum && t.includes("tahun") && !t.includes(yearNum)) return false;
-          return true;
+        // 1. Tapis mengikut Subjek dahulu secara fleksibel (buang ruang berlebihan & kes huruf)
+        const norm = (str) => String(str || "").toLowerCase().replace(/\s+/g, " ").trim();
+        const subjNorm = norm(subj);
+
+        const subjectRows = SHEET_RPT_ROWS.filter(row => {
+          const s = norm(row.subjek);
+          if (!s) return false;
+          return s === subjNorm || s.includes(subjNorm) || subjNorm.includes(s) ||
+            ((subjNorm.includes("inggeris") || subjNorm.includes("english")) && s.includes("inggeris"));
         });
 
+        // 2. Tapis mengikut Tahun jika lajur Tahun wujud & sepadan; jika tiada yang sepadan, papar semua baris subjek tersebut
+        const yearNum = (kelas.match(/[1-6]/) || [])[0];
+        let matchedRows = subjectRows;
+        if (yearNum && subjectRows.length > 0) {
+          const yearFiltered = subjectRows.filter(row => {
+            const t = norm(row.tahun);
+            if (!t) return true; // Benarkan jika lajur Tahun dibiarkan kosong
+            // Sokong format seperti "Tahun 2", "2", "Tahun 1/2/3", "Tahun 1-3"
+            if (t.includes("1-3") || t.includes("1/2/3")) return ["1", "2", "3"].includes(yearNum);
+            if (t.includes("4-6") || t.includes("4/5/6")) return ["4", "5", "6"].includes(yearNum);
+            const rowNums = t.match(/[1-6]/g);
+            return !rowNums || rowNums.includes(yearNum);
+          });
+          if (yearFiltered.length > 0) {
+            matchedRows = yearFiltered;
+          }
+        }
+
         if (matchedRows.length > 0) {
-          const unique = arr => [...new Set(arr.filter(Boolean))];
+          const unique = arr => [...new Set(arr.map(v => String(v || "").trim()).filter(Boolean))];
           const base = RPH_TEMPLATES.default;
-          const isBI = subj.includes("inggeris") || subj.includes("english");
+          const isBI = subjNorm.includes("inggeris") || subjNorm.includes("english");
           const fallback = isBI ? (RPH_TEMPLATES["Bahasa Inggeris"] || base) : base;
 
-          const subjTemplate = Object.entries(RPH_TEMPLATES).find(([k]) => k.toLowerCase() === subj)?.[1] || fallback;
+          const subjTemplate = Object.entries(RPH_TEMPLATES).find(([k]) => norm(k) === subjNorm)?.[1] || fallback;
           const mergeList = (sheetArr, fallbackArr) => unique([...sheetArr, ...(fallbackArr || [])]);
 
           const mapFields = [
@@ -5823,15 +5841,21 @@ function populateRPHTemplateDropdowns() {
           mapFields.forEach(([id, list, placeholder]) => {
             const el = document.getElementById(id);
             if (!el) return;
-            const cacheKey = "SHEET::" + subj + "::" + kelas + "::" + list.length;
+            const cacheKey = "SHEET::" + subjNorm + "::" + kelas + "::" + list.length;
             if (el.dataset.lastSubject === cacheKey && el.options.length > 1) return;
             el.dataset.lastSubject = cacheKey;
             el.innerHTML = `<option value="">${placeholder}</option>` + list.map((item, idx) => {
-              const shortLabel = item.replace(/\n/g, " ").slice(0, 62) + (item.length > 62 ? "..." : "");
+              const cleanLabel = item.replace(/\n/g, " ");
+              const shortLabel = cleanLabel.slice(0, 85) + (cleanLabel.length > 85 ? "..." : "");
               return `<option value="${idx}">${escapeHtml(shortLabel)}</option>`;
             }).join("");
             el.dataset.items = JSON.stringify(list);
           });
+          return;
+        }
+      }
+      _origPopulateRPHTemplateDropdowns();
+    };
           return;
         }
       }
