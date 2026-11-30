@@ -5811,7 +5811,7 @@ function populateRPHTemplateDropdowns() {
 
     async function loadRPTFromGoogleSheets() {
       try {
-        const baseUrl = "https://script.google.com/macros/s/AKfycbxUqcVrQYzJTaKrb994VJeODhpdDfV5ZNmmmEaSppwzj7PdyWGrXPuLdRRZHzImh6Qh/exec";
+        const baseUrl = "https://script.google.com/macros/s/AKfycbxbp39KRzR6rGH9AwraZhNmlMwy6f1xoMGwrUkzPSWNVIlDjR1IkNi9VRUnp6Fe5v_5/exec";
         const res = await fetch(baseUrl + "?action=getRPT");
         const json = await res.json();
         if (json && json.success && Array.isArray(json.rpt) && json.rpt.length > 0) {
