@@ -5682,36 +5682,69 @@ renderDashboardHome();
     };
 function populateRPHTemplateDropdowns() {
       const subj = (document.getElementById("rphSubject")?.value || "").trim().toLowerCase();
+      const kelas = (document.getElementById("rphClass")?.value || "").trim().toLowerCase();
+      const norm = (str) => String(str || "").toLowerCase().replace(/\s+/g, " ").trim();
+      const subjNorm = norm(subj);
+
       let specific = {};
-      if (subj.includes("inggeris") || subj.includes("english")) {
+      if (subjNorm.includes("inggeris") || subjNorm.includes("english")) {
         specific = RPH_TEMPLATES["Bahasa Inggeris"] || {};
       } else {
         const matchedKey = Object.keys(RPH_TEMPLATES).find(
-          k => k !== "default" && subj.includes(k.toLowerCase())
+          k => k !== "default" && subjNorm.includes(norm(k))
         );
         specific = matchedKey ? RPH_TEMPLATES[matchedKey] : {};
       }
       const base = RPH_TEMPLATES.default;
 
-      // Jangan isi tema/SK/SP statik BM — biar diisi secara eksklusif oleh data RPT Google Sheets
+      let sheetTema = [], sheetSK = [], sheetSP = [], sheetObj = [], sheetBBM = [];
+      if (typeof SHEET_RPT_ROWS !== "undefined" && SHEET_RPT_ROWS.length > 0 && subjNorm) {
+        const subjectRows = SHEET_RPT_ROWS.filter(row => {
+          const s = norm(row.subjek);
+          if (!s) return false;
+          return s === subjNorm || s.includes(subjNorm) || subjNorm.includes(s) ||
+            ((subjNorm.includes("inggeris") || subjNorm.includes("english")) && s.includes("inggeris"));
+        });
+
+        const yearNum = (kelas.match(/[1-6]/) || [])[0];
+        let matchedRows = subjectRows;
+        if (yearNum && subjectRows.length > 0) {
+          const exactYearRows = subjectRows.filter(row => {
+            const t = norm(row.tahun);
+            if (!t) return false;
+            const rowNums = t.match(/[1-6]/g) || [];
+            return rowNums.includes(yearNum);
+          });
+          if (exactYearRows.length > 0) matchedRows = exactYearRows;
+        }
+
+        const unique = arr => [...new Set(arr.map(v => String(v || "").trim()).filter(Boolean))];
+        sheetTema = unique(matchedRows.map(r => r.tema));
+        sheetSK = unique(matchedRows.map(r => r.sk));
+        sheetSP = unique(matchedRows.map(r => r.sp));
+        sheetObj = unique(matchedRows.map(r => r.objektif));
+        sheetBBM = unique(matchedRows.map(r => r.bbm));
+      }
+
       const mapFields = [
-        ["rphTemaSelect", specific.tema || [], "-- Pilih Templat Tema --"],
-        ["rphSKSelect", specific.sk || [], "-- Pilih SK --"],
-        ["rphSPSelect", specific.sp || [], "-- Pilih SP --"],
-        ["rphObjectiveSelect", specific.objective || base.objective, "-- Pilih Templat Objektif --"],
+        ["rphTemaSelect", sheetTema.length > 0 ? sheetTema : (specific.tema || []), "-- Pilih Templat Tema --"],
+        ["rphSKSelect", sheetSK.length > 0 ? sheetSK : (specific.sk || []), "-- Pilih SK --"],
+        ["rphSPSelect", sheetSP.length > 0 ? sheetSP : (specific.sp || []), "-- Pilih SP --"],
+        ["rphObjectiveSelect", sheetObj.length > 0 ? sheetObj : (specific.objective || base.objective), "-- Pilih Templat Objektif --"],
         ["rphActivitiesSelect", specific.activities || base.activities, "-- Pilih Templat Aktiviti --"],
-        ["rphBBMSelect", specific.bbm || base.bbm, "-- Pilih Gabungan BBM/Terapi --"],
+        ["rphBBMSelect", sheetBBM.length > 0 ? sheetBBM : (specific.bbm || base.bbm), "-- Pilih Gabungan BBM/Terapi --"],
         ["rphReflectionSelect", specific.reflection || base.reflection, "-- Pilih Templat Refleksi --"]
       ];
 
       mapFields.forEach(([id, list, placeholder]) => {
         const el = document.getElementById(id);
         if (!el) return;
-        const currentSubject = subj;
-        if (el.dataset.lastSubject === currentSubject && el.dataset.items) return;
-        el.dataset.lastSubject = currentSubject;
+        const cacheKey = `${subjNorm}::${kelas}::${list.length}`;
+        if (el.dataset.lastSubject === cacheKey && el.options.length > 1) return;
+        el.dataset.lastSubject = cacheKey;
         el.innerHTML = `<option value="">${placeholder}</option>` + list.map((item, idx) => {
-          const shortLabel = item.replace(/\n/g, " ").slice(0, 58) + (item.length > 58 ? "..." : "");
+          const cleanLabel = item.replace(/\n/g, " ");
+          const shortLabel = cleanLabel.slice(0, 85) + (cleanLabel.length > 85 ? "..." : "");
           return `<option value="${idx}">${escapeHtml(shortLabel)}</option>`;
         }).join("");
         el.dataset.items = JSON.stringify(list);
@@ -5784,81 +5817,7 @@ function populateRPHTemplateDropdowns() {
         console.warn("RPT Google Sheets belum dimuatkan:", err);
       }
     }
-    const _origPopulateRPHTemplateDropdowns = populateRPHTemplateDropdowns;
-    populateRPHTemplateDropdowns = function() {
-      const subj = (document.getElementById("rphSubject")?.value || "").trim().toLowerCase();
-      const kelas = (document.getElementById("rphClass")?.value || "").trim().toLowerCase();
-
-      if (SHEET_RPT_ROWS.length > 0 && subj) {
-        // 1. Tapis mengikut Subjek dahulu secara fleksibel (buang ruang berlebihan & kes huruf)
-        const norm = (str) => String(str || "").toLowerCase().replace(/\s+/g, " ").trim();
-        const subjNorm = norm(subj);
-
-        const subjectRows = SHEET_RPT_ROWS.filter(row => {
-          const s = norm(row.subjek);
-          if (!s) return false;
-          return s === subjNorm || s.includes(subjNorm) || subjNorm.includes(s) ||
-            ((subjNorm.includes("inggeris") || subjNorm.includes("english")) && s.includes("inggeris"));
-        });
-
-        // 2. Tapis mengikut Tahun jika lajur Tahun wujud & sepadan; jika tiada yang sepadan, papar semua baris subjek tersebut
-        const yearNum = (kelas.match(/[1-6]/) || [])[0];
-        let matchedRows = subjectRows;
-        if (yearNum && subjectRows.length > 0) {
-          const yearFiltered = subjectRows.filter(row => {
-            const t = norm(row.tahun);
-            if (!t) return true; // Benarkan jika lajur Tahun dibiarkan kosong
-            // Sokong format seperti "Tahun 2", "2", "Tahun 1/2/3", "Tahun 1-3"
-            if (t.includes("1-3") || t.includes("1/2/3")) return ["1", "2", "3"].includes(yearNum);
-            if (t.includes("4-6") || t.includes("4/5/6")) return ["4", "5", "6"].includes(yearNum);
-            const rowNums = t.match(/[1-6]/g);
-            return !rowNums || rowNums.includes(yearNum);
-          });
-          if (yearFiltered.length > 0) {
-            matchedRows = yearFiltered;
-          }
-        }
-
-        if (matchedRows.length > 0) {
-          const unique = arr => [...new Set(arr.map(v => String(v || "").trim()).filter(Boolean))];
-          const base = RPH_TEMPLATES.default;
-          const isBI = subjNorm.includes("inggeris") || subjNorm.includes("english");
-          const fallback = isBI ? (RPH_TEMPLATES["Bahasa Inggeris"] || base) : base;
-
-          const subjTemplate = Object.entries(RPH_TEMPLATES).find(([k]) => norm(k) === subjNorm)?.[1] || fallback;
-          const mergeList = (sheetArr, fallbackArr) => {
-  const cleanSheet = unique(sheetArr);
-  return cleanSheet.length > 0 ? cleanSheet : unique(fallbackArr || []);
-};
-
-          const mapFields = [
-            ["rphTemaSelect", mergeList(matchedRows.map(r => r.tema), subjTemplate.tema), "-- Pilih Templat Tema --"],
-            ["rphSKSelect", mergeList(matchedRows.map(r => r.sk), subjTemplate.sk), "-- Pilih SK --"],
-            ["rphSPSelect", mergeList(matchedRows.map(r => r.sp), subjTemplate.sp), "-- Pilih SP --"],
-            ["rphObjectiveSelect", mergeList(matchedRows.map(r => r.objektif), subjTemplate.objective), "-- Pilih Templat Objektif --"],
-            ["rphActivitiesSelect", subjTemplate.activities, "-- Pilih Templat Aktiviti --"],
-            ["rphBBMSelect", mergeList(matchedRows.map(r => r.bbm), subjTemplate.bbm), "-- Pilih Gabungan BBM/Terapi --"],
-            ["rphReflectionSelect", subjTemplate.reflection, "-- Pilih Templat Refleksi --"]
-          ];
-
-          mapFields.forEach(([id, list, placeholder]) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            const cacheKey = "SHEET::" + subjNorm + "::" + kelas + "::" + list.length;
-            if (el.dataset.lastSubject === cacheKey && el.options.length > 1) return;
-            el.dataset.lastSubject = cacheKey;
-            el.innerHTML = `<option value="">${placeholder}</option>` + list.map((item, idx) => {
-              const cleanLabel = item.replace(/\n/g, " ");
-              const shortLabel = cleanLabel.slice(0, 85) + (cleanLabel.length > 85 ? "..." : "");
-              return `<option value="${idx}">${escapeHtml(shortLabel)}</option>`;
-            }).join("");
-            el.dataset.items = JSON.stringify(list);
-          });
-          return;
-        }
-      }
-      _origPopulateRPHTemplateDropdowns();
-    };
+    
 function updateSmartActivityTemplates() {
       const spText = (document.getElementById("rphSP")?.value || "").trim();
       const temaText = (document.getElementById("rphTema")?.value || "").trim();
