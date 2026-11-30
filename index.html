@@ -5719,11 +5719,18 @@ function populateRPHTemplateDropdowns() {
         }
 
         const unique = arr => [...new Set(arr.map(v => String(v || "").trim()).filter(Boolean))];
-        sheetTema = unique(matchedRows.map(r => r.tema));
-        sheetSK = unique(matchedRows.map(r => r.sk));
-        sheetSP = unique(matchedRows.map(r => r.sp));
-        sheetObj = unique(matchedRows.map(r => r.objektif));
-        sheetBBM = unique(matchedRows.map(r => r.bbm));
+        const withYear = (arr, field) => unique(arr.map(r => {
+          const val = String(r[field] || "").trim();
+          if (!val) return "";
+          const thn = String(r.tahun || "").trim();
+          return (!yearNum && thn) ? `[${thn}] ${val}` : val;
+        }));
+
+        sheetTema = withYear(matchedRows, "tema");
+        sheetSK = withYear(matchedRows, "sk");
+        sheetSP = withYear(matchedRows, "sp");
+        sheetObj = withYear(matchedRows, "objektif");
+        sheetBBM = withYear(matchedRows, "bbm");
       }
 
       const mapFields = [
