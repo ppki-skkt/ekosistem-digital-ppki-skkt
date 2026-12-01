@@ -5746,8 +5746,28 @@ renderDashboardHome();
     }
 
 
-    const RPH_API_URL = "https://script.google.com/macros/s/AKfycbzA8NgRef2Aw0hrrS_3ZOQ56YDDlu5dRQEP4n35ukOcBJ1FNqWGTK0-KDrAGKZugWn0/exec";
-    function callRPHApi(params){return new Promise((resolve,reject)=>{const cb="rphJsonp_"+Date.now()+"_"+Math.floor(Math.random()*100000);const script=document.createElement("script");const query=new URLSearchParams({...params,callback:cb});const timer=setTimeout(()=>{cleanup();reject(new Error("Sambungan API RPH mengambil masa terlalu lama."));},20000);function cleanup(){clearTimeout(timer);delete window[cb];script.remove();}window[cb]=result=>{cleanup();if(result&&result.success)resolve(result);else reject(new Error(result?.message||"API RPH tidak berjaya."));};script.onerror=()=>{cleanup();reject(new Error("Tidak dapat menghubungi API RPH."));};script.src=RPH_API_URL+"?"+query.toString();document.head.appendChild(script);});}
+    const RPH_API_URL = (typeof DEFAULT_WEB_APP_URL !== "undefined" && DEFAULT_WEB_APP_URL)
+      ? DEFAULT_WEB_APP_URL
+      : "https://script.google.com/macros/s/AKfycbxbp39KRzR6rGH9AwraZhNmLMw2V_kB37q7i-6m_m7V87E7lF3z-jH1Z7m2O725m1_H/exec";
+
+    async function callRPHApi(params) {
+      const action = String(params?.action || "").toLowerCase();
+      if (action === "list" || action === "config" || action === "getrpt") {
+        const qs = new URLSearchParams(params).toString();
+        const res = await fetch(`${RPH_API_URL}?${qs}`);
+        const json = await res.json();
+        if (!json || json.success === false) throw new Error(json?.message || "API RPH tidak berjaya.");
+        return json;
+      }
+      const res = await fetch(RPH_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(params)
+      });
+      const json = await res.json();
+      if (!json || json.success === false) throw new Error(json?.message || "API RPH tidak berjaya.");
+      return json;
+    }
     function mapRPHFromApi(row){return {id:String(row.id||""),week:String(row.minggu||""),date:String(row.tarikh||""),className:String(row.kelas||""),subject:String(row.mataPelajaran||""),duration:String(row.masa||""),sk:String(row.standardKandungan||""),sp:String(row.standardPembelajaran||""),objective:String(row.objektifPembelajaran||""),activities:String(row.aktiviti||""),bbm:String(row.bbm||""),reflection:String(row.refleksi||""),teacher:String(row.namaGuru||""),year:String(row.tahunKurikulum||""),student:String(row.namaMBPK||""),activityHigh:String(row.aktivitiTinggi||""),activityMid:String(row.aktivitiSederhana||""),activityLow:String(row.aktivitiRendah||""),bbmHigh:String(row.bbmTinggi||""),bbmMid:String(row.bbmSederhana||""),bbmLow:String(row.bbmRendah||""),assessHigh:String(row.pentaksiranTinggi||""),assessMid:String(row.pentaksiranSederhana||""),assessLow:String(row.pentaksiranRendah||""),tema:String(row.temaPdP||"")};}
     async function loadRPHFromCloud(showMessage=false){try{const result=await callRPHApi({action:"list"});appState.teaching.rph=(result.data||[]).map(mapRPHFromApi);renderTeaching();if(showMessage)showToast("Rekod RPH berjaya dimuatkan dari pangkalan data bersama.","☁️");return true;}catch(error){if(showMessage)showToast(error.message,"⚠️");return false;}}
     let rphReferenceData={students:[],profiles:[],subjects:[]};
@@ -6149,7 +6169,19 @@ renderDashboardHome();
         `Set Induksi (5 minit):\n- Guru menjalankan permainan teka-teki / padanan kad kilat berkaitan "${d.tajuk}" untuk merangsang fokus dan minat murid.\n- Guru memperkenalkan tajuk "${d.tajuk}" serta menerangkan sasaran aktiviti hari ini iaitu "${d.spUtama}".\n\nLangkah 1 – Tunjuk Cara & Perbincangan Kumpulan (15 minit):\n- Guru mempamerkan contoh hasil kerja yang lengkap dan menerangkan kriteria kejayaan bagi "${d.spUtama}"${spTambahanText}.\n- Guru menunjukkan cara menggunakan ${d.bahanMaujud} dengan betul serta membimbing murid mengenal pasti kesilapan lazim yang perlu dielakkan.\n\nLangkah 2 – Penghasilan / Amali Terbeza (30 minit) [Sasaran Objektif: ${d.objUtama}]:\n• Kumpulan Tinggi: Menghasilkan tugasan "${d.objUtama}" dengan kemas dan teratur, seterusnya menerangkan semula langkah kerja kepada guru.\n• Kumpulan Sederhana: Melaksanakan tugasan "${d.spUtama}" dengan merujuk contoh model di hadapan kelas dan bimbingan berkala daripada guru.\n• Kumpulan Bimbingan: Melakukan langkah pertama dan kedua bagi "${d.spUtama}" secara berperingkat dengan bimbingan rapat guru dan PPM.\n\nPenutup (10 minit):\n- Pameran mini hasil kerja murid di meja masing-masing ("Gallery Walk" ringkas) dan sesi penghargaan rakan sebaya.\n- Guru membuat kesimpulan isi pelajaran "${d.tajuk}" dan mengingatkan murid tentang amalan baik yang dipelajari.`
       ];
     }
+function syncDifferentiatedTierBoxes(activityText) {
+      const text = String(activityText || "");
+      const highMatch = text.match(/•\s*(?:Kumpulan Tinggi|High Functioning)\s*:\s*([^\n]+)/i);
+      const midMatch = text.match(/•\s*(?:Kumpulan Sederhana|Moderate Functioning)\s*:\s*([^\n]+)/i);
+      const lowMatch = text.match(/•\s*(?:Kumpulan Bimbingan|Guided Group)\s*:\s*([^\n]+)/i);
 
+      const elHigh = document.getElementById("rphActivityHigh");
+      const elMid = document.getElementById("rphActivityMid");
+      const elLow = document.getElementById("rphActivityLow");
+      if (elHigh && highMatch) elHigh.value = highMatch[1].trim();
+      if (elMid && midMatch) elMid.value = midMatch[1].trim();
+      if (elLow && lowMatch) elLow.value = lowMatch[1].trim();
+    }
     let smartActivityCycleIdx = 0;
     function generateSpecificRPHActivity() {
       const list = buildContextAwareActivities();
