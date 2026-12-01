@@ -6729,13 +6729,13 @@ Pulangkan jawapan dalam format JSON SAHAJA (tanpa markdown) dengan kunci berikut
   </table>
   <div class="section-title">Perincian Pengajaran &amp; Pembelajaran (PdPc)</div>
   <table>
-    <tr><th>1. Tema / Tajuk PdP</th><td>${nl2br(x.tema)}</td></tr>
-    <tr><th>2. Standard Kandungan (SK)</th><td>${nl2br(x.sk)}</td></tr>
-    <tr><th>3. Standard Pembelajaran (SP)</th><td>${nl2br(x.sp)}</td></tr>
-    <tr><th>4. Objektif Pembelajaran</th><td>${nl2br(x.objective)}</td></tr>
-    <tr><th>5. Aktiviti PdPc Terbeza</th><td>${nl2br(x.activities)}</td></tr>
-    <tr><th>6. BBM / Terapi / EMK / Nilai</th><td>${nl2br(x.bbm)}</td></tr>
-    <tr><th>7. Refleksi / Impak PdP</th><td>${nl2br(x.reflection)}</td></tr>
+    <tr><th>1. Tema / Tajuk PdP</th><td>${nl2br(x.tema || x.temaPdp || x.theme || "")}</td></tr>
+      <tr><th>2. Standard Kandungan (SK)</th><td>${nl2br(x.sk || x.standardKandungan || "")}</td></tr>
+      <tr><th>3. Standard Pembelajaran (SP)</th><td>${nl2br(x.sp || x.standardPembelajaran || "")}</td></tr>
+      <tr><th>4. Objektif Pembelajaran</th><td>${nl2br(x.objective || x.objektif || x.objektifPembelajaran || "")}</td></tr>
+      <tr><th>5. Aktiviti PdPc Terbeza</th><td>${nl2br(x.activities || x.aktiviti || "")}</td></tr>
+      <tr><th>6. BBM / Terapi / EMK / Nilai</th><td>${nl2br(x.bbm || "")}</td></tr>
+      <tr><th>7. Refleksi / Impak PdP</th><td>${nl2br(x.reflection || x.refleksi || "")}</td></tr>
   </table>
   <div class="sign-grid">
     <div class="sign-box">Disediakan oleh:<br><br><strong>${escapeHtml(x.teacher || "Guru Mata Pelajaran")}</strong><br>Guru Pendidikan Khas</div>
