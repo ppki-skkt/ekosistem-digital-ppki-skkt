@@ -1454,14 +1454,7 @@
               </div>
 
               <textarea id="rphBBM" rows="2" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm" placeholder="Contoh: Kad bergambar, bahan maujud, LCD • Terapi Pertuturan • EMK: TMK • KBAT: Mengaplikasi • PAK-21: Komunikasi"></textarea>
-              <details class="rounded-xl border border-slate-200 bg-slate-50 p-3">
-                <summary class="cursor-pointer text-xs font-bold text-slate-700">Perincian BBM mengikut tahap (pilihan)</summary>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
-                  <div><label class="block text-xs font-bold text-emerald-800 mb-1">BBM — Tinggi</label><textarea id="rphBBMHigh" rows="2" class="w-full border border-emerald-200 rounded-lg p-2 text-sm" placeholder="Bahan tahap tinggi"></textarea></div>
-                  <div><label class="block text-xs font-bold text-amber-800 mb-1">BBM — Sederhana</label><textarea id="rphBBMMid" rows="2" class="w-full border border-amber-200 rounded-lg p-2 text-sm" placeholder="Bahan tahap sederhana"></textarea></div>
-                  <div><label class="block text-xs font-bold text-rose-800 mb-1">BBM — Bimbingan</label><textarea id="rphBBMLow" rows="2" class="w-full border border-rose-200 rounded-lg p-2 text-sm" placeholder="Bahan tahap bimbingan"></textarea></div>
-                </div>
-              </details>
+              
             </div>
 
             <!-- 7. REFLEKSI / IMPAK PDP (PENGIRA AUTOMATIK MURID) -->
@@ -6315,7 +6308,7 @@ else loadRPTFromGoogleSheets();
         }
       }
 
-      rphStudentStages = {};
+      if (!rphStudentStages || typeof rphStudentStages !== "object") rphStudentStages = {};
       onRPHSubjectChange();
     }
 
