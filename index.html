@@ -6212,7 +6212,7 @@ else loadRPTFromGoogleSheets();
       const cls = document.getElementById("rphClass")?.value || "";
       const classObj = (appState.classes || []).find(x => String(x.nama || "") === cls);
       const teacher = document.getElementById("rphTeacher");
-      if (teacher && classObj?.guruKelas) teacher.value = classObj.guruKelas;
+      if (teacher && !teacher.value && classObj?.guruKelas) teacher.value = classObj.guruKelas;
       const yearEl = document.getElementById("rphYear");
       const match = cls.match(/^(\d+)/);
       const yrNum = match ? Number(match[1]) : 0;
