@@ -1341,9 +1341,9 @@
               <input id="rphTema" class="w-full border border-slate-300 rounded-xl px-3 py-3 text-sm" placeholder="Contoh: Kebersihan Diri — Menggosok Gigi dengan Betul">
             </div>
 
-            <!-- 2. SK & 3. SP -->
+            <!-- 2. SK & 3. SP (DENGAN PILIHAN CHECKBOX RPT_KSSRPK) -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <label class="text-sm font-extrabold text-slate-800">2. STANDARD KANDUNGAN (SK)</label>
                   <div class="flex flex-wrap items-center gap-1.5">
@@ -1353,10 +1353,11 @@
                     <button type="button" id="btnAiSK" onclick="generateRPHWithAI('sk')" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1.5 text-xs font-bold">✨ Jana AI</button>
                   </div>
                 </div>
-                <textarea id="rphSK" rows="2" class="w-full border border-slate-300 rounded-xl px-3 py-3 text-sm bg-white" placeholder="Masukkan standard kandungan daripada DSKP"></textarea>
+                <div id="rphSKChecklist" class="hidden rounded-xl border border-indigo-200 bg-white p-2.5 max-h-40 overflow-y-auto space-y-1.5"></div>
+                <textarea id="rphSK" rows="3" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white" placeholder="Tandakan kotak semak SK di atas atau taip secara manual..."></textarea>
               </div>
 
-              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <label class="text-sm font-extrabold text-slate-800">3. STANDARD PEMBELAJARAN (SP)</label>
                   <div class="flex flex-wrap items-center gap-1.5">
@@ -1366,14 +1367,15 @@
                     <button type="button" id="btnAiSP" onclick="generateRPHWithAI('sp')" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1.5 text-xs font-bold">✨ Jana AI</button>
                   </div>
                 </div>
-                <textarea id="rphSP" rows="2" class="w-full border border-slate-300 rounded-xl px-3 py-3 text-sm bg-white" placeholder="Masukkan standard pembelajaran daripada DSKP"></textarea>
+                <div id="rphSPChecklist" class="hidden rounded-xl border border-indigo-200 bg-white p-2.5 max-h-40 overflow-y-auto space-y-1.5"></div>
+                <textarea id="rphSP" rows="3" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white" placeholder="Tandakan satu atau lebih SP di atas atau taip secara manual..."></textarea>
               </div>
             </div>
 
             <!-- 4. OBJEKTIF PEMBELAJARAN -->
             <div class="rounded-2xl border border-slate-200 p-4 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <label class="text-sm font-extrabold text-slate-800">4. OBJEKTIF PEMBELAJARAN (OB) — TERBEZA & BOLEH DIUKUR</label>
+                <label class="text-sm font-extrabold text-slate-800">4. OBJEKTIF PEMBELAJARAN (OB) — TERBEZA &amp; BOLEH DIUKUR</label>
                 <div class="flex flex-wrap items-center gap-2">
                   <select id="rphObjectiveSelect" onchange="applyRPHTemplate('objective', this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white max-w-[240px]">
                     <option value="">-- Pilih Templat Objektif --</option>
@@ -1406,10 +1408,10 @@
               </details>
             </div>
 
-            <!-- 6. BBM / ELEMEN TERAPI / EMK / NILAI MURNI -->
-            <div class="rounded-2xl border border-slate-200 p-4 space-y-2">
+            <!-- 6. BBM / ELEMEN TERAPI / EMK / KBAT / PAK-21 -->
+            <div class="rounded-2xl border border-slate-200 p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <label class="text-sm font-extrabold text-slate-800">6. BBM / ELEMEN TERAPI / EMK / NILAI MURNI</label>
+                <label class="text-sm font-extrabold text-slate-800">6. BBM / ELEMEN TERAPI / EMK / KBAT / PAK-21</label>
                 <div class="flex flex-wrap items-center gap-2">
                   <select id="rphBBMSelect" onchange="applyRPHTemplate('bbm', this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white max-w-[240px]">
                     <option value="">-- Pilih Gabungan BBM/Terapi --</option>
@@ -1417,7 +1419,41 @@
                   <button type="button" id="btnAiBBM" onclick="generateRPHWithAI('bbm')" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 text-xs font-bold">✨ Jana AI</button>
                 </div>
               </div>
-              <input id="rphBBM" class="w-full border border-slate-300 rounded-xl px-3 py-3 text-sm" placeholder="Contoh: Kad bergambar, bahan maujud, LCD • Terapi Pertuturan • EMK: TMK • Nilai: Kerjasama dan Kebersihan">
+
+              <!-- BUTANG PILL / CHIP PANTAS (EMK, KBAT, PAK-21) -->
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold text-indigo-900 mr-1">EMK:</span>
+                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Bahasa')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Bahasa</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Nilai Murni')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Nilai Murni</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Sains & Teknologi')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Sains &amp; Teknologi</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Kreativiti & Inovasi')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Kreativiti &amp; Inovasi</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'TMK')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">TMK</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Keusahawanan')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Keusahawanan</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Kelestarian Alam Sekitar')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Kelestarian Alam</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold text-emerald-900 mr-1">KBAT:</span>
+                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Mengingat')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Mengingat</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Memahami')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Memahami</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Mengaplikasi')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Mengaplikasi</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Menganalisis')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Menganalisis</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Menilai')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Menilai</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Mencipta')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Mencipta</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold text-amber-900 mr-1">PAK-21:</span>
+                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Komunikasi')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Komunikasi</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Kolaboratif')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Kolaboratif</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Pemikiran Kritis')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Pemikiran Kritis</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Kreativiti')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Kreativiti</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Gallery Walk')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Gallery Walk</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Think-Pair-Share')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Think-Pair-Share</button>
+                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Role Play / Main Peranan')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Main Peranan</button>
+                </div>
+              </div>
+
+              <textarea id="rphBBM" rows="2" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm" placeholder="Contoh: Kad bergambar, bahan maujud, LCD • Terapi Pertuturan • EMK: TMK • KBAT: Mengaplikasi • PAK-21: Komunikasi"></textarea>
               <details class="rounded-xl border border-slate-200 bg-slate-50 p-3">
                 <summary class="cursor-pointer text-xs font-bold text-slate-700">Perincian BBM mengikut tahap (pilihan)</summary>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
@@ -1428,8 +1464,8 @@
               </details>
             </div>
 
-            <!-- 7. REFLEKSI / IMPAK PDP -->
-            <div class="rounded-2xl border border-slate-200 p-4 space-y-2">
+            <!-- 7. REFLEKSI / IMPAK PDP (PENGIRA AUTOMATIK MURID) -->
+            <div class="rounded-2xl border border-slate-200 p-4 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label class="text-sm font-extrabold text-slate-800">7. REFLEKSI / IMPAK PDP (BILANGAN MURID MENGUASAI)</label>
                 <div class="flex flex-wrap items-center gap-2">
@@ -1439,18 +1475,130 @@
                   <button type="button" id="btnAiReflection" onclick="generateRPHWithAI('reflection')" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 text-xs font-bold">✨ Jana AI</button>
                 </div>
               </div>
-              <textarea id="rphReflection" rows="3" class="w-full border border-slate-300 rounded-xl px-3 py-3 text-sm" placeholder="Contoh: 5/6 orang murid mencapai objektif pembelajaran dengan bimbingan minimum. 1 orang murid diberi latihan pengukuhan."></textarea>
+
+              <!-- BAR PENGIRA REFLEKSI PANTAS -->
+              <div class="flex flex-wrap items-center gap-2 rounded-xl bg-indigo-50/70 border border-indigo-200 px-3 py-2 text-xs">
+                <span class="font-extrabold text-indigo-950">🧮 Pengira Refleksi:</span>
+                <span class="text-slate-700">Murid menguasai:</span>
+                <input type="number" id="rphMasteredCount" min="0" max="50" placeholder="0" oninput="autoGenerateRPHReflection()" class="w-16 px-2 py-1 rounded-lg border border-indigo-300 bg-white text-center font-extrabold text-indigo-950">
+                <span class="font-bold text-slate-700">/ <span id="rphTotalClassStudents">0</span> orang murid</span>
+                <button type="button" onclick="autoGenerateRPHReflection(true)" class="ml-auto rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white px-2.5 py-1 text-[11px] font-bold">Masukkan Ayat Refleksi</button>
+              </div>
+
+              <textarea id="rphReflection" rows="3" class="w-full border border-slate-300 rounded-xl px-3 py-3 text-sm" placeholder="Contoh: ___ / 14 murid mencapai objektif pembelajaran dengan bimbingan minimum."></textarea>
             </div>
 
-         <div class="flex flex-wrap gap-2 pt-1">
+            <div class="flex flex-wrap gap-2 pt-1">
               <button onclick="saveRPH()" class="rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold px-5 py-2.5 text-sm">💾 Simpan RPH</button>
-              <button type="button" onclick="previewCurrentRPH()" class="rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 text-sm">👁️ Pratonton RPH</button>
+              <button type="button" onclick="renderInlineRPHPreview(true)" class="rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 text-sm">👁️ Pratonton Rasmi &amp; PDF</button>
+              <button type="button" onclick="previewCurrentRPH()" class="rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 font-bold px-4 py-2.5 text-sm">🪟 Buka Tab Cetakan</button>
               <button onclick="resetRPHForm()" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold">Kosongkan</button>
               <button onclick="printRPHList()" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold">🖨️ Cetak senarai</button>
             </div>   
           </div>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <!-- PANEL PRATONTON JADUAL RPH RASMI & CETAK / PDF BERSIH -->
+        <div id="rphOfficialPreviewPanel" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="no-print p-4 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">📄 Pratonton Jadual RPH Rasmi PPKI</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Paparan ini dikemas kini secara langsung dan sedia untuk dicetak atau disimpan sebagai PDF bersih.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="renderInlineRPHPreview(false)" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold px-3.5 py-2 text-xs">🔄 Segarkan Pratonton</button>
+              <button type="button" onclick="printOfficialRPHClean()" class="rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold px-4 py-2 text-xs shadow">🖨️ Cetak / Simpan PDF Bersih</button>
+            </div>
+          </div>
+
+          <div id="printableOfficialRPHSheet" class="p-5 sm:p-8 bg-white text-slate-900 space-y-4">
+            <div class="flex items-center gap-3.5 border-b-2 border-slate-900 pb-3">
+              <img id="previewRPHSchoolLogo" src="" alt="Logo Sekolah" class="hidden h-14 w-auto object-contain">
+              <div>
+                <h2 class="text-sm sm:text-base font-black uppercase tracking-wide text-slate-900">Rancangan Pengajaran Harian (RPH) — Program Pendidikan Khas Integrasi</h2>
+                <p class="text-xs font-semibold text-slate-600">SK Kesang Tua, 77000 Jasin, Melaka • KSSR Pendidikan Khas (Semakan)</p>
+              </div>
+            </div>
+
+            <table class="w-full border-collapse border border-slate-800 text-xs">
+              <tbody>
+                <tr>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2 text-left font-bold w-1/5">Minggu / Tarikh</th>
+                  <td id="pvRphWeekDate" class="border border-slate-800 px-3 py-2 w-3/10">-</td>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2 text-left font-bold w-1/5">Masa / Slot</th>
+                  <td id="pvRphDuration" class="border border-slate-800 px-3 py-2 w-3/10">-</td>
+                </tr>
+                <tr>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2 text-left font-bold">Kelas PPKI</th>
+                  <td id="pvRphClass" class="border border-slate-800 px-3 py-2 font-bold">-</td>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2 text-left font-bold">Mata Pelajaran</th>
+                  <td id="pvRphSubject" class="border border-slate-800 px-3 py-2 font-bold">-</td>
+                </tr>
+                <tr>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2 text-left font-bold">Nama Guru</th>
+                  <td id="pvRphTeacher" colspan="3" class="border border-slate-800 px-3 py-2 font-bold uppercase">-</td>
+                </tr>
+                <tr>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2 text-left font-bold">Murid &amp; Tahap</th>
+                  <td id="pvRphStudents" colspan="3" class="border border-slate-800 px-3 py-2 leading-relaxed">-</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table class="w-full border-collapse border border-slate-800 text-xs">
+              <thead>
+                <tr>
+                  <th colspan="2" class="border border-slate-800 bg-slate-900 text-white px-3 py-2 text-left font-extrabold uppercase tracking-wider">Perincian Pengajaran &amp; Pembelajaran (PdPc)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2.5 text-left font-bold w-1/4 align-top">1. Tema / Tajuk PdP</th>
+                  <td id="pvRphTema" class="border border-slate-800 px-3 py-2.5 whitespace-pre-line align-top">-</td>
+                </tr>
+                <tr>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2.5 text-left font-bold align-top">2. Standard Kandungan (SK)</th>
+                  <td id="pvRphSK" class="border border-slate-800 px-3 py-2.5 whitespace-pre-line align-top">-</td>
+                </tr>
+                <tr>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2.5 text-left font-bold align-top">3. Standard Pembelajaran (SP)</th>
+                  <td id="pvRphSP" class="border border-slate-800 px-3 py-2.5 whitespace-pre-line align-top">-</td>
+                </tr>
+                <tr>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2.5 text-left font-bold align-top">4. Objektif Pembelajaran</th>
+                  <td id="pvRphObjective" class="border border-slate-800 px-3 py-2.5 whitespace-pre-line align-top">-</td>
+                </tr>
+                <tr>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2.5 text-left font-bold align-top">5. Aktiviti PdPc Terbeza</th>
+                  <td id="pvRphActivities" class="border border-slate-800 px-3 py-2.5 whitespace-pre-line align-top">-</td>
+                </tr>
+                <tr>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2.5 text-left font-bold align-top">6. BBM / Terapi / EMK / KBAT / PAK-21</th>
+                  <td id="pvRphBBM" class="border border-slate-800 px-3 py-2.5 whitespace-pre-line align-top">-</td>
+                </tr>
+                <tr>
+                  <th class="border border-slate-800 bg-slate-100 px-3 py-2.5 text-left font-bold align-top">7. Refleksi / Impak PdP</th>
+                  <td id="pvRphReflection" class="border border-slate-800 px-3 py-2.5 whitespace-pre-line align-top">-</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="grid grid-cols-2 gap-12 pt-8 text-xs">
+              <div class="border-t border-slate-800 pt-2">
+                <p>Disediakan oleh:</p>
+                <p id="pvRphSignTeacher" class="font-extrabold uppercase mt-6">Guru Mata Pelajaran</p>
+                <p class="text-slate-600">Guru Pendidikan Khas, SK Kesang Tua</p>
+              </div>
+              <div class="border-t border-slate-800 pt-2">
+                <p>Disemak oleh:</p>
+                <p class="font-extrabold uppercase mt-6">Pentadbir / GPK Pendidikan Khas</p>
+                <p class="text-slate-600">SK Kesang Tua, Jasin, Melaka</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"><div><h3 class="font-extrabold text-slate-900">📚 Rekod RPH Tersimpan</h3><p class="text-xs text-slate-500 mt-1">Cari dan tapis mengikut minggu atau kelas.</p></div><div class="flex gap-2"><select id="rphFilterWeek" onchange="renderTeaching()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs"><option value="">Semua minggu</option></select><select id="rphFilterClass" onchange="renderTeaching()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs"><option value="">Semua kelas</option></select></div></div>
           <div class="overflow-x-auto"><table class="w-full text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="p-3">Minggu</th><th class="p-3">Tarikh</th><th class="p-3">Kelas</th><th class="p-3">Mata pelajaran</th><th class="p-3">Guru</th><th class="p-3 text-right">Tindakan</th></tr></thead><tbody id="rphTableBody" class="divide-y divide-slate-100 text-sm"></tbody></table></div>
         </div>
@@ -5680,7 +5828,144 @@ renderDashboardHome();
     sp: []
   }
     };
-function populateRPHTemplateDropdowns() {
+// ==========================================
+    // NAIK TARAF RPH: CHECKBOX SK/SP, CHIP EMK/KBAT/PAK21, PENGIRA REFLEKSI & PRATONTON PDF BERSIH
+    // ==========================================
+    function splitRPTItems(rawList) {
+      const items = [];
+      (rawList || []).forEach(entry => {
+        String(entry || "")
+          .split(/\s*\|\s*|\r?\n+/)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .forEach(part => {
+            if (!items.includes(part)) items.push(part);
+          });
+      });
+      return items;
+    }
+
+    function renderRPTChecklist(containerId, textareaId, rawList, labelPrefix) {
+      const box = document.getElementById(containerId);
+      const ta = document.getElementById(textareaId);
+      if (!box || !ta) return;
+
+      const items = splitRPTItems(rawList);
+      if (!items.length) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      const currentLines = ta.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      box.classList.remove("hidden");
+      box.innerHTML = `<div class="text-[11px] font-extrabold text-indigo-900 mb-1">☑️ Tanda ${labelPrefix} dari RPT_KSSRPK (${items.length} pilihan):</div>` +
+        items.map((item, idx) => {
+          const checked = currentLines.includes(item) ? "checked" : "";
+          return `
+            <label class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-indigo-50/70 cursor-pointer text-xs text-slate-800">
+              <input type="checkbox" ${checked} data-rpt-text="${escapeHtml(item)}"
+                onchange="syncRPTCheckboxToTextarea('${containerId}', '${textareaId}')"
+                class="mt-0.5 rounded border-slate-300 text-indigo-700 focus:ring-indigo-500">
+              <span class="leading-snug">${escapeHtml(item)}</span>
+            </label>`;
+        }).join("");
+    }
+
+    function syncRPTCheckboxToTextarea(containerId, textareaId) {
+      const box = document.getElementById(containerId);
+      const ta = document.getElementById(textareaId);
+      if (!box || !ta) return;
+
+      const allBoxItems = Array.from(box.querySelectorAll("input[type='checkbox']")).map(cb => cb.getAttribute("data-rpt-text") || "");
+      const checkedItems = Array.from(box.querySelectorAll("input[type='checkbox']:checked")).map(cb => cb.getAttribute("data-rpt-text") || "");
+
+      // Kekalkan sebarang teks manual guru yang bukan dari senarai checkbox
+      const manualLines = ta.value.split(/\r?\n/).map(s => s.trim()).filter(line => line && !allBoxItems.includes(line));
+      ta.value = [...checkedItems, ...manualLines].join("\n");
+
+      if (textareaId === "rphSP" && typeof updateSmartActivityTemplates === "function") {
+        updateSmartActivityTemplates();
+      }
+      renderInlineRPHPreview(false);
+    }
+
+    function toggleRPHChip(btn, category, label) {
+      const ta = document.getElementById("rphBBM");
+      if (!ta) return;
+      const tagText = `${category}: ${label}`;
+      const isSelected = btn.classList.contains("bg-indigo-900");
+
+      if (isSelected) {
+        btn.classList.remove("bg-indigo-900", "text-white", "border-indigo-900");
+        btn.classList.add("bg-white", "text-slate-700", "border-slate-300");
+        const parts = ta.value.split(/\s*•\s*/).map(s => s.trim()).filter(s => s && s !== tagText);
+        ta.value = parts.join(" • ");
+      } else {
+        btn.classList.remove("bg-white", "text-slate-700", "border-slate-300");
+        btn.classList.add("bg-indigo-900", "text-white", "border-indigo-900");
+        const parts = ta.value.split(/\s*•\s*/).map(s => s.trim()).filter(Boolean);
+        if (!parts.includes(tagText)) parts.push(tagText);
+        ta.value = parts.join(" • ");
+      }
+      renderInlineRPHPreview(false);
+    }
+
+    function autoGenerateRPHReflection(forceInsert = false) {
+      const cls = document.getElementById("rphClass")?.value || "";
+      const students = typeof getRPHStudentsForClass === "function" ? getRPHStudentsForClass(cls) : [];
+      const total = students.length;
+      const totalEl = document.getElementById("rphTotalClassStudents");
+      if (totalEl) totalEl.textContent = String(total);
+
+      const masteredInput = document.getElementById("rphMasteredCount");
+      const refTa = document.getElementById("rphReflection");
+      if (!refTa) return;
+
+      const rawMastered = masteredInput ? masteredInput.value.trim() : "";
+      const mCount = rawMastered !== "" ? Math.max(0, Math.min(total || 99, Number(rawMastered))) : null;
+      const numText = mCount !== null ? String(mCount) : "___";
+      const denText = total > 0 ? String(total) : "___";
+      const remCount = (mCount !== null && total > 0) ? Math.max(0, total - mCount) : null;
+
+      let sentence = `${numText} / ${denText} murid mencapai objektif pembelajaran pada hari ini dan diberi aktiviti pengayaan.`;
+      if (remCount !== null && remCount > 0) {
+        sentence += ` ${remCount} orang murid memerlukan bimbingan berterusan pada sesi PdP akan datang.`;
+      } else if (remCount === null) {
+        sentence += ` ___ orang murid memerlukan bimbingan berterusan pada sesi PdP akan datang.`;
+      }
+
+      if (forceInsert || rawMastered !== "") {
+        refTa.value = sentence;
+        renderInlineRPHPreview(false);
+      }
+    }
+
+    function matchSubjectLoosely(sheetSubj, selectedSubj) {
+      const clean = s => String(s || "").toLowerCase()
+        .replace(/\(.*?\)/g, " ")
+        .replace(/\basas\b/g, " ")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const rawA = String(sheetSubj || "").toLowerCase().trim();
+      const rawB = String(selectedSubj || "").toLowerCase().trim();
+      if (!rawA || !rawB) return false;
+      if (rawA === rawB || rawA.includes(rawB) || rawB.includes(rawA)) return true;
+      if ((rawB.includes("inggeris") || rawB.includes("english")) && (rawA.includes("inggeris") || rawA.includes("english"))) return true;
+
+      // Padanan khusus Kemahiran Hidup (Masakan / Jahitan / Pertanian / Penternakan)
+      if (rawB.includes("masakan") && rawA.includes("masakan")) return true;
+      if (rawB.includes("jahitan") && rawA.includes("jahitan")) return true;
+      if (rawB.includes("pertanian") && rawA.includes("pertanian")) return true;
+      if (rawB.includes("penternakan") && rawA.includes("penternakan")) return true;
+
+      const cA = clean(rawA);
+      const cB = clean(rawB);
+      return Boolean(cA && cB && (cA === cB || cA.includes(cB) || cB.includes(cA)));
+    }
+
+    function populateRPHTemplateDropdowns() {
       const subj = (document.getElementById("rphSubject")?.value || "").trim().toLowerCase();
       const kelas = (document.getElementById("rphClass")?.value || "").trim().toLowerCase();
       const norm = (str) => String(str || "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -5699,19 +5984,14 @@ function populateRPHTemplateDropdowns() {
 
       let sheetTema = [], sheetSK = [], sheetSP = [], sheetObj = [], sheetBBM = [];
       if (typeof SHEET_RPT_ROWS !== "undefined" && SHEET_RPT_ROWS.length > 0 && subjNorm) {
-        const subjectRows = SHEET_RPT_ROWS.filter(row => {
-          const s = norm(row.subjek);
-          if (!s) return false;
-          return s === subjNorm || s.includes(subjNorm) || subjNorm.includes(s) ||
-            ((subjNorm.includes("inggeris") || subjNorm.includes("english")) && s.includes("inggeris"));
-        });
+        const subjectRows = SHEET_RPT_ROWS.filter(row => matchSubjectLoosely(row.subjek, subjNorm));
 
         const yearNum = (kelas.match(/[1-6]/) || [])[0];
         let matchedRows = subjectRows;
         if (yearNum && subjectRows.length > 0) {
           const exactYearRows = subjectRows.filter(row => {
             const t = norm(row.tahun);
-            if (!t) return false;
+            if (!t) return true; // Jika lajur tahun dikosongkan, paparkan untuk semua tahun
             const rowNums = t.match(/[1-6]/g) || [];
             return rowNums.includes(yearNum);
           });
@@ -5727,11 +6007,15 @@ function populateRPHTemplateDropdowns() {
         }));
 
         sheetTema = withYear(matchedRows, "tema");
-        sheetSK = withYear(matchedRows, "sk");
-        sheetSP = withYear(matchedRows, "sp");
+        sheetSK = splitRPTItems(matchedRows.map(r => r.sk));
+        sheetSP = splitRPTItems(matchedRows.map(r => r.sp));
         sheetObj = withYear(matchedRows, "objektif");
         sheetBBM = withYear(matchedRows, "bbm");
       }
+
+      // Jana kotak semak (Checkbox) SK & SP dari RPT_KSSRPK
+      renderRPTChecklist("rphSKChecklist", "rphSK", sheetSK, "Standard Kandungan (SK)");
+      renderRPTChecklist("rphSPChecklist", "rphSP", sheetSP, "Standard Pembelajaran (SP)");
 
       const mapFields = [
         ["rphTemaSelect", sheetTema.length > 0 ? sheetTema : (specific.tema || []), "-- Pilih Templat Tema --"],
@@ -5746,9 +6030,6 @@ function populateRPHTemplateDropdowns() {
       mapFields.forEach(([id, list, placeholder]) => {
         const el = document.getElementById(id);
         if (!el) return;
-        const cacheKey = `${subjNorm}::${kelas}::${list.length}`;
-        if (el.dataset.lastSubject === cacheKey && el.options.length > 1) return;
-        el.dataset.lastSubject = cacheKey;
         el.innerHTML = `<option value="">${placeholder}</option>` + list.map((item, idx) => {
           const cleanLabel = item.replace(/\n/g, " ");
           const shortLabel = cleanLabel.slice(0, 85) + (cleanLabel.length > 85 ? "..." : "");
@@ -5757,6 +6038,7 @@ function populateRPHTemplateDropdowns() {
         el.dataset.items = JSON.stringify(list);
       });
     }
+
     function applyRPHTemplate(fieldKey, idxStr) {
       if (idxStr === "") return;
       const selectMap = {
@@ -5778,126 +6060,30 @@ function populateRPHTemplateDropdowns() {
         if (val) {
           targetEl.value = val;
           showToast("Templat berjaya dimasukkan. Anda boleh menyunting teks ini.", "✅");
+          renderInlineRPHPreview(false);
         }
       } catch (e) {}
       selEl.value = "";
     }
 
-    // Segarkan dropdown templat secara automatik apabila subjek berubah ATAU semasa dropdown diklik
-    (function initRPHTemplateAutoSync() {
-      const bind = () => {
-        const subjEl = document.getElementById("rphSubject");
-        if (subjEl && !subjEl.dataset.rphSyncBound) {
-          subjEl.dataset.rphSyncBound = "1";
-          ["change", "input", "blur"].forEach(ev => subjEl.addEventListener(ev, populateRPHTemplateDropdowns));
-        }
-        ["rphTemaSelect", "rphSKSelect", "rphSPSelect", "rphObjectiveSelect", "rphActivitiesSelect", "rphBBMSelect", "rphReflectionSelect"].forEach(id => {
-          const sel = document.getElementById(id);
-          if (sel && !sel.dataset.rphFocusBound) {
-            sel.dataset.rphFocusBound = "1";
-            ["mousedown", "focus"].forEach(ev => sel.addEventListener(ev, populateRPHTemplateDropdowns));
-          }
-        });
-        populateRPHTemplateDropdowns();
-      };
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", bind);
-      } else {
-        bind();
-      }
-    })();
-    // Tarik RPT_KSSRPK dari Google Sheets & gabungkan ke RPH_TEMPLATES secara dinamik
     let SHEET_RPT_ROWS = [];
 
     async function loadRPTFromGoogleSheets() {
       try {
-        const baseUrl = "https://script.google.com/macros/s/AKfycbxbp39KRzR6rGH9AwraZhNmlMwy6f1xoMGwrUkzPSWNVIlDjR1IkNi9VRUnp6Fe5v_5/exec";
+        const baseUrl = typeof DEFAULT_WEB_APP_URL !== "undefined"
+          ? DEFAULT_WEB_APP_URL
+          : "https://script.google.com/macros/s/AKfycbxbp39KRzR6rGH9AwraZhNmlMwy6f1xoMGwrUkzPSWNVIlDjR1IkNi9VRUnp6Fe5v_5/exec";
         const res = await fetch(baseUrl + "?action=getRPT");
         const json = await res.json();
         if (json && json.success && Array.isArray(json.rpt) && json.rpt.length > 0) {
           SHEET_RPT_ROWS = json.rpt;
-          document.querySelectorAll("#rphTemaSelect,#rphSKSelect,#rphSPSelect,#rphObjectiveSelect,#rphBBMSelect")
-            .forEach(el => { delete el.dataset.lastSubject; });
+          window._sheetRPTRows = json.rpt;
+          onRPHClassChange();
           populateRPHTemplateDropdowns();
         }
       } catch (err) {
         console.warn("RPT Google Sheets belum dimuatkan:", err);
       }
-    }
-    
-function updateSmartActivityTemplates() {
-      const spText = (document.getElementById("rphSP")?.value || "").trim();
-      const temaText = (document.getElementById("rphTema")?.value || "").trim();
-      const actSelect = document.getElementById("rphActivitiesSelect");
-      if (!actSelect || !spText) return;
-
-      // Bersihkan nombor kod di depan SP (contoh: "1.2.1 Mengecam..." -> "mengecam...")
-      const cleanSP = spText.replace(/^\d+(\.\d+)*\s*/, "").replace(/\.$/, "");
-      const fokus = cleanSP.charAt(0).toLowerCase() + cleanSP.slice(1);
-      const tajuk = temaText || cleanSP;
-      const subjNow = (document.getElementById("rphSubject")?.value || "").toLowerCase();
-      const isEnglish = subjNow.includes("inggeris") || subjNow.includes("english");
-
-      const smartList = isEnglish ? [
-        `Set Induction (5 mins):\n- Teacher displays realia / picture cards related to "${tajuk}" and asks simple warm-up questions to engage pupils.\n\nStep 1 — Presentation & Demonstration (15 mins):\n- Teacher models how to ${cleanSP} step-by-step using picture cards and flashcards.\n\nStep 2 — Differentiated PdPc Activities (30 mins):\n- High Group: Pupils complete the task to ${cleanSP} independently.\n- Moderate Group: Pupils complete the matching/practice task with minimal teacher prompts.\n- Low Group: Pupils participate in hands-on sensory/motor guidance with teacher and PPM assistance.\n\nClosure (10 mins):\n- Teacher recaps the lesson, praises pupils' efforts, and conducts a quick oral review.`,
-        `Set Induction (5 mins):\n- Pupils watch a short video / listen to audio related to "${tajuk}" and guess the lesson activity.\n\nStep 1 — Guided Group Exploration (15 mins):\n- Pupils imitate and practise "${cleanSP}" in small groups using interactive learning aids.\n\nStep 2 — Station / Hands-On Practice (30 mins):\n- High Group: Completes enrichment worksheets with minimal supervision.\n- Moderate Group: Matches words/pictures with guided prompting.\n- Low Group: Participates in tactile/motor reinforcement activities with full support.\n\nClosure (10 mins):\n- Singing/chanting recap related to the topic and positive reinforcement.`
-      ] : [
-        `Set Induksi (5 minit):\n- Guru mempamerkan bahan maujud / kad bergambar berkaitan "${tajuk}" dan bersoal jawab secara ringkas untuk menarik perhatian murid.\n\nLangkah 1 — Penerangan & Tunjuk Cara (15 minit):\n- Guru menerangkan serta menunjukkan cara ${cleanSP} secara berperingkat menggunakan bahan maujud dan kad imbasan.\n\nLangkah 2 — Aktiviti PdPc Terbeza (30 minit):\n- Kumpulan Tinggi: Murid melaksanakan tugasan ${cleanSP} secara berdikari.\n- Kumpulan Sederhana: Murid melengkapkan latihan dengan bimbingan minimum guru.\n- Kumpulan Rendah: Murid dibimbing secara langsung (hands-on / sensori) oleh guru dan PPM.\n\nPenutup (10 minit):\n- Guru merumuskan isi pelajaran, memberi pujian atas usaha murid, dan menjalankan soal jawab ringkas.`,
-        `Set Induksi (5 minit):\n- Murid menonton tayangan video pendek / mendengar audio berkaitan "${tajuk}" dan meneka aktiviti yang akan dipelajari.\n\nLangkah 1 — Penerokaan Kumpulan (15 minit):\n- Murid mencuba dan melatih kemahiran "${cleanSP}" secara berpasangan atau kumpulan kecil dengan bahan bantu belajar.\n\nLangkah 2 — Aktiviti Stesen & Praktikal (30 minit):\n- Kumpulan Tinggi: Menyelesaikan lembaran kerja pengayaan tanpa bantuan.\n- Kumpulan Sederhana: Memadankan gambar/perkataan dengan panduan guru.\n- Kumpulan Rendah: Menjalankan aktiviti motor halus / latih tubi berpandu bersama PPM.\n\nPenutup (10 minit):\n- Nyanyian / aktiviti pengukuhan ringkas berkaitan tajuk dan pemberian ganjaran positif.`
-      ];
-
-      actSelect.innerHTML = `<option value="">${isEnglish ? "-- Select SP Activity Template --" : "-- Pilih Templat Aktiviti Spesifik SP --"}</option>` +
-        smartList.map((item, idx) => `<option value="${idx}">${isEnglish ? (idx === 0 ? "Differentiated Activity (Realia & Therapy)" : "Station & Hands-On Activity") : (idx === 0 ? "Aktiviti PdPc Terbeza (Bahan Maujud & Terapi)" : "Aktiviti Stesen & Hands-On")}</option>`).join("");
-      actSelect.dataset.items = JSON.stringify(smartList);
-    }
-
-    const rphSPEl = document.getElementById("rphSP");
-    const rphSPSelectEl = document.getElementById("rphSPSelect");
-    if (rphSPEl) rphSPEl.addEventListener("input", updateSmartActivityTemplates);
-    if (rphSPSelectEl) rphSPSelectEl.addEventListener("change", () => setTimeout(updateSmartActivityTemplates, 50));
-    window.addEventListener("load", loadRPTFromGoogleSheets);
-    window.addEventListener("load", () => {
-  setTimeout(() => {
-    if (typeof onRPHClassChange === "function") onRPHClassChange();
-  }, 300);
-});
-    // ==========================================
-    // PENAPISAN MURID KELAS + PAI / PM
-    // ==========================================
-    function isStudentMuslim(st) {
-    const nama = String(st.nama || st.namaMurid || "").toUpperCase();
-    if (/\b(A\/L|A\/P|S\/O|D\/O)\b/.test(nama)) return false;
-    const agama = String(st.agama || st.religion || "").toLowerCase().trim();
-    if (agama) {
-      if (agama.includes("bukan") || agama.includes("non") || agama.includes("hindu") || agama.includes("buddha") || agama.includes("kristian") || agama.includes("sikh") || agama.includes("lain")) return false;
-      if (agama.includes("islam")) return true;
-    }
-    const kaum = String(st.kaum || st.bangsa || st.race || "").toLowerCase().trim();
-    if (kaum) {
-      if (kaum.includes("india") || kaum.includes("cina") || kaum.includes("siam") || kaum.includes("bukan")) return false;
-      if (kaum.includes("melayu") || kaum.includes("islam")) return true;
-    }
-    return /\b(BIN|BINTI|MUHAMMAD|MOHD|AHMAD|NUR|SITI|WAN|NIK|SYED|SHARIFAH|PUTERA|PUTERI|AIMAN|DANISH|ADAM|AISYAH|FATIMAH|ZAHRA)\b/.test(nama);
-  }
-
-    function getRPHStudentsForClass(cls) {
-      const local = (appState.students || []).filter(x => String(x.kelas || "").trim() === cls);
-      const baseList = local.length ? local : rphReferenceData.students.filter(x => String(x.kelas || "").trim() === cls).map((x, i) => ({
-        id: x.id || "API-" + i,
-        nama: x.nama || "",
-        kategori: x.kategori || "",
-        agama: x.agama || "",
-        kaum: x.kaum || ""
-      }));
-
-      const subj = (document.getElementById("rphSubject")?.value || "").toLowerCase().trim();
-      if (subj.includes("pendidikan islam") || subj === "pai") {
-        return baseList.filter(st => isStudentMuslim(st));
-      }
-      if (subj.includes("pendidikan moral") || subj === "pm") {
-        return baseList.filter(st => !isStudentMuslim(st));
-      }
-      return baseList;
     }
 
     function onRPHSubjectChange() {
@@ -5916,13 +6102,15 @@ function updateSmartActivityTemplates() {
       }
       populateRPHTemplateDropdowns();
       renderRPHStudentCards();
+      autoGenerateRPHReflection(false);
+      renderInlineRPHPreview(false);
     }
 
     function onRPHClassChange() {
       const cls = document.getElementById("rphClass")?.value || "";
       const classObj = (appState.classes || []).find(x => String(x.nama || "") === cls);
       const teacher = document.getElementById("rphTeacher");
-      if (teacher) teacher.value = classObj?.guruKelas || "";
+      if (teacher && classObj?.guruKelas) teacher.value = classObj.guruKelas;
       const yearEl = document.getElementById("rphYear");
       const match = cls.match(/^(\d+)/);
       const yrNum = match ? Number(match[1]) : 0;
@@ -5930,7 +6118,7 @@ function updateSmartActivityTemplates() {
         yearEl.value = yrNum ? ("Tahun " + yrNum) : "";
       }
 
-      // Penapisan Mata Pelajaran Mengikut Tahap Kelas PPKI
+      // Penapisan Mata Pelajaran Mengikut Tahap Kelas PPKI (Lengkap dengan semua Kemahiran Hidup)
       const subjEl = document.getElementById("rphSubject");
       if (subjEl) {
         const prevSubj = subjEl.value;
@@ -5958,10 +6146,10 @@ function updateSmartActivityTemplates() {
           "Pendidikan Jasmani dan Pendidikan Kesihatan",
           "Pendidikan Seni Visual",
           "Pendidikan Muzik",
-          "Kemahiran Hidup Asas (Masakan)",
-          "Kemahiran Hidup Asas (Jahitan)",
-          "Kemahiran Hidup Asas (Pertanian)",
-          "Kemahiran Hidup Asas (Penternakan)",
+          "Kemahiran Hidup (Masakan)",
+          "Kemahiran Hidup (Jahitan)",
+          "Kemahiran Hidup (Pertanian)",
+          "Kemahiran Hidup (Penternakan)",
           "Teknologi Maklumat dan Komunikasi (TMK)"
         ];
 
@@ -5974,26 +6162,110 @@ function updateSmartActivityTemplates() {
           list = [...new Set([...subjekTahap1, ...subjekTahap2])];
         }
 
-        // Gabungkan jika ada subjek tambahan dari RPT_KSSRPK bagi tahun tersebut
-        const sheetRows = window._sheetRPTRows || [];
+        // Gabungkan subjek dari tab RPT_KSSRPK Google Sheets tanpa menggandakan subjek yang hampir sama
+        const sheetRows = (typeof SHEET_RPT_ROWS !== "undefined" && SHEET_RPT_ROWS.length) ? SHEET_RPT_ROWS : (window._sheetRPTRows || []);
         sheetRows.forEach(r => {
           const rYr = String(r.tahun || "").replace(/\D/g, "");
           const rSub = String(r.subjek || "").trim();
-          if (rSub && (!yrNum || Number(rYr) === yrNum) && !list.includes(rSub)) {
+          const alreadyExists = list.some(existing => matchSubjectLoosely(existing, rSub));
+          if (rSub && (!yrNum || !rYr || Number(rYr) === yrNum) && !alreadyExists) {
             list.push(rSub);
           }
         });
 
         subjEl.innerHTML = `<option value="">-- Pilih Mata Pelajaran --</option>` +
           list.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
-        if (prevSubj && list.includes(prevSubj)) subjEl.value = prevSubj;
-        if (typeof onRPHSubjectChange === "function") onRPHSubjectChange();
+        if (prevSubj) {
+          const matchedPrev = list.find(s => matchSubjectLoosely(s, prevSubj));
+          if (matchedPrev) subjEl.value = matchedPrev;
+        }
       }
 
       rphStudentStages = {};
-      populateRPHTemplateDropdowns();
-      renderRPHStudentCards();
+      onRPHSubjectChange();
     }
+
+    function renderInlineRPHPreview(scrollToPreview = false) {
+      const v = id => document.getElementById(id)?.value?.trim() || "";
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || "-"; };
+
+      const logoEl = document.getElementById("previewRPHSchoolLogo");
+      if (logoEl && appState.schoolLogo) {
+        logoEl.src = appState.schoolLogo;
+        logoEl.classList.remove("hidden");
+      }
+
+      const wk = v("rphWeek");
+      const dt = v("rphDate");
+      setTxt("pvRphWeekDate", (wk ? `Minggu ${wk}` : "-") + (dt ? ` (${formatDateDMY(dt)})` : ""));
+      setTxt("pvRphDuration", v("rphDuration"));
+      setTxt("pvRphClass", v("rphClass"));
+      setTxt("pvRphSubject", v("rphSubject"));
+      setTxt("pvRphTeacher", v("rphTeacher"));
+      setTxt("pvRphSignTeacher", v("rphTeacher") || "Guru Mata Pelajaran");
+      setTxt("pvRphTema", v("rphTema"));
+      setTxt("pvRphSK", v("rphSK"));
+      setTxt("pvRphSP", v("rphSP"));
+      setTxt("pvRphObjective", v("rphObjective"));
+      setTxt("pvRphActivities", v("rphActivities"));
+      setTxt("pvRphBBM", v("rphBBM"));
+      setTxt("pvRphReflection", v("rphReflection"));
+
+      const stEl = document.getElementById("pvRphStudents");
+      if (stEl) {
+        const cls = v("rphClass");
+        const students = typeof getRPHStudentsForClass === "function" ? getRPHStudentsForClass(cls) : [];
+        if (!students.length) {
+          stEl.textContent = "-";
+        } else {
+          stEl.innerHTML = students.map((st, i) => {
+            const sid = String(st.id || st.studentId || st.nama || i);
+            const tahap = rphStudentStages[sid] || "Belum ditetapkan";
+            return `${i + 1}. ${escapeHtml(st.nama || "")} (<strong>${escapeHtml(tahap)}</strong>)`;
+          }).join(" &nbsp;•&nbsp; ");
+        }
+      }
+
+      if (scrollToPreview) {
+        document.getElementById("rphOfficialPreviewPanel")?.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function printOfficialRPHClean() {
+      renderInlineRPHPreview(false);
+      const sheet = document.getElementById("printableOfficialRPHSheet");
+      if (!sheet) return;
+      const w = window.open("", "_blank");
+      if (!w) {
+        window.print();
+        return;
+      }
+      w.document.write(`<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>RPH Rasmi PPKI - SK Kesang Tua</title>
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  @page { size: A4 portrait; margin: 12mm; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #0f172a; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+</style>
+</head>
+<body class="p-2">
+  ${sheet.innerHTML}
+  <script>
+    window.onload = function() { setTimeout(function() { window.print(); }, 450); };
+  <\/script>
+</body>
+</html>`);
+      w.document.close();
+    }
+
+    document.addEventListener("input", function(e) {
+      if (e.target && e.target.id && e.target.id.startsWith("rph")) {
+        renderInlineRPHPreview(false);
+      }
+    });
     function updateRPHStudentCounts(){
       const vals=Object.values(rphStudentStages);
       const high=vals.filter(x=>x==="Tinggi").length,mid=vals.filter(x=>x==="Sederhana").length,guide=vals.filter(x=>x==="Bimbingan").length;
