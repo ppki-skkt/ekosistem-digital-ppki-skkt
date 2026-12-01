@@ -5748,7 +5748,7 @@ renderDashboardHome();
 
     const RPH_API_URL = (typeof DEFAULT_WEB_APP_URL !== "undefined" && DEFAULT_WEB_APP_URL)
       ? DEFAULT_WEB_APP_URL
-      : "https://script.google.com/macros/s/AKfycbxbp39KRzR6rGH9AwraZhNmLMw2V_kB37q7i-6m_m7V87E7lF3z-jH1Z7m2O725m1_H/exec";
+      : "https://script.google.com/macros/s/AKfycbxbp39KRzR6rGH9AwraZhNmlMwy6f1xoMGwrUkzPSWNVIlDjR1IkNi9VRUnp6Fe5v_5/exec";
 
     async function callRPHApi(params) {
       const action = String(params?.action || "").toLowerCase();
@@ -5768,8 +5768,8 @@ renderDashboardHome();
       if (!json || json.success === false) throw new Error(json?.message || "API RPH tidak berjaya.");
       return json;
     }
-    function mapRPHFromApi(row){return {id:String(row.id||""),week:String(row.minggu||""),date:String(row.tarikh||""),className:String(row.kelas||""),subject:String(row.mataPelajaran||""),duration:String(row.masa||""),sk:String(row.standardKandungan||""),sp:String(row.standardPembelajaran||""),objective:String(row.objektifPembelajaran||""),activities:String(row.aktiviti||""),bbm:String(row.bbm||""),reflection:String(row.refleksi||""),teacher:String(row.namaGuru||""),year:String(row.tahunKurikulum||""),student:String(row.namaMBPK||""),activityHigh:String(row.aktivitiTinggi||""),activityMid:String(row.aktivitiSederhana||""),activityLow:String(row.aktivitiRendah||""),bbmHigh:String(row.bbmTinggi||""),bbmMid:String(row.bbmSederhana||""),bbmLow:String(row.bbmRendah||""),assessHigh:String(row.pentaksiranTinggi||""),assessMid:String(row.pentaksiranSederhana||""),assessLow:String(row.pentaksiranRendah||""),tema:String(row.temaPdP||"")};}
-    async function loadRPHFromCloud(showMessage=false){try{const result=await callRPHApi({action:"list"});appState.teaching.rph=(result.data||[]).map(mapRPHFromApi);renderTeaching();if(showMessage)showToast("Rekod RPH berjaya dimuatkan dari pangkalan data bersama.","☁️");return true;}catch(error){if(showMessage)showToast(error.message,"⚠️");return false;}}
+    function mapRPHFromApi(row){return {id:String(row.id||""),week:String(row.minggu||""),date:String(row.tarikh||""),className:String(row.kelas||""),subject:String(row.mataPelajaran||""),duration:String(row.masa||""),sk:String(row.standardKandungan||""),sp:String(row.standardPembelajaran||""),objective:String(row.objektifPembelajaran||""),activities:String(row.aktiviti||""),bbm:String(row.bbm||""),reflection:String(row.refleksi||""),teacher:String(row.namaGuru||""),year:String(row.tahunKurikulum||""),student:String(row.namaMBPK||""),activityHigh:String(row.aktivitiTinggi||""),activityMid:String(row.aktivitiSederhana||""),activityLow:String(row.aktivitiRendah||""),bbmHigh:String(row.bbmTinggi||""),bbmMid:String(row.bbmSederhana||""),bbmLow:String(row.bbmRendah||""),assessHigh:String(row.pentaksiranTinggi||""),assessMid:String(row.pentaksiranSederhana||""),assessLow:String(row.pentaksiranRendah||""),tema:String(row.tema||row.temaPdp||"")};}
+  async function loadRPHFromCloud(showMessage=false){try{const result=await callRPHApi({action:"list"});appState.teaching.rph=(result.data||[]).map(mapRPHFromApi);const isEditing=Boolean(document.getElementById("rphEditId")?.value||document.getElementById("rphTema")?.value?.trim()||Object.keys(rphStudentStages||{}).length);if(showMessage||!isEditing)renderTeaching();if(showMessage)showToast("Rekod RPH berjaya dimuatkan dari pangkalan data bersama.","☁️");return true;}catch(error){if(showMessage)showToast(error.message,"⚠️");return false;}}
     let rphReferenceData={students:[],profiles:[],subjects:[]};
     let rphStudentStages={};
     async function loadRPHReferenceData(){
@@ -6767,11 +6767,6 @@ Pulangkan jawapan dalam format JSON SAHAJA (tanpa markdown) dengan kunci berikut
 
     async function saveRPH(){
     ensureTeachingState();
-const clsStudents = getRPHStudentsForClass(document.getElementById("rphClass")?.value || "");
-clsStudents.forEach((st, i) => {
-  const sid = String(st.id || st.studentId || st.nama || i);
-  if (!(sid in rphStudentStages)) rphStudentStages[sid] = "Sederhana";
-});
 updateRPHStudentCounts();
 const id=document.getElementById("rphEditId").value;
 const val=id=>document.getElementById(id)?.value?.trim()||"";
