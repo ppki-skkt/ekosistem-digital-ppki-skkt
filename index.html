@@ -1411,7 +1411,7 @@
             <!-- 6. BBM / ELEMEN TERAPI / EMK / KBAT / PAK-21 -->
             <div class="rounded-2xl border border-slate-200 p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <label class="text-sm font-extrabold text-slate-800">6. BBM / ELEMEN TERAPI / EMK / KBAT / PAK-21</label>
+                <label class="text-sm font-extrabold text-slate-800">6. BAHAN BANTU MENGAJAR (BBM)</label>
                 <div class="flex flex-wrap items-center gap-2">
                   <select id="rphBBMSelect" onchange="applyRPHTemplate('bbm', this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white max-w-[240px]">
                     <option value="">-- Pilih Gabungan BBM/Terapi --</option>
@@ -1420,38 +1420,7 @@
                 </div>
               </div>
 
-              <!-- BUTANG PILL / CHIP PANTAS (EMK, KBAT, PAK-21) -->
-              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-[11px] font-extrabold text-indigo-900 mr-1">EMK:</span>
-                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Bahasa')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Bahasa</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Nilai Murni')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Nilai Murni</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Sains & Teknologi')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Sains &amp; Teknologi</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Kreativiti & Inovasi')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Kreativiti &amp; Inovasi</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'TMK')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">TMK</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Keusahawanan')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Keusahawanan</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'EMK', 'Kelestarian Alam Sekitar')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-indigo-400 transition">Kelestarian Alam</button>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-[11px] font-extrabold text-emerald-900 mr-1">KBAT:</span>
-                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Mengingat')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Mengingat</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Memahami')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Memahami</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Mengaplikasi')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Mengaplikasi</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Menganalisis')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Menganalisis</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Menilai')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Menilai</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'KBAT', 'Mencipta')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-emerald-400 transition">Mencipta</button>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-[11px] font-extrabold text-amber-900 mr-1">PAK-21:</span>
-                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Komunikasi')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Komunikasi</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Kolaboratif')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Kolaboratif</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Pemikiran Kritis')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Pemikiran Kritis</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Kreativiti')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Kreativiti</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Gallery Walk')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Gallery Walk</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Think-Pair-Share')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Think-Pair-Share</button>
-                  <button type="button" onclick="toggleRPHChip(this, 'PAK-21', 'Role Play / Main Peranan')" class="rph-chip px-2.5 py-1 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:border-amber-400 transition">Main Peranan</button>
-                </div>
-              </div>
+              
 
               <textarea id="rphBBM" rows="2" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm" placeholder="Contoh: Kad bergambar, bahan maujud, LCD • Terapi Pertuturan • EMK: TMK • KBAT: Mengaplikasi • PAK-21: Komunikasi"></textarea>
               
