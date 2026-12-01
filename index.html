@@ -6327,6 +6327,7 @@ renderDashboardHome();
       const fw=document.getElementById("rphFilterWeek").value,cl=document.getElementById("rphFilterClass").value;
       const rows=rph.filter(x=>(!fw||String(x.week)===fw)&&(!cl||x.className===cl)).sort((a,b)=>Number(a.week)-Number(b.week)||String(a.date).localeCompare(String(b.date)));
       document.getElementById("rphTableBody").innerHTML=rows.length?rows.map(x=>`<tr><td class="p-3 font-bold">Minggu ${escapeHtml(x.week)}</td><td class="p-3">${escapeHtml(formatDateDMY(x.date))}</td><td class="p-3">${escapeHtml(x.className||"-")}</td><td class="p-3">${escapeHtml(x.subject||"-")}</td><td class="p-3">${escapeHtml(x.teacher||"-")}</td><td class="p-3 text-right whitespace-nowrap"><button onclick="editRPH('${x.id}')" class="text-indigo-700 font-bold mr-3">Edit</button><button onclick="deleteRPH('${x.id}')" class="text-rose-600 font-bold">Padam</button></td></tr>`).join(""):'<tr><td colspan="6" class="p-6 text-center text-slate-400">Tiada rekod RPH untuk tapisan ini.</td></tr>';
+    if (document.getElementById("rphClass")?.value) onRPHClassChange();
     }
     function saveTeachingResource(){
       ensureTeachingState();const f=document.getElementById("resourceFile").files[0],subject=document.getElementById("resourceSubject").value.trim();
