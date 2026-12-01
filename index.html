@@ -6085,6 +6085,8 @@ renderDashboardHome();
         console.warn("RPT Google Sheets belum dimuatkan:", err);
       }
     }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadRPTFromGoogleSheets);
+else loadRPTFromGoogleSheets();
 
     function onRPHSubjectChange() {
       const subj = (document.getElementById("rphSubject")?.value || "").toLowerCase().trim();
