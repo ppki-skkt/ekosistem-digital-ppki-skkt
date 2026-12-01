@@ -5924,28 +5924,38 @@ renderDashboardHome();
     }
 
     function matchSubjectLoosely(sheetSubj, selectedSubj) {
-      const clean = s => String(s || "").toLowerCase()
-        .replace(/\(.*?\)/g, " ")
-        .replace(/\basas\b/g, " ")
-        .replace(/[^a-z0-9\s]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-      const rawA = String(sheetSubj || "").toLowerCase().trim();
-      const rawB = String(selectedSubj || "").toLowerCase().trim();
-      if (!rawA || !rawB) return false;
-      if (rawA === rawB || rawA.includes(rawB) || rawB.includes(rawA)) return true;
-      if ((rawB.includes("inggeris") || rawB.includes("english")) && (rawA.includes("inggeris") || rawA.includes("english"))) return true;
+    const clean = s => String(s || "").toLowerCase()
+      .replace(/\(.*?\)/g, " ")
+      .replace(/\basas\b/g, " ")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const rawA = String(sheetSubj || "").toLowerCase().trim();
+    const rawB = String(selectedSubj || "").toLowerCase().trim();
+    if (!rawA || !rawB) return false;
 
-      // Padanan khusus Kemahiran Hidup (Masakan / Jahitan / Pertanian / Penternakan)
-      if (rawB.includes("masakan") && rawA.includes("masakan")) return true;
-      if (rawB.includes("jahitan") && rawA.includes("jahitan")) return true;
-      if (rawB.includes("pertanian") && rawA.includes("pertanian")) return true;
-      if (rawB.includes("penternakan") && rawA.includes("penternakan")) return true;
+    // Asingkan Asas 3M Bahasa Melayu vs Matematik secara ketat
+    const isBM_A = rawA.includes("bahasa melayu") || /\bbm\b/.test(rawA);
+    const isBM_B = rawB.includes("bahasa melayu") || /\bbm\b/.test(rawB);
+    const isMT_A = rawA.includes("matematik") || /\bmt\b/.test(rawA);
+    const isMT_B = rawB.includes("matematik") || /\bmt\b/.test(rawB);
+    if (isBM_B) return isBM_A;
+    if (isMT_B) return isMT_A;
+    if (isBM_A || isMT_A) return false;
 
-      const cA = clean(rawA);
-      const cB = clean(rawB);
-      return Boolean(cA && cB && (cA === cB || cA.includes(cB) || cB.includes(cA)));
-    }
+    if (rawA === rawB || rawA.includes(rawB) || rawB.includes(rawA)) return true;
+    if ((rawB.includes("inggeris") || rawB.includes("english")) && (rawA.includes("inggeris") || rawA.includes("english"))) return true;
+
+    // Padanan khusus Kemahiran Hidup (Masakan / Jahitan / Pertanian / Penternakan)
+    if (rawB.includes("masakan") && rawA.includes("masakan")) return true;
+    if (rawB.includes("jahitan") && rawA.includes("jahitan")) return true;
+    if (rawB.includes("pertanian") && rawA.includes("pertanian")) return true;
+    if (rawB.includes("penternakan") && rawA.includes("penternakan")) return true;
+
+    const cA = clean(rawA);
+    const cB = clean(rawB);
+    return Boolean(cA && cB && (cA === cB || cA.includes(cB) || cB.includes(cA)));
+  }
 
     function populateRPHTemplateDropdowns() {
       const subj = (document.getElementById("rphSubject")?.value || "").trim().toLowerCase();
