@@ -6266,6 +6266,43 @@ renderDashboardHome();
         renderInlineRPHPreview(false);
       }
     });
+    
+function isStudentMuslim(st) {
+      const nama = String(st.nama || st.namaMurid || "").toUpperCase();
+      if (/\b(A\/L|A\/P|S\/O|D\/O)\b/.test(nama)) return false;
+      const agama = String(st.agama || st.religion || "").toLowerCase().trim();
+      if (agama) {
+        if (agama.includes("bukan") || agama.includes("non") || agama.includes("hindu") || agama.includes("buddha") || agama.includes("kristian") || agama.includes("sikh") || agama.includes("lain")) return false;
+        if (agama.includes("islam")) return true;
+      }
+      const kaum = String(st.kaum || st.bangsa || st.race || "").toLowerCase().trim();
+      if (kaum) {
+        if (kaum.includes("india") || kaum.includes("cina") || kaum.includes("siam") || kaum.includes("bukan")) return false;
+        if (kaum.includes("melayu") || kaum.includes("islam")) return true;
+      }
+      return /\b(BIN|BINTI|MUHAMMAD|MOHD|AHMAD|NUR|SITI|WAN|NIK|SYED|SHARIFAH|PUTERA|PUTERI|AIMAN|DANISH|ADAM|AISYAH|FATIMAH|ZAHRA)\b/.test(nama);
+    }
+
+    function getRPHStudentsForClass(cls) {
+      const local = (appState.students || []).filter(x => String(x.kelas || "").trim() === cls);
+      const baseList = local.length ? local : (rphReferenceData.students || []).filter(x => String(x.kelas || "").trim() === cls).map((x, i) => ({
+        id: x.id || "API-" + i,
+        nama: x.nama || "",
+        kategori: x.kategori || "",
+        agama: x.agama || "",
+        kaum: x.kaum || ""
+      }));
+
+      const subj = (document.getElementById("rphSubject")?.value || "").toLowerCase().trim();
+      if (subj.includes("pendidikan islam") || subj === "pai") {
+        return baseList.filter(st => isStudentMuslim(st));
+      }
+      if (subj.includes("pendidikan moral") || subj === "pm") {
+        return baseList.filter(st => !isStudentMuslim(st));
+      }
+      return baseList;
+    }
+    
     function updateRPHStudentCounts(){
       const vals=Object.values(rphStudentStages);
       const high=vals.filter(x=>x==="Tinggi").length,mid=vals.filter(x=>x==="Sederhana").length,guide=vals.filter(x=>x==="Bimbingan").length;
