@@ -1394,7 +1394,7 @@
                   <select id="rphActivitiesSelect" onchange="applyRPHTemplate('activities', this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white max-w-[240px]">
                     <option value="">-- Pilih Templat Aktiviti --</option>
                   </select>
-                  <button type="button" id="btnAiActivities" onclick="generateRPHWithAI('activities')" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 text-xs font-bold">✨ Jana AI</button>
+                  onclick="generateSpecificRPHActivity()"
                 </div>
               </div>
               <textarea id="rphActivities" rows="5" class="w-full border border-slate-300 rounded-xl px-3 py-3 text-sm" placeholder="Set Induksi: ...&#10;Langkah 1 (Penerangan): ...&#10;Langkah 2 (Aktiviti PdPc Terbeza — Kumpulan Tinggi / Sederhana / Bimbingan): ...&#10;Penutup: ..."></textarea>
@@ -6068,6 +6068,106 @@ renderDashboardHome();
 
     let SHEET_RPT_ROWS = [];
 
+// =========================================================================
+    // ENJIN AKTIVITI PDPC TERBEZA SPESIFIK (SET INDUKSI -> LANGKAH -> PENUTUP)
+    // =========================================================================
+    function extractSkillDetails() {
+      const subj = (document.getElementById("rphSubject")?.value || "").trim();
+      const subjLow = subj.toLowerCase();
+      const tema = (document.getElementById("rphTema")?.value || "").trim();
+      const skRaw = (document.getElementById("rphSK")?.value || "").trim();
+      const spRaw = (document.getElementById("rphSP")?.value || "").trim();
+      const objRaw = (document.getElementById("rphObjective")?.value || "").trim();
+
+      const stripCode = (line) => String(line || "")
+        .replace(/^\d+(\.\d+)*\s*[-–:.]?\s*/, "")
+        .replace(/\.$/, "")
+        .trim();
+
+      const skLines = skRaw.split(/\r?\n/).map(stripCode).filter(Boolean);
+      const spLines = spRaw.split(/\r?\n/).map(stripCode).filter(Boolean);
+      const objLines = objRaw.split(/\r?\n/).map(l =>
+        l.replace(/^Pada akhir PdP,?\s*(?:murid\s*)?(?:dapat|berupaya)\s*/i, "")
+         .replace(/^\d+[.)]\s*/, "")
+         .replace(/\.$/, "")
+         .trim()
+      ).filter(Boolean);
+
+      const tajuk = tema || skLines[0] || spLines[0] || (subj ? `Kemahiran ${subj}` : "Topik Pembelajaran");
+      const spUtama = spLines[0] || skLines[0] || tajuk;
+      const spKedua = spLines[1] || "";
+      const objUtama = objLines[0] || spUtama;
+      const objKedua = objLines[1] || objUtama;
+
+      // Tentukan bahan & kaedah spesifik mengikut bidang subjek PPKI
+      let bahanMaujud = `kad gambar, model/bahan maujud dan carta langkah berkaitan "${tajuk}"`;
+      let contohAmali = spUtama;
+      if (subjLow.includes("masakan")) {
+        bahanMaujud = `bahan mentah sebenar, alatan dapur selamat (senduk, mangkuk, sukatan) dan kad resipi bergambar "${tajuk}"`;
+        contohAmali = `menyediakan dan mempraktikkan langkah ${spUtama.toLowerCase()}`;
+      } else if (subjLow.includes("jahitan")) {
+        bahanMaujud = `kain perca, jarum tumpul/benang, gunting fabrik dan carta jahitan "${tajuk}"`;
+        contohAmali = `melakukan teknik ${spUtama.toLowerCase()}`;
+      } else if (subjLow.includes("pertanian") || subjLow.includes("penternakan")) {
+        bahanMaujud = `alatan berkebun/penjagaan sebenar, sampel bahan dan kad urutan kerja "${tajuk}"`;
+        contohAmali = `menjalankan amali ${spUtama.toLowerCase()}`;
+      } else if (subjLow.includes("matematik")) {
+        bahanMaujud = `pembilang maujud (blok/guli/wang contoh), kad nombor dan papan putih mini berkaitan "${tajuk}"`;
+        contohAmali = `menyelesaikan tugasan ${spUtama.toLowerCase()}`;
+      } else if (subjLow.includes("melayu") || subjLow.includes("3m") || subjLow.includes("komunikasi")) {
+        bahanMaujud = `kad suku kata/perkataan bergambar, bahan maujud dan buku bacaan bergred bertemakan "${tajuk}"`;
+        contohAmali = `menyebut, membaca dan menulis kemahiran ${spUtama.toLowerCase()}`;
+      } else if (subjLow.includes("islam")) {
+        bahanMaujud = `carta bacaan/pergerakan, kad huruf/doa dan audio bacaan berkaitan "${tajuk}"`;
+        contohAmali = `melafazkan dan melakonkan amali ${spUtama.toLowerCase()}`;
+      } else if (subjLow.includes("pengurusan diri")) {
+        bahanMaujud = `alatan penjagaan diri sebenar (berus, tuala, sabun/alatan harian) dan carta urutan "${tajuk}"`;
+        contohAmali = `melakukan simulasi dan amali ${spUtama.toLowerCase()}`;
+      }
+
+      return { subj, subjLow, tajuk, skLines, spLines, spUtama, spKedua, objUtama, objKedua, bahanMaujud, contohAmali };
+    }
+
+    function buildContextAwareActivities() {
+      const d = extractSkillDetails();
+      const isEnglish = d.subjLow.includes("inggeris") || d.subjLow.includes("english");
+      const spTambahanText = d.spKedua ? ` serta mengaitkannya dengan "${d.spKedua}"` : "";
+
+      if (isEnglish) {
+        return [
+          `Set Induction (5 mins):\n- Teacher displays realia and picture cards of "${d.tajuk}" inside a mystery box.\n- Teacher asks simple Wh-questions ("What is this?", "Where do we use this?") to connect pupils' prior knowledge with "${d.spUtama}".\n\nStep 1 – Explicit Modelling & Vocabulary Drilling (15 mins):\n- Teacher introduces key words and demonstrates "${d.spUtama}"${spTambahanText} step-by-step using visual flashcards and clear pronunciation.\n- Pupils repeat aloud in chorus and point to the matching visual cues on the board.\n\nStep 2 – Differentiated Practice (30 mins) [Target: ${d.objUtama}]:\n• High Functioning: Pupils independently complete "${d.objUtama}", match words/sentences without picture cues, and read their answers aloud to peers.\n• Moderate Functioning: Pupils complete "${d.spUtama}" in pairs using picture-word matching cards and guided sentence strips.\n• Guided Group: Pupils point to, trace, or match 2–3 basic items of "${d.tajuk}" with 1-to-1 hand-over-hand and verbal prompting from teacher and PPM.\n\nClosure (10 mins):\n- Pupils hold up their completed work on "${d.tajuk}", teacher conducts a quick 3-item oral check on "${d.spUtama}", and awards praise stickers.`,
+
+          `Set Induction (5 mins):\n- Teacher plays a short 1-minute action song / audio-visual clip about "${d.tajuk}" and guides pupils to mimic the actions.\n\nStep 1 – Interactive Demonstration (15 mins):\n- Teacher breaks down "${d.spUtama}" into 3 visual steps on the whiteboard and invites 2 volunteers to try with teacher guidance.\n\nStep 2 – Learning Stations (30 mins) [Target: ${d.objUtama}]:\n• High Functioning: Station A – Complete worksheet/task on "${d.objUtama}" independently and help check a friend's work.\n• Moderate Functioning: Station B – Sort and sequence picture/word cards for "${d.spUtama}" using a visual checklist.\n• Guided Group: Station C – Tactile matching and oral repetition of "${d.tajuk}" with direct support from teacher and PPM.\n\nClosure (10 mins):\n- Mini gallery walk around the stations, followed by group recap of today's key words on "${d.tajuk}".`
+        ];
+      }
+
+      return [
+        `Set Induksi (5 minit):\n- Guru mengeluarkan ${d.bahanMaujud} dari kotak misteri dan meminta murid meneka serta menamakan objek yang dilihat berkaitan "${d.tajuk}".\n- Guru bersoal jawab secara lisan (soalan mudah: "Apakah ini?", "Di manakah kita melihatnya?") bagi mengaitkan pengalaman sedia ada murid dengan kemahiran "${d.spUtama}".\n\nLangkah 1 – Penerangan & Demonstrasi Berstruktur (15 minit):\n- Guru menerangkan maksud dan kepentingan "${d.tajuk}" menggunakan carta langkah bergambar di papan putih.\n- Guru membuat tunjuk cara langkah demi langkah bagi kemahiran "${d.spUtama}"${spTambahanText} sambil menekankan aspek keselamatan dan ketertiban kerja.\n- Beberapa orang murid dipanggil ke hadapan untuk mencuba langkah asas "${d.spUtama}" dengan bimbingan lisan guru.\n\nLangkah 2 – Aktiviti PdPc Terbeza Mengikut Tahap (30 minit) [Sasaran Objektif: ${d.objUtama}]:\n• Kumpulan Tinggi: Murid melaksanakan tugasan "${d.objUtama}" secara kendiri tanpa rujukan gambar, menyemak ketepatan hasil kerja sendiri, dan membimbing rakan kumpulan.\n• Kumpulan Sederhana: Murid ${d.contohAmali} secara berpasangan berpandukan kad urutan bergambar dan senarai semak langkah dengan bimbingan minimum guru.\n• Kumpulan Bimbingan: Murid dibimbing secara individu (1-ke-1) oleh guru dan PPM untuk mengenal pasti serta melakukan 1–2 langkah asas "${d.spUtama}" menggunakan bahan maujud secara berulang.\n\nPenutup (10 minit):\n- Murid mempamerkan hasil kerja / demonstrasi ringkas "${d.spUtama}" di hadapan kelas.\n- Guru menguji kefahaman murid melalui 3 soalan lisan pantas berkaitan "${d.tajuk}", merumuskan nilai murni hari ini, dan memberikan pujian serta token ganjaran.`,
+
+        `Set Induksi (5 minit):\n- Guru menayangkan klip video pendek / simulasi situasi sebenar berkaitan "${d.tajuk}" selama 1 minit.\n- Guru membimbing murid menceritakan semula perkara yang dilihat dalam tayangan dan mengaitkannya dengan fokus hari ini iaitu "${d.spUtama}".\n\nLangkah 1 – Latih Tubi & Simulasi Terpandu (15 minit):\n- Guru memecahkan kemahiran "${d.spUtama}" kepada 3 peringkat mudah menggunakan ${d.bahanMaujud}.\n- Murid bersama-sama guru melakukan simulasi "${d.spUtama}"${spTambahanText} secara serentak sambil menyebut setiap langkah dengan jelas.\n\nLangkah 2 – Aktiviti Stesen & Amali Terbeza (30 minit) [Sasaran Objektif: ${d.objUtama}]:\n• Kumpulan Tinggi: Menyelesaikan tugasan penuh "${d.objUtama}" dan melengkapkan lembaran pengukuhan berkaitan "${d.tajuk}" secara berdikari.\n• Kumpulan Sederhana: Menyusun urutan langkah "${d.spUtama}" menggunakan kad cantuman dan melengkapkan latihan berstruktur dengan panduan guru.\n• Kumpulan Bimbingan: Menjalankan aktiviti penerokaan deria / padanan asas "${d.tajuk}" dengan bantuan fizikal dan lisan guru serta PPM.\n\nPenutup (10 minit):\n- Sesi kuiz tunjuk cepat ("Siapa Cepat Dia Dapat") bagi mengukuhkan ingatan murid tentang "${d.spUtama}".\n- Guru merumuskan pencapaian murid hari ini dan memberikan peneguhan positif kepada semua kumpulan.`,
+
+        `Set Induksi (5 minit):\n- Guru menjalankan permainan teka-teki / padanan kad kilat berkaitan "${d.tajuk}" untuk merangsang fokus dan minat murid.\n- Guru memperkenalkan tajuk "${d.tajuk}" serta menerangkan sasaran aktiviti hari ini iaitu "${d.spUtama}".\n\nLangkah 1 – Tunjuk Cara & Perbincangan Kumpulan (15 minit):\n- Guru mempamerkan contoh hasil kerja yang lengkap dan menerangkan kriteria kejayaan bagi "${d.spUtama}"${spTambahanText}.\n- Guru menunjukkan cara menggunakan ${d.bahanMaujud} dengan betul serta membimbing murid mengenal pasti kesilapan lazim yang perlu dielakkan.\n\nLangkah 2 – Penghasilan / Amali Terbeza (30 minit) [Sasaran Objektif: ${d.objUtama}]:\n• Kumpulan Tinggi: Menghasilkan tugasan "${d.objUtama}" dengan kemas dan teratur, seterusnya menerangkan semula langkah kerja kepada guru.\n• Kumpulan Sederhana: Melaksanakan tugasan "${d.spUtama}" dengan merujuk contoh model di hadapan kelas dan bimbingan berkala daripada guru.\n• Kumpulan Bimbingan: Melakukan langkah pertama dan kedua bagi "${d.spUtama}" secara berperingkat dengan bimbingan rapat guru dan PPM.\n\nPenutup (10 minit):\n- Pameran mini hasil kerja murid di meja masing-masing ("Gallery Walk" ringkas) dan sesi penghargaan rakan sebaya.\n- Guru membuat kesimpulan isi pelajaran "${d.tajuk}" dan mengingatkan murid tentang amalan baik yang dipelajari.`
+      ];
+    }
+
+    let smartActivityCycleIdx = 0;
+    function generateSpecificRPHActivity() {
+      const list = buildContextAwareActivities();
+      const actTa = document.getElementById("rphActivities");
+      const actSel = document.getElementById("rphActivitiesSelect");
+      if (!actTa || !list.length) return;
+
+      const chosen = list[smartActivityCycleIdx % list.length];
+      smartActivityCycleIdx++;
+      actTa.value = chosen;
+      if (actSel) actSel.value = String((smartActivityCycleIdx - 1) % list.length);
+      syncDifferentiatedTierBoxes(chosen);
+      if (typeof renderInlineRPHPreview === "function") renderInlineRPHPreview(false);
+      if (typeof showToast === "function") {
+        showToast(`Aktiviti PdPc terbeza (Variasi ${((smartActivityCycleIdx - 1) % list.length) + 1}) dijana mengikut SK, SP & Objektif!`, "✨");
+      }
+    }
+    
     async function loadRPTFromGoogleSheets() {
       try {
         const baseUrl = typeof DEFAULT_WEB_APP_URL !== "undefined"
