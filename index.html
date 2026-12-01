@@ -6766,10 +6766,16 @@ Pulangkan jawapan dalam format JSON SAHAJA (tanpa markdown) dengan kunci berikut
     }
 
     async function saveRPH(){
-      ensureTeachingState();
-      const id=document.getElementById("rphEditId").value;
-      const val=id=>document.getElementById(id)?.value?.trim()||"";
-      const x={id:id||"RPH-"+Date.now(),week:val("rphWeek"),date:val("rphDate"),className:val("rphClass"),year:(val("rphClass").match(/^(\d+)/)||[])[1]||"",student:val("rphStudent"),teacher:val("rphTeacher"),subject:val("rphSubject"),duration:val("rphDuration"),tema:val("rphTema"),sk:val("rphSK"),sp:val("rphSP"),objective:val("rphObjective"),activities:val("rphActivities"),bbm:val("rphBBM"),reflection:val("rphReflection"),activityHigh:val("rphActivityHigh"),activityMid:val("rphActivityMid"),activityLow:val("rphActivityLow"),bbmHigh:val("rphBBMHigh"),bbmMid:val("rphBBMMid"),bbmLow:val("rphBBMLow"),assessHigh:val("rphAssessHigh"),assessMid:val("rphAssessMid"),assessLow:val("rphAssessLow")};
+    ensureTeachingState();
+const clsStudents = getRPHStudentsForClass(document.getElementById("rphClass")?.value || "");
+clsStudents.forEach((st, i) => {
+  const sid = String(st.id || st.studentId || st.nama || i);
+  if (!(sid in rphStudentStages)) rphStudentStages[sid] = "Sederhana";
+});
+updateRPHStudentCounts();
+const id=document.getElementById("rphEditId").value;
+const val=id=>document.getElementById(id)?.value?.trim()||"";
+const x={id:id||"RPH-"+Date.now(),week:val("rphWeek"),date:val("rphDate"),className:val("rphClass"),year:(val("rphClass").match(/^(\d+)/)||[])[1]||"",student:val("rphStudent"),  
       if(!x.week||!x.date||!x.teacher||!x.className||!x.subject||!x.tema){showToast("Lengkapkan minggu, tarikh, nama guru, kelas, mata pelajaran dan tema/tajuk PdP.","⚠️");return;}
       try{
         await callRPHApi({action:"save",data:JSON.stringify({id:x.id,tarikh:x.date,minggu:x.week,tahun:new Date().getFullYear(),tahunKurikulum:x.year,kelas:x.className,namaGuru:x.teacher,namaMBPK:x.student,mataPelajaran:x.subject,masa:x.duration,temaPdP:x.tema,standardKandungan:x.sk,standardPembelajaran:x.sp,objektifPembelajaran:x.objective,aktiviti:x.activities,bbm:x.bbm,refleksi:x.reflection,aktivitiTinggi:x.activityHigh,aktivitiSederhana:x.activityMid,aktivitiRendah:x.activityLow,bbmTinggi:x.bbmHigh,bbmSederhana:x.bbmMid,bbmRendah:x.bbmLow,pentaksiranTinggi:x.assessHigh,pentaksiranSederhana:x.assessMid,pentaksiranRendah:x.assessLow})});
