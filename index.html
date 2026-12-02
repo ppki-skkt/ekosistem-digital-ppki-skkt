@@ -4985,7 +4985,7 @@ renderDashboardHome();
         classes.forEach(c => {
           const opt = document.createElement("option");
           opt.value = c.nama;
-          opt.textContent = `${c.nama}${c.guruKelas ? ' — ' + shortTeacherName(c.guruKelas) : ''}`;
+          opt.textContent = c.nama;
           clsSel.appendChild(opt);
         });
         if (prev && Array.from(clsSel.options).some(o => o.value === prev)) {
