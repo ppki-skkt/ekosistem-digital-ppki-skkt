@@ -2855,7 +2855,7 @@ dutyRoster2027: [],
           appState.absenceReliefRecords = Array.isArray(data.absenceReliefRecords) ? data.absenceReliefRecords : [];
           if (data.teaching && typeof data.teaching === "object") appState.teaching = data.teaching;
           appState.timetableTemplateVersion = data.timetableTemplateVersion || "";
-          ensureTeachingState();showTeachingSection("rph");
+          ensureTeachingState();showTeachingSection(window.currentTeachingSection || "rph");
           if (ensureOfficialDataRules()) needCloudPush = true;
 
           if (needCloudPush) {
@@ -6445,18 +6445,19 @@ function isStudentMuslim(st) {
     }
     function ensureTeachingState(){if(!appState.teaching||typeof appState.teaching!=="object")appState.teaching={resources:[],rph:[]};if(!Array.isArray(appState.teaching.resources))appState.teaching.resources=[];if(!Array.isArray(appState.teaching.rph))appState.teaching.rph=[];}
     function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-    function showTeachingSection(section){
-      const docs=document.getElementById("teachingDocsPanel");
-      const rph=document.getElementById("teachingRPHPanel");
-      const docsBtn=document.getElementById("teachingNavDocs");
-      const rphBtn=document.getElementById("teachingNavRPH");
-      if(!docs||!rph)return;
-      const showDocs=section==="docs";
-      docs.classList.toggle("hidden",!showDocs);
-      rph.classList.toggle("hidden",showDocs);
-      if(docsBtn){docsBtn.className=showDocs?"rounded-xl bg-emerald-700 text-white px-5 py-3 text-sm font-bold shadow":"rounded-xl bg-white border border-slate-200 text-slate-700 px-5 py-3 text-sm font-bold";}
-      if(rphBtn){rphBtn.className=!showDocs?"rounded-xl bg-indigo-900 text-white px-5 py-3 text-sm font-bold shadow":"rounded-xl bg-white border border-slate-200 text-slate-700 px-5 py-3 text-sm font-bold";}
-    }
+   function showTeachingSection(section){
+  window.currentTeachingSection=section||window.currentTeachingSection||"rph";
+  const docs=document.getElementById("teachingDocsPanel");
+  const rph=document.getElementById("teachingRPHPanel");
+  const docsBtn=document.getElementById("teachingNavDocs");
+  const rphBtn=document.getElementById("teachingNavRPH");
+  if(!docs||!rph)return;
+  const showDocs=window.currentTeachingSection==="docs";
+  docs.classList.toggle("hidden",!showDocs);
+  rph.classList.toggle("hidden",showDocs);
+  if(docsBtn){docsBtn.className=showDocs?"rounded-xl bg-emerald-700 text-white px-5 py-3 text-sm font-bold shadow":"rounded-xl bg-white border border-slate-200 text-slate-700 px-5 py-3 text-sm font-bold";}
+  if(rphBtn){rphBtn.className=!showDocs?"rounded-xl bg-indigo-900 text-white px-5 py-3 text-sm font-bold shadow":"rounded-xl bg-white border border-slate-200 text-slate-700 px-5 py-3 text-sm font-bold";}
+}
     function renderTeaching(){
       ensureTeachingState();
       const fillWeeks=(id,includeAll)=>{const el=document.getElementById(id);if(!el||el.options.length>(includeAll?1:0))return;for(let i=1;i<=43;i++){const o=document.createElement("option");o.value=String(i);o.textContent="Minggu "+i;el.appendChild(o);}};
