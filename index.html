@@ -975,7 +975,7 @@
                     <option value="EN. ROHAIZI BIN ISMAIL">EN. ROHAIZI BIN ISMAIL</option>
                     <option value="PN. NOR AZWIN BINTI AZLAN">PN. NOR AZWIN BINTI AZLAN</option>
                     <option value="PN. NOR ZAITIE AYU BINTI ZAIMI">PN. NOR ZAITIE AYU BINTI ZAIMI</option>
-                    <option value="USTAZAH MAHMUDAH BINTI A. RAHIM">USTAZAH MAHMUDAH BINTI A. RAHIM</option>
+                   
                     <option value="CIK NUR INAS FATHINI">CIK NUR INAS FATHINI</option>
                   </select>
                 </div>
@@ -2311,7 +2311,7 @@
   {"id": "STF-2", "nama": "CIK NUR INAS FATHINI BINTI BADRUL HISHAM", "jawatan": "Guru Pendidikan Khas", "kelas": "1 Kreatif (10 Murid)"},
   {"id": "STF-3", "nama": "PUAN NOR AZWIN BINTI AZLAN", "jawatan": "Guru Pendidikan Khas", "kelas": "2 Efektif (10 Murid)"},
   { id: "STF-4", nama: "ENCIK ROHAIZI BIN ISMAIL", jawatan: "Penyelaras PPKI", kelas: "4 Dinamik (14 Murid)" },
-  {"id": "STF-5", "nama": "USTAZAH MAHMUDAH BINTI A. RAHIM", "jawatan": "Guru Pendidikan Islam PPKI", "kelas": "Semua Kelas PPKI (Pendidikan Islam)"},
+  
   {"id": "STF-6", "nama": "PUAN NURUL EMARINA BINTI AHMAD", "jawatan": "PPM PPKI", "kelas": "Tahap 1"},
   {"id": "STF-7", "nama": "SUMITRA A/P SERIDARAN", "jawatan": "PPM PPKI", "kelas": "Tahap 2"}
 ];
@@ -2455,16 +2455,7 @@ dutyRoster2027: [],
         removedNonPpkiRecord = true;
       }
       if (Array.isArray(appState.staff) && appState.staff.length > 0) {
-        const hasUstazah = appState.staff.some(st => (st.nama || "").toUpperCase().includes("MAHMUDAH"));
-        if (!hasUstazah) {
-          appState.staff.splice(4, 0, {
-            id: "STF-5",
-            nama: "USTAZAH MAHMUDAH BINTI A. RAHIM",
-            jawatan: "Guru Pendidikan Islam PPKI",
-            kelas: "Semua Kelas PPKI (Pendidikan Islam)"
-          });
-        }
-      }
+        
       const isAhmadUmar = x => x && ((x.id === "M041") || (x.studentId === "M041") ||
         (x.nama || x.namaMurid || "").toUpperCase().includes("AHMAD UMAR FATEH BIN AHMAD KAMAL"));
       const beforeStudents = appState.students.length;
@@ -2789,16 +2780,7 @@ dutyRoster2027: [],
             }
           } else if (cloudStaffValid) {
             appState.staff = data.staff;
-            const hasUstazah = appState.staff.some(st => (st.nama || "").toUpperCase().includes("MAHMUDAH"));
-            if (!hasUstazah) {
-              appState.staff.splice(4, 0, {
-                id: "STF-5",
-                nama: "USTAZAH MAHMUDAH BINTI A. RAHIM",
-                jawatan: "Guru Pendidikan Islam PPKI",
-                kelas: "Semua Kelas PPKI (Pendidikan Islam)"
-              });
-              needCloudPush = true;
-            }
+            
           } else {
             appState.staff = buildOfficialStaff();
             needCloudPush = true;
@@ -3905,7 +3887,6 @@ renderDashboardHome();
       "EN. ROHAIZI BIN ISMAIL",
       "PN. NOR AZWIN BINTI AZLAN",
       "PN. NOR ZAITIE AYU BINTI ZAIMI",
-      "USTAZAH MAHMUDAH BINTI A. RAHIM",
       "CIK NUR INAS FATHINI"
     ];
 
