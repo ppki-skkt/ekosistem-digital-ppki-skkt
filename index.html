@@ -3546,10 +3546,16 @@ function printTakwimSection() {
   const yr = yearEl ? yearEl.value : "ALL";
   const oldTitle = document.title;
   document.title = yr === "ALL" ? "Takwim_PPKI_SKKT" : `Takwim_PPKI_SKKT_${yr}`;
+
+  const kpiCard = document.querySelector('[onclick*="switchTab(\'mbpk\')"]');
+  const kpiGrid = kpiCard ? kpiCard.parentElement : null;
+  if (kpiGrid) kpiGrid.classList.add("no-print");
+
   window.print();
+
+  if (kpiGrid) kpiGrid.classList.remove("no-print");
   document.title = oldTitle;
 }
-
 function renderTakwim() {
   const tbody = document.getElementById("takwimTableBody");
   tbody.innerHTML = "";
