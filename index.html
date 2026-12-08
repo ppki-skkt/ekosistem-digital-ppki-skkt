@@ -3547,8 +3547,7 @@ function printTakwimSection() {
   const oldTitle = document.title;
   document.title = yr === "ALL" ? "Takwim_PPKI_SKKT" : `Takwim_PPKI_SKKT_${yr}`;
 
-  const kpiCard = document.querySelector('[onclick*="switchTab(\'mbpk\')"]');
-  const kpiGrid = kpiCard ? kpiCard.parentElement : null;
+  const kpiGrid = document.querySelector(".kpi-summary-grid");
   if (kpiGrid) kpiGrid.classList.add("no-print");
 
   window.print();
