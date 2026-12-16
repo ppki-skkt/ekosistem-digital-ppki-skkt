@@ -1893,6 +1893,15 @@
       </div>
       <input type="hidden" id="editStaffId" />
       <div class="space-y-3">
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <img id="sFotoPreview" src="" alt="Foto" class="hidden w-14 h-14 rounded-full object-cover border-2 border-indigo-200 shrink-0" />
+        <div id="sFotoPlaceholder" class="w-14 h-14 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-lg flex items-center justify-center shrink-0">👤</div>
+        <div class="flex-1 min-w-0">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Gambar Profil Guru / PPM</label>
+          <input type="file" id="sFotoInput" accept="image/*" onchange="handleStaffPhotoUpload(event)" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-100 file:text-indigo-700 hover:file:bg-indigo-200" />
+          <input type="hidden" id="sFotoData" />
+        </div>
+      </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama Penuh Guru / PPM</label>
           <input type="text" id="sNama" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" placeholder="Contoh: PUAN SITI AISHAH BINTI AHMAD" />
@@ -4277,76 +4286,132 @@ function renderTakwim() {
     }
     // DIREKTORI GURU & PPM DENGAN MODAL INTERAKTIF
     function renderStaff() {
-      const grid = document.getElementById("staffGrid");
-      grid.innerHTML = "";
-      appState.staff.forEach(stf => {
-        const card = document.createElement("div");
-        card.className = "p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-start justify-between gap-3";
-        card.innerHTML = `
-          <div>
-            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${stf.jawatan.includes('PPM') ? 'bg-amber-100 text-amber-900' : 'bg-indigo-100 text-indigo-900'}">
-              ${stf.jawatan}
-            </span>
-            <h4 class="font-extrabold text-slate-900 mt-1.5">${stf.nama}</h4>
-            <p class="text-xs text-slate-500 mt-0.5">Tugas / Kelas: ${stf.kelas}</p>
-          </div>
-          <button type="button" onclick="openEditStaffModal('${stf.id}')" class="no-print px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-indigo-800 transition shrink-0">
-            Kemaskini
-          </button>
-        `;
-        grid.appendChild(card);
-      });
-    }
+  const grid = document.getElementById("staffGrid");
+  grid.innerHTML = "";
+  appState.staff.forEach(stf => {
+    const initials = (stf.nama || "G").split(" ").slice(0, 2).map(w => w[0]).join("");
+    const avatarHtml = stf.foto
+      ? `<img src="${stf.foto}" alt="${stf.nama}" class="w-12 h-12 rounded-full object-cover border-2 border-indigo-200 shrink-0" />`
+      : `<div class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-sm flex items-center justify-center shrink-0">${initials}</div>`;
+    const isGuru = (stf.jawatan || "").includes("Guru") || (stf.jawatan || "").includes("Penyelaras");
+    const badgeCls = isGuru ? "bg-indigo-100 text-indigo-800" : "bg-teal-100 text-teal-800";
+
+    const card = document.createElement("div");
+    card.className = "p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3";
+    card.innerHTML = `
+      <div class="flex items-center gap-3 min-w-0">
+        ${avatarHtml}
+        <div class="min-w-0">
+          <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${badgeCls}">${stf.jawatan}</span>
+          <h4 class="font-extrabold text-slate-900 mt-1.5 leading-snug">${stf.nama}</h4>
+          <p class="text-xs text-slate-500 mt-0.5">Tugas / Kelas: ${stf.kelas}</p>
+        </div>
+      </div>
+      <button type="button" onclick="openEditStaffModal('${stf.id}')" class="no-print px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-indigo-50 text-indigo-700 text-xs font-bold shrink-0">
+        Kemaskini
+      </button>
+    `;
+    grid.appendChild(card);
+  });
+}
 
     function openEditStaffModal(id) {
-      const stf = appState.staff.find(x => x.id === id);
-      if (!stf) return;
-      document.getElementById("staffModalTitle").textContent = "Kemaskini Maklumat Guru / PPM";
-      document.getElementById("editStaffId").value = stf.id;
-      document.getElementById("sNama").value = stf.nama;
-      document.getElementById("sJawatan").value = stf.jawatan.includes("PPM") ? "PPM PPKI" : (stf.jawatan.includes("Islam") ? "Guru Pendidikan Islam PPKI" : (stf.jawatan.includes("Penyelaras") ? "Penyelaras PPKI" : "Guru Pendidikan Khas"));
-      document.getElementById("sKelas").value = stf.kelas || "";
-      document.getElementById("btnDeleteStaff").classList.remove("hidden");
-      document.getElementById("staffModal").classList.remove("hidden");
-    }
+  const stf = appState.staff.find(x => x.id === id);
+  if (!stf) return;
+  document.getElementById("staffModalTitle").textContent = "Kemaskini Maklumat Guru / PPM";
+  document.getElementById("editStaffId").value = stf.id;
+  document.getElementById("sNama").value = stf.nama;
+  document.getElementById("sJawatan").value = stf.jawatan.includes("PPM") ? "PPM PPKI" : stf.jawatan;
+  document.getElementById("sKelas").value = stf.kelas || "";
+  document.getElementById("sFotoInput").value = "";
+  document.getElementById("sFotoData").value = stf.foto || "";
+  const prev = document.getElementById("sFotoPreview");
+  const ph = document.getElementById("sFotoPlaceholder");
+  if (stf.foto) {
+    prev.src = stf.foto;
+    prev.classList.remove("hidden");
+    ph.classList.add("hidden");
+  } else {
+    prev.src = "";
+    prev.classList.add("hidden");
+    ph.classList.remove("hidden");
+  }
+  document.getElementById("btnDeleteStaff").classList.remove("hidden");
+  document.getElementById("staffModal").classList.remove("hidden");
+}
 
-    function openAddStaffModal() {
-      document.getElementById("staffModalTitle").textContent = "Tambah Guru / PPM Baharu";
-      document.getElementById("editStaffId").value = "";
-      document.getElementById("sNama").value = "";
-      document.getElementById("sJawatan").value = "PPM PPKI";
-      document.getElementById("sKelas").value = "";
-      document.getElementById("btnDeleteStaff").classList.add("hidden");
-      document.getElementById("staffModal").classList.remove("hidden");
-    }
+function openAddStaffModal() {
+  document.getElementById("staffModalTitle").textContent = "Tambah Guru / PPM Baharu";
+  document.getElementById("editStaffId").value = "";
+  document.getElementById("sNama").value = "";
+  document.getElementById("sJawatan").value = "PPM PPKI";
+  document.getElementById("sKelas").value = "";
+  document.getElementById("sFotoInput").value = "";
+  document.getElementById("sFotoData").value = "";
+  document.getElementById("sFotoPreview").src = "";
+  document.getElementById("sFotoPreview").classList.add("hidden");
+  document.getElementById("sFotoPlaceholder").classList.remove("hidden");
+  document.getElementById("btnDeleteStaff").classList.add("hidden");
+  document.getElementById("staffModal").classList.remove("hidden");
+}
 
     function closeStaffModal() {
       document.getElementById("staffModal").classList.add("hidden");
     }
 
-    function saveStaff() {
-      const id = document.getElementById("editStaffId").value;
-      const nama = document.getElementById("sNama").value.trim().toUpperCase();
-      if (!nama) {
-        showToast("Sila masukkan nama penuh Guru / PPM.", "⚠️");
-        return;
-      }
-      const jawatan = document.getElementById("sJawatan").value;
-      const kelas = document.getElementById("sKelas").value.trim() || "PPKI SK Kesang Tua";
+    function handleStaffPhotoUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const size = 160;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      const compressedBase64 = canvas.toDataURL("image/jpeg", 0.75);
+      document.getElementById("sFotoData").value = compressedBase64;
+      const prev = document.getElementById("sFotoPreview");
+      prev.src = compressedBase64;
+      prev.classList.remove("hidden");
+      document.getElementById("sFotoPlaceholder").classList.add("hidden");
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
 
-      if (id) {
-        const idx = appState.staff.findIndex(x => x.id === id);
-        if (idx !== -1) {
-          appState.staff[idx] = { ...appState.staff[idx], nama, jawatan, kelas };
-        }
-      } else {
-        appState.staff.push({
-          id: "STF-" + Date.now(),
-          nama,
-          jawatan,
-          kelas
-        });
-      }
+function saveStaff() {
+  const id = document.getElementById("editStaffId").value;
+  const nama = document.getElementById("sNama").value.trim().toUpperCase();
+  if (!nama) {
+    showToast("Sila masukkan nama penuh Guru / PPM.", "⚠️");
+    return;
+  }
+  const jawatan = document.getElementById("sJawatan").value;
+  const kelas = document.getElementById("sKelas").value.trim() || "PPKI SK Kesang Tua";
+  const foto = document.getElementById("sFotoData").value || "";
+
+  if (id) {
+    const idx = appState.staff.findIndex(x => x.id === id);
+    if (idx !== -1) {
+      appState.staff[idx] = { ...appState.staff[idx], nama, jawatan, kelas, foto };
+    }
+  } else {
+    appState.staff.push({
+      id: "STF-" + Date.now(),
+      nama,
+      jawatan,
+      kelas,
+      foto
+    });
+  }
       closeStaffModal();
       renderStaff();
       updateKPIs();
