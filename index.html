@@ -5098,7 +5098,7 @@ function saveStaff() {
         headerCells += `
           <th class="py-2 px-1.5 ${sl.isBreak ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-800'} border-l border-slate-300 text-center min-w-[95px]">
             <div class="text-[10px] font-extrabold uppercase">${sl.isBreak ? 'REHAT' : 'Waktu ' + sl.index}</div>
-            <div class="text-[10px] font-mono font-semibold opacity-90 mt-0.5">Masa ikut hari</div>
+            <div class="text-[10px] font-mono font-semibold opacity-90 mt-0.5">${sl.label}</div>
           </th>
         `;
       });
