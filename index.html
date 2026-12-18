@@ -5004,19 +5004,25 @@ function saveStaff() {
     let currentTimetableMode = "class"; // 'class' | 'teacher'
     const TIMETABLE_DAYS = ["Isnin", "Selasa", "Rabu", "Khamis", "Jumaat"];
 
-    function getSubjectBadgeStyle(subject) {
-      const s = (subject || "").toUpperCase();
-      if (!s) return "bg-slate-50 border-dashed border-slate-200 text-slate-400";
-      if (s.includes("REHAT")) return "bg-amber-100/90 border-amber-300 text-amber-950";
-      if (s.includes("PERHIMPUNAN") || s.includes("YASIN") || s.includes("KEROHANIAN")) return "bg-slate-200/80 border-slate-300 text-slate-800";
-      if (s.includes("PENGURUSAN KEHIDUPAN") || s.includes("MANIPULATIF") || s.includes("PENGURUSAN DIRI")) return "bg-emerald-50 border-emerald-200 text-emerald-950";
-      if (s.includes("BAHASA MELAYU") || s.includes("BAHASA INGGERIS")) return "bg-indigo-50 border-indigo-200 text-indigo-950";
-      if (s.includes("MATEMATIK") || s.includes("TMK") || s.includes("TEKNOLOGI")) return "bg-sky-50 border-sky-200 text-sky-950";
-      if (s.includes("PENDIDIKAN ISLAM") || s.includes("PENDIDIKAN MORAL")) return "bg-teal-50 border-teal-200 text-teal-950";
-      if (s.includes("KEMAHIRAN HIDUP")) return "bg-orange-50 border-orange-200 text-orange-950";
-      if (s.includes("JASMANI") || s.includes("SENI") || s.includes("MUZIK") || s.includes("TERAPI")) return "bg-purple-50 border-purple-200 text-purple-950";
-      return "bg-blue-50 border-blue-200 text-blue-950";
-    }
+    function getSubjectBadgeStyle(subj) {
+  const s = String(subj || "").toUpperCase();
+  if (!s) return "bg-white text-slate-400";
+  if (s.includes("REHAT") || s.includes("PKR")) return "bg-amber-200 text-amber-950 border-amber-300";
+  if (s.includes("PER")) return "bg-slate-200 text-slate-900 border-slate-300";
+  if (s.includes("BM")) return "bg-sky-100 text-sky-900 border-sky-200";
+  if (s.includes("BI")) return "bg-indigo-100 text-indigo-900 border-indigo-200";
+  if (s.includes("MAT")) return "bg-rose-100 text-rose-900 border-rose-200";
+  if (s.includes("PAI") || s.includes("MORAL")) return "bg-emerald-100 text-emerald-900 border-emerald-200";
+  if (s.includes("PKH") || s.includes("PK")) return "bg-teal-100 text-teal-900 border-teal-200";
+  if (s.includes("PJ")) return "bg-orange-100 text-orange-900 border-orange-200";
+  if (s.includes("A&M") || s.includes("MZK")) return "bg-purple-100 text-purple-900 border-purple-200";
+  if (s.includes("PSV")) return "bg-fuchsia-100 text-fuchsia-900 border-fuchsia-200";
+  if (s.includes("PSK") || s.includes("PSSAS")) return "bg-lime-100 text-lime-900 border-lime-200";
+  if (s.includes("KH")) return "bg-yellow-100 text-yellow-900 border-yellow-200";
+  if (s.includes("TMK")) return "bg-cyan-100 text-cyan-900 border-cyan-200";
+  if (s.includes("A3")) return "bg-pink-100 text-pink-900 border-pink-200";
+  return "bg-blue-50 text-blue-900 border-blue-200";
+}
 
     function shortTeacherName(fullName) {
       if (!fullName) return "";
