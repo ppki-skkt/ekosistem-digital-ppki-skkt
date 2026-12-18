@@ -5004,24 +5004,24 @@ function saveStaff() {
     let currentTimetableMode = "class"; // 'class' | 'teacher'
     const TIMETABLE_DAYS = ["Isnin", "Selasa", "Rabu", "Khamis", "Jumaat"];
 
-    function getSubjectBadgeStyle(subj) {
+   function getSubjectBadgeStyle(subj) {
   const s = String(subj || "").toUpperCase();
   if (!s) return "bg-white text-slate-400";
-  if (s.includes("REHAT") || s.includes("PKR")) return "bg-amber-200 text-amber-950 border-amber-300";
-  if (s.includes("PER")) return "bg-slate-200 text-slate-900 border-slate-300";
-  if (s.includes("BM")) return "bg-sky-100 text-sky-900 border-sky-200";
-  if (s.includes("BI")) return "bg-indigo-100 text-indigo-900 border-indigo-200";
-  if (s.includes("MAT")) return "bg-rose-100 text-rose-900 border-rose-200";
-  if (s.includes("PAI") || s.includes("MORAL")) return "bg-emerald-100 text-emerald-900 border-emerald-200";
-  if (s.includes("PKH") || s.includes("PK")) return "bg-teal-100 text-teal-900 border-teal-200";
-  if (s.includes("PJ")) return "bg-orange-100 text-orange-900 border-orange-200";
-  if (s.includes("A&M") || s.includes("MZK")) return "bg-purple-100 text-purple-900 border-purple-200";
-  if (s.includes("PSV")) return "bg-fuchsia-100 text-fuchsia-900 border-fuchsia-200";
-  if (s.includes("PSK") || s.includes("PSSAS")) return "bg-lime-100 text-lime-900 border-lime-200";
-  if (s.includes("KH")) return "bg-yellow-100 text-yellow-900 border-yellow-200";
-  if (s.includes("TMK")) return "bg-cyan-100 text-cyan-900 border-cyan-200";
-  if (s.includes("A3")) return "bg-pink-100 text-pink-900 border-pink-200";
-  return "bg-blue-50 text-blue-900 border-blue-200";
+  if (s.includes("REHAT") || s.includes("PKR")) return "bg-gradient-to-br from-amber-100 to-orange-200 text-amber-950 border-amber-300";
+  if (s.includes("PER")) return "bg-gradient-to-br from-slate-100 to-slate-200 text-slate-900 border-slate-300";
+  if (s.includes("BM")) return "bg-gradient-to-br from-sky-100 to-blue-200 text-sky-950 border-sky-300";
+  if (s.includes("BI")) return "bg-gradient-to-br from-indigo-100 to-violet-200 text-indigo-950 border-indigo-300";
+  if (s.includes("MAT")) return "bg-gradient-to-br from-rose-100 to-pink-200 text-rose-950 border-rose-300";
+  if (s.includes("PAI") || s.includes("MORAL")) return "bg-gradient-to-br from-emerald-100 to-green-200 text-emerald-950 border-emerald-300";
+  if (s.includes("PKH") || s.includes("PK")) return "bg-gradient-to-br from-teal-100 to-cyan-200 text-teal-950 border-teal-300";
+  if (s.includes("PJ")) return "bg-gradient-to-br from-orange-100 to-amber-200 text-orange-950 border-orange-300";
+  if (s.includes("A&M") || s.includes("MZK")) return "bg-gradient-to-br from-purple-100 to-fuchsia-200 text-purple-950 border-purple-300";
+  if (s.includes("PSV")) return "bg-gradient-to-br from-fuchsia-100 to-pink-200 text-fuchsia-950 border-fuchsia-300";
+  if (s.includes("PSK") || s.includes("PSSAS")) return "bg-gradient-to-br from-lime-100 to-emerald-200 text-lime-950 border-lime-300";
+  if (s.includes("KH")) return "bg-gradient-to-br from-yellow-100 to-amber-200 text-yellow-950 border-yellow-300";
+  if (s.includes("TMK")) return "bg-gradient-to-br from-cyan-100 to-sky-200 text-cyan-950 border-cyan-300";
+  if (s.includes("A3")) return "bg-gradient-to-br from-pink-100 to-rose-200 text-pink-950 border-pink-300";
+  return "bg-gradient-to-br from-blue-50 to-indigo-100 text-blue-950 border-blue-200";
 }
 
     function shortTeacherName(fullName) {
@@ -5139,7 +5139,7 @@ function saveStaff() {
                   class="cursor-pointer p-1.5 border border-slate-200 align-top transition hover:ring-2 hover:ring-indigo-500 ${badgeClass}">
                 ${subj ? `
                   <div class="text-[9px] font-mono opacity-70 mb-1">${dayTimeLabel}</div>
-                  <div class="font-extrabold text-[10.5px] leading-snug">${subj}</div>
+                  <div class="font-extrabold text-sm tracking-wide leading-tight my-0.5">${subj}</div>
                   ${teacher ? `<div class="text-[9.5px] font-semibold opacity-85 mt-1 leading-tight">👩‍🏫 ${shortTeacherName(teacher)}</div>` : ''}
                   ${room ? `<div class="text-[9px] opacity-75 mt-0.5">📍 ${room}</div>` : ''}
                 ` : `
