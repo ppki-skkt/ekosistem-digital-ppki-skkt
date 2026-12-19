@@ -68,17 +68,17 @@
   <!-- Bar Navigasi Atas (Frosted Glass ala Apple) -->
   <header class="glass-nav sticky top-0 z-40 border-b border-slate-200/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-[#1d1d1f] text-white flex items-center justify-center font-bold text-xs shadow-sm">
-          SKKT
+      <div class="flex items-center gap-3 cursor-pointer" onclick="triggerLogoUpload()" title="Klik untuk tukar logo sekolah">
+        <div class="w-10 h-10 rounded-xl bg-[#1d1d1f] text-white flex items-center justify-center font-bold text-xs shadow-sm overflow-hidden">
+          <img id="schoolLogoImg" src="logo-skkt.png" alt="Logo SKKT" class="w-full h-full object-contain bg-white" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="hidden w-full h-full items-center justify-center">SKKT</span>
         </div>
         <div class="leading-tight">
           <h1 class="text-sm font-semibold text-[#1d1d1f] tracking-tight">PPKI SK Kesang Tua</h1>
           <p class="text-[11px] text-slate-500 font-medium hidden sm:block">Ekosistem Digital Bersepadu</p>
         </div>
       </div>
-
-      <!-- Navigasi Pil (Desktop & Tablet) -->
+      <input type="file" id="logoUploadInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
       <nav class="hidden md:flex items-center gap-1 bg-slate-200/60 p-1 rounded-full">
         <button onclick="switchTab('utama', this)" class="pill-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1d1d1f] shadow-sm transition">Utama</button>
         <button onclick="switchTab('kurikulum', this)" class="pill-tab px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-[#1d1d1f] transition">Kurikulum</button>
@@ -366,6 +366,28 @@
       event.target.value = '';
     }
 
+    // Pilih & Papar Logo Sekolah dari Komputer/Telefon
+    function triggerLogoUpload() {
+      document.getElementById('logoUploadInput').click();
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const logoImg = document.getElementById('schoolLogoImg');
+        logoImg.src = e.target.result;
+        logoImg.style.display = 'block';
+        if (logoImg.nextElementSibling) {
+          logoImg.nextElementSibling.style.display = 'none';
+        }
+        showToast('Logo sekolah dikemas kini!');
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
     // Data Kandungan bagi Setiap Tab (Susun Atur Grid Elegan ala Apple)
     const tabsData = {
       utama: `
@@ -376,63 +398,63 @@
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div onclick="showToast('Membuka Kehadiran Harian Murid...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+          <div onclick="openLink('index.html', 'Membuka Kehadiran Harian Murid...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
             <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-4">✅</div>
             <div>
               <h4 class="text-base font-bold text-[#1d1d1f]">Kehadiran Murid</h4>
               <p class="text-xs text-slate-500 mt-1 leading-relaxed">Rekod kehadiran harian MBPK mengikut kelas dan analisis bulanan.</p>
             </div>
           </div>
-          <div onclick="showToast('Membuka Senarai Nama & Kelas...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+          <div onclick="openLink('index.html', 'Membuka Senarai Nama & Kelas...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
             <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-4">👥</div>
             <div>
               <h4 class="text-base font-bold text-[#1d1d1f]">Senarai Nama & Kelas</h4>
               <p class="text-xs text-slate-500 mt-1 leading-relaxed">Data lengkap murid mengikut kelas 1 Inovatif hingga 4 Generatif.</p>
             </div>
           </div>
-          <div onclick="showToast('Membuka Jadual Waktu...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+          <div onclick="openLink('index.html', 'Membuka Jadual Waktu...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
             <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl mb-4">📅</div>
             <div>
               <h4 class="text-base font-bold text-[#1d1d1f]">Jadual Waktu</h4>
               <p class="text-xs text-slate-500 mt-1 leading-relaxed">Paparan interaktif kelas & guru dengan warna subjek gradient.</p>
             </div>
           </div>
-          <div onclick="showToast('Membuka Pencapaian Murid...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+          <div onclick="openLink('index.html', 'Membuka Pencapaian Murid...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
             <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-4">🏆</div>
             <div>
               <h4 class="text-base font-bold text-[#1d1d1f]">Pencapaian Murid</h4>
               <p class="text-xs text-slate-500 mt-1 leading-relaxed">Rekod kejayaan akademik, kokurikulum & bakat murid MBPK.</p>
             </div>
           </div>
-          <div onclick="showToast('Membuka Pencapaian Guru & PPM...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+          <div onclick="openLink('index.html', 'Membuka Pencapaian Guru & PPM...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
             <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-4">🌟</div>
             <div>
               <h4 class="text-base font-bold text-[#1d1d1f]">Pencapaian Guru & PPM</h4>
               <p class="text-xs text-slate-500 mt-1 leading-relaxed">Dokumentasi anugerah, inovasi dan kecemerlangan warga PPKI.</p>
             </div>
           </div>
-          <div onclick="showToast('Membuka Takwim Sekolah...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+          <div onclick="openLink('index.html', 'Membuka Takwim Sekolah...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
             <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-4">🗓️</div>
             <div>
               <h4 class="text-base font-bold text-[#1d1d1f]">Takwim & Aktiviti</h4>
               <p class="text-xs text-slate-500 mt-1 leading-relaxed">Perancangan tahunan, tarikh penting dan program sepanjang tahun.</p>
             </div>
           </div>
-          <div onclick="showToast('Membuka RPT & DSKP...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+          <div onclick="openLink('index.html', 'Membuka RPT & DSKP...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
             <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-4">📚</div>
             <div>
               <h4 class="text-base font-bold text-[#1d1d1f]">RPT & DSKP</h4>
               <p class="text-xs text-slate-500 mt-1 leading-relaxed">Himpunan Rancangan Pengajaran Tahunan & Dokumen Standard.</p>
             </div>
           </div>
-          <div onclick="showToast('Membuka Laporan Guru Bertugas...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+          <div onclick="openLink('index.html', 'Membuka Laporan Guru Bertugas...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
             <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl mb-4">📝</div>
             <div>
               <h4 class="text-base font-bold text-[#1d1d1f]">Laporan Bertugas</h4>
               <p class="text-xs text-slate-500 mt-1 leading-relaxed">Borang harian digital lengkap dengan tandatangan & jana PDF.</p>
             </div>
           </div>
-          <div onclick="showToast('Membuka Arkib & OPR...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+          <div onclick="openLink('index.html', 'Membuka Arkib & OPR...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
             <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center text-2xl mb-4">🗂️</div>
             <div>
               <h4 class="text-base font-bold text-[#1d1d1f]">Arkib & OPR</h4>
@@ -563,10 +585,21 @@
       }
 
       const contentEl = document.getElementById('tabContent');
-      contentEl.innerHTML = tabsData[tabKey] || '';
-      if (tabKey !== 'utama') {
+      if (contentEl && tabsData[tabKey]) {
+        contentEl.innerHTML = tabsData[tabKey];
         contentEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+    }
+
+    function openLink(url, message) {
+      showToast(message);
+      // Elakkan ralat "Invalid URL" ketika dibuka dalam persekitaran Preview (blob:)
+      if (window.location.protocol === 'blob:') {
+        return;
+      }
+      setTimeout(() => {
+        window.location.href = url;
+      }, 450);
     }
 
     function showToast(msg) {
