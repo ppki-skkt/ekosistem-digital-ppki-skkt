@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ekosistem Digital PPKI SK Kesang Tua</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (Mirip SF Pro Apple) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #fbfbfd;
+      color: #1d1d1f;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Animasi lancar untuk gambar guru */
+    .teacher-card {
+      transition: all 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+      cursor: pointer;
+    }
+    .glass-nav {
+      background: rgba(251, 251, 253, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+    .apple-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+      transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .apple-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+      border-color: rgba(0, 0, 0, 0.12);
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animasi terapung lembut untuk stiker ceria PPKI */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--tw-rotate, 0deg)); }
+      50% { transform: translateY(-10px) rotate(var(--tw-rotate, 0deg)); }
+    }
+    .ppki-sticker {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- Stiker Hiasan Latar Belakang Ceria PPKI (Subtle & Elegan) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="ppki-sticker absolute top-24 left-[5%] text-4xl sm:text-5xl opacity-20 -rotate-12" style="animation-delay: 0s;">🧩</div>
+    <div class="ppki-sticker absolute top-44 right-[6%] text-4xl sm:text-5xl opacity-20 rotate-12" style="animation-delay: 1s;">🌈</div>
+    <div class="ppki-sticker absolute bottom-28 left-[8%] text-4xl sm:text-5xl opacity-20 rotate-6" style="animation-delay: 2s;">🎨</div>
+    <div class="ppki-sticker absolute bottom-20 right-[10%] text-3xl sm:text-4xl opacity-20 -rotate-12" style="animation-delay: 1.5s;">⭐</div>
+    <div class="ppki-sticker absolute top-[45%] left-[2%] text-3xl opacity-15 rotate-12 hidden sm:block" style="animation-delay: 0.7s;">📚</div>
+    <div class="ppki-sticker absolute top-[55%] right-[3%] text-3xl opacity-15 -rotate-6 hidden sm:block" style="animation-delay: 2.3s;">✨</div>
+  </div>
+
+  <!-- Bar Navigasi Atas (Frosted Glass ala Apple) -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#1d1d1f] text-white flex items-center justify-center font-bold text-xs shadow-sm">
+          SKKT
+        </div>
+        <div class="leading-tight">
+          <h1 class="text-sm font-semibold text-[#1d1d1f] tracking-tight">PPKI SK Kesang Tua</h1>
+          <p class="text-[11px] text-slate-500 font-medium hidden sm:block">Ekosistem Digital Bersepadu</p>
+        </div>
+      </div>
+
+      <!-- Navigasi Pil (Desktop & Tablet) -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-200/60 p-1 rounded-full">
+        <button onclick="switchTab('utama', this)" class="pill-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1d1d1f] shadow-sm transition">Utama</button>
+        <button onclick="switchTab('kurikulum', this)" class="pill-tab px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-[#1d1d1f] transition">Kurikulum</button>
+        <button onclick="switchTab('hem', this)" class="pill-tab px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-[#1d1d1f] transition">HEM</button>
+        <button onclick="switchTab('kokurikulum', this)" class="pill-tab px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-[#1d1d1f] transition">Kokurikulum</button>
+        <button onclick="switchTab('jadual', this)" class="pill-tab px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-[#1d1d1f] transition">Jadual</button>
+        <button onclick="switchTab('laporan', this)" class="pill-tab px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-[#1d1d1f] transition">Laporan</button>
+      </nav>
+
+      <!-- Butang Aksi Kanan -->
+      <div class="flex items-center gap-2">
+        <button onclick="triggerPhotoUpload()" class="px-3.5 py-1.5 rounded-full bg-[#1d1d1f] text-white text-xs font-medium hover:bg-slate-800 transition active:scale-95 shadow-sm">
+          📷 Tukar Gambar
+        </button>
+        <input type="file" id="photoUploadInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+      </div>
+    </div>
+
+    <!-- Navigasi Pil (Mobile sahaja) -->
+    <div class="md:hidden px-4 pb-3 flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+      <button onclick="switchTab('utama', this)" class="pill-tab-mobile whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shadow-sm transition">Utama</button>
+      <button onclick="switchTab('kurikulum', this)" class="pill-tab-mobile whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 transition">Kurikulum</button>
+      <button onclick="switchTab('hem', this)" class="pill-tab-mobile whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 transition">HEM</button>
+      <button onclick="switchTab('kokurikulum', this)" class="pill-tab-mobile whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 transition">Kokurikulum</button>
+      <button onclick="switchTab('jadual', this)" class="pill-tab-mobile whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 transition">Jadual</button>
+      <button onclick="switchTab('laporan', this)" class="pill-tab-mobile whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 transition">Laporan</button>
+    </div>
+  </header>
+
+  <!-- Kandungan Utama -->
+  <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <!-- Bahagian Hero (Minimalis, Lapang & Elegan) -->
+    <section class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 mb-3">Portal Dalaman Rasmi</p>
+      <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] leading-tight mb-4">
+        Pendidikan Khas.<br class="hidden sm:block" />
+        <span class="bg-gradient-to-r from-slate-900 via-slate-600 to-slate-400 bg-clip-text text-transparent">Direka untuk Masa Depan.</span>
+      </h2>
+      <p class="text-sm sm:text-base text-slate-500 max-w-xl mx-auto leading-relaxed">
+        Hab pengurusan digital bersepadu Program Pendidikan Khas Integrasi SK Kesang Tua.
+      </p>
+    </section>
+
+    <!-- Bahagian Gambar Guru Berpusing (Hero Stage Elegan) -->
+    <section class="mb-14 sm:mb-16">
+      <div class="relative rounded-[2.5rem] bg-gradient-to-b from-sky-50/70 via-white to-rose-50/50 border border-slate-200/70 shadow-sm py-10 sm:py-12 px-4 overflow-hidden">
+        <!-- Cahaya lembut latar belakang -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-gradient-to-r from-sky-100/70 via-amber-50/60 to-rose-100/70 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Stiker Ceria di Pentas Hero -->
+        <span class="ppki-sticker absolute top-6 left-8 text-2xl sm:text-3xl opacity-45 -rotate-12 pointer-events-none" style="animation-delay: 0.4s;">🧩</span>
+        <span class="ppki-sticker absolute top-8 right-10 text-2xl sm:text-3xl opacity-45 rotate-12 pointer-events-none" style="animation-delay: 1.2s;">🌟</span>
+        <span class="ppki-sticker absolute bottom-6 left-12 text-2xl sm:text-3xl opacity-40 rotate-6 pointer-events-none hidden sm:block" style="animation-delay: 1.8s;">🎈</span>
+        <span class="ppki-sticker absolute bottom-6 right-12 text-2xl sm:text-3xl opacity-40 -rotate-12 pointer-events-none hidden sm:block" style="animation-delay: 0.9s;">💖</span>
+
+        <!-- Pentas Gambar Guru Berpusing (Carousel Stage) -->
+        <div id="carouselStage" class="relative h-48 sm:h-56 flex items-center justify-center z-10"></div>
+
+        <!-- Kad Nama & Jawatan Guru Aktif -->
+        <div class="mt-4 flex flex-col items-center text-center relative z-10">
+          <p id="activeTeacherName" class="text-lg sm:text-xl font-bold tracking-tight text-[#1d1d1f]">PUAN NORZAITIE AYU</p>
+          <p id="activeTeacherRole" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Guru Kelas 1 Inovatif</p>
+
+          <!-- Titik Indikator & Kawalan Ringkas -->
+          <div class="flex items-center gap-4 mt-5">
+            <button onclick="prevTeacher()" class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-slate-50 hover:text-[#1d1d1f] transition shadow-sm" title="Sebelum">
+              ‹
+            </button>
+            <div id="carouselDots" class="flex items-center gap-2"></div>
+            <button onclick="nextTeacher()" class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-slate-50 hover:text-[#1d1d1f] transition shadow-sm" title="Seterusnya">
+              ›
+            </button>
+          </div>
+          <button onclick="toggleAutoRotate()" id="autoRotateBtn" class="mt-3 text-[11px] font-medium text-slate-400 hover:text-slate-700 transition">
+            ⏸ Henti pusingan automatik
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kandungan Dinamik Mengikut Tab (Grid Responsif 1-3 Lajur) -->
+    <section id="tabContent" class="min-h-[260px]">
+      <!-- Dijana secara dinamik oleh JavaScript -->
+    </section>
+
+  </main>
+
+  <!-- Footer Minimalis ala Apple -->
+  <footer class="border-t border-slate-200/70 bg-white mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <p>© 2026 Ekosistem Digital PPKI SK Kesang Tua. Hak Cipta Terpelihara.</p>
+      <p class="font-medium text-slate-500">Prototaip Antaramuka • Mod Elegan</p>
+    </div>
+  </footer>
+
+  <!-- Notifikasi Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#1d1d1f] text-white text-xs font-medium px-5 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
+
+  <script>
+    // Data Barisan Guru & Warga PPKI SK Kesang Tua
+    const teachers = [
+      {
+        name: "PUAN NORZAITIE AYU",
+        role: "Guru Kelas 1 Inovatif",
+        color: "from-indigo-400 to-blue-600",
+        initials: "NZ",
+        photoUrl: "ZAITIE.png"
+      },
+      {
+        name: "CIK NUR INAS FATHINI",
+        role: "Guru Kelas 1 Kreatif",
+        color: "from-rose-400 to-pink-600",
+        initials: "NI",
+        photoUrl: "INAS (1).png"
+      },
+      {
+        name: "PUAN NOR AZWIN",
+        role: "Guru Kelas 2 Efektif",
+        color: "from-emerald-400 to-teal-600",
+        initials: "NA",
+        photoUrl: "AZWIN.png"
+      },
+      {
+        name: "ENCIK ROHAIZI ISMAIL",
+        role: "Penyelaras & Guru Kelas 4 Generatif",
+        color: "from-amber-400 to-orange-600",
+        initials: "RI",
+        photoUrl: "ROHAIZI.png"
+      },
+      {
+        name: "PUAN NURUL EMARINA",
+        role: "Pembantu Pengurusan Murid (PPM)",
+        color: "from-purple-400 to-violet-600",
+        initials: "NE",
+        photoUrl: "NURUL.png"
+      },
+      {
+        name: "PUAN SUMITRA",
+        role: "Pembantu Pengurusan Murid (PPM)",
+        color: "from-cyan-400 to-sky-600",
+        initials: "SM",
+        photoUrl: "SUMITRA.png"
+      }
+    ];
+
+    let activeIndex = 0;
+    let isAutoRotating = true;
+    let rotateTimer = null;
+
+    // Jana Paparan Avatar Berpusing (Responsif Desktop & Mobile)
+    function renderCarousel() {
+      const stage = document.getElementById('carouselStage');
+      const dots = document.getElementById('carouselDots');
+      stage.innerHTML = '';
+      dots.innerHTML = '';
+
+      const total = teachers.length;
+      const isMobile = window.innerWidth < 640;
+      const offset1 = isMobile ? 105 : 175;
+      const offset2 = isMobile ? 190 : 320;
+
+      teachers.forEach((t, i) => {
+        let diff = (i - activeIndex + total) % total;
+        if (diff > total / 2) diff -= total;
+
+        const isCenter = diff === 0;
+        const isLeft = diff === -1;
+        const isRight = diff === 1;
+        const isFarLeft = diff === -2;
+        const isFarRight = diff === 2;
+
+        const card = document.createElement('div');
+        card.className = 'teacher-card absolute flex flex-col items-center';
+        card.onclick = () => {
+          activeIndex = i;
+          renderCarousel();
+        };
+
+        if (isCenter) {
+          card.style.transform = 'translateX(0px) scale(1.12)';
+          card.style.zIndex = '30';
+          card.style.opacity = '1';
+        } else if (isLeft) {
+          card.style.transform = `translateX(-${offset1}px) scale(0.84)`;
+          card.style.zIndex = '20';
+          card.style.opacity = '0.78';
+        } else if (isRight) {
+          card.style.transform = `translateX(${offset1}px) scale(0.84)`;
+          card.style.zIndex = '20';
+          card.style.opacity = '0.78';
+        } else if (isFarLeft && !isMobile) {
+          card.style.transform = `translateX(-${offset2}px) scale(0.65)`;
+          card.style.zIndex = '10';
+          card.style.opacity = '0.45';
+        } else if (isFarRight && !isMobile) {
+          card.style.transform = `translateX(${offset2}px) scale(0.65)`;
+          card.style.zIndex = '10';
+          card.style.opacity = '0.45';
+        } else {
+          card.style.transform = 'translateX(0px) scale(0.45)';
+          card.style.zIndex = '5';
+          card.style.opacity = '0';
+          card.style.pointerEvents = 'none';
+        }
+
+        const ringClass = isCenter
+          ? 'ring-4 ring-white shadow-2xl'
+          : 'ring-2 ring-white/80 shadow-md';
+
+        const imgSrc = t.photoUrl
+          ? t.photoUrl
+          : `https://placehold.co/300x300/1d1d1f/ffffff?text=${encodeURIComponent(t.initials)}`;
+
+        card.innerHTML = `
+          <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br ${t.color} ${ringClass} p-1.5 flex items-center justify-center overflow-hidden">
+            <img
+              src="${imgSrc}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              alt="${t.name}"
+              class="w-full h-full object-cover rounded-full bg-white"
+            />
+            <div class="hidden w-full h-full rounded-full items-center justify-center text-white font-bold text-3xl">
+              ${t.initials}
+            </div>
+          </div>
+        `;
+        stage.appendChild(card);
+
+        const dot = document.createElement('button');
+        dot.className = `h-1.5 rounded-full transition-all duration-300 ${isCenter ? 'w-6 bg-[#1d1d1f]' : 'w-1.5 bg-slate-300 hover:bg-slate-400'}`;
+        dot.onclick = () => {
+          activeIndex = i;
+          renderCarousel();
+        };
+        dots.appendChild(dot);
+      });
+
+      document.getElementById('activeTeacherName').textContent = teachers[activeIndex].name;
+      document.getElementById('activeTeacherRole').textContent = teachers[activeIndex].role;
+    }
+
+    function nextTeacher() {
+      activeIndex = (activeIndex + 1) % teachers.length;
+      renderCarousel();
+    }
+
+    function prevTeacher() {
+      activeIndex = (activeIndex - 1 + teachers.length) % teachers.length;
+      renderCarousel();
+    }
+
+    function startAutoRotate() {
+      if (rotateTimer) clearInterval(rotateTimer);
+      rotateTimer = setInterval(() => {
+        if (isAutoRotating) nextTeacher();
+      }, 3200);
+    }
+
+    function toggleAutoRotate() {
+      isAutoRotating = !isAutoRotating;
+      const btn = document.getElementById('autoRotateBtn');
+      btn.textContent = isAutoRotating ? '⏸ Henti pusingan automatik' : '▶ Sambung pusingan automatik';
+      showToast(isAutoRotating ? 'Pusingan automatik disambung.' : 'Pusingan automatik dihentikan.');
+    }
+
+    // Pilih & Papar Gambar Guru dari Komputer/Telefon
+    function triggerPhotoUpload() {
+      isAutoRotating = false;
+      const btn = document.getElementById('autoRotateBtn');
+      if (btn) btn.textContent = '▶ Sambung pusingan automatik';
+      document.getElementById('photoUploadInput').click();
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        teachers[activeIndex].photoUrl = e.target.result;
+        renderCarousel();
+        showToast('Gambar ' + teachers[activeIndex].name + ' dikemas kini!');
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    // Data Kandungan bagi Setiap Tab (Susun Atur Grid Elegan ala Apple)
+    const tabsData = {
+      utama: `
+        <div class="flex items-end justify-between mb-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">Modul Ekosistem PPKI</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Akses pantas pengurusan dalaman untuk guru, PPM dan pentadbir.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div onclick="showToast('Membuka Kehadiran Harian Murid...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-4">✅</div>
+            <div>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Kehadiran Murid</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Rekod kehadiran harian MBPK mengikut kelas dan analisis bulanan.</p>
+            </div>
+          </div>
+          <div onclick="showToast('Membuka Senarai Nama & Kelas...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-4">👥</div>
+            <div>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Senarai Nama & Kelas</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Data lengkap murid mengikut kelas 1 Inovatif hingga 4 Generatif.</p>
+            </div>
+          </div>
+          <div onclick="showToast('Membuka Jadual Waktu...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl mb-4">📅</div>
+            <div>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Jadual Waktu</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Paparan interaktif kelas & guru dengan warna subjek gradient.</p>
+            </div>
+          </div>
+          <div onclick="showToast('Membuka Pencapaian Murid...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-4">🏆</div>
+            <div>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Pencapaian Murid</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Rekod kejayaan akademik, kokurikulum & bakat murid MBPK.</p>
+            </div>
+          </div>
+          <div onclick="showToast('Membuka Pencapaian Guru & PPM...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-4">🌟</div>
+            <div>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Pencapaian Guru & PPM</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Dokumentasi anugerah, inovasi dan kecemerlangan warga PPKI.</p>
+            </div>
+          </div>
+          <div onclick="showToast('Membuka Takwim Sekolah...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+            <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-4">🗓️</div>
+            <div>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Takwim & Aktiviti</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Perancangan tahunan, tarikh penting dan program sepanjang tahun.</p>
+            </div>
+          </div>
+          <div onclick="showToast('Membuka RPT & DSKP...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-4">📚</div>
+            <div>
+              <h4 class="text-base font-bold text-[#1d1d1f]">RPT & DSKP</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Himpunan Rancangan Pengajaran Tahunan & Dokumen Standard.</p>
+            </div>
+          </div>
+          <div onclick="showToast('Membuka Laporan Guru Bertugas...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+            <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl mb-4">📝</div>
+            <div>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Laporan Bertugas</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Borang harian digital lengkap dengan tandatangan & jana PDF.</p>
+            </div>
+          </div>
+          <div onclick="showToast('Membuka Arkib & OPR...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center text-2xl mb-4">🗂️</div>
+            <div>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Arkib & OPR</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Himpunan laporan mingguan dan One Page Report yang tersusun.</p>
+            </div>
+          </div>
+        </div>
+      `,
+      jadual: `
+        <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f] mb-6">Jadual Mengikut Kelas</h3>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="showToast('Jadual 1 Inovatif')" class="apple-card cursor-pointer p-6 rounded-3xl text-center">
+            <div class="text-2xl mb-2">🔵</div>
+            <p class="font-bold text-[#1d1d1f]">1 Inovatif</p>
+            <p class="text-xs text-slate-500 mt-1">Puan Norzaitie</p>
+          </div>
+          <div onclick="showToast('Jadual 1 Kreatif')" class="apple-card cursor-pointer p-6 rounded-3xl text-center">
+            <div class="text-2xl mb-2">🩷</div>
+            <p class="font-bold text-[#1d1d1f]">1 Kreatif</p>
+            <p class="text-xs text-slate-500 mt-1">Cik Nur Inas</p>
+          </div>
+          <div onclick="showToast('Jadual 2 Efektif')" class="apple-card cursor-pointer p-6 rounded-3xl text-center">
+            <div class="text-2xl mb-2">🟢</div>
+            <p class="font-bold text-[#1d1d1f]">2 Efektif</p>
+            <p class="text-xs text-slate-500 mt-1">Puan Nor Azwin</p>
+          </div>
+          <div onclick="showToast('Jadual 4 Generatif')" class="apple-card cursor-pointer p-6 rounded-3xl text-center">
+            <div class="text-2xl mb-2">🟠</div>
+            <p class="font-bold text-[#1d1d1f]">4 Generatif</p>
+            <p class="text-xs text-slate-500 mt-1">Encik Rohaizi (Penyelaras)</p>
+          </div>
+        </div>
+      `,
+      kurikulum: `
+        <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f] mb-6">Kurikulum, RPT & DSKP</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="showToast('Membuka folder RPT...')" class="apple-card cursor-pointer p-6 rounded-3xl">
+            <div class="text-2xl mb-3">📖</div>
+            <h4 class="font-bold text-[#1d1d1f]">RPT Tahunan</h4>
+            <p class="text-xs text-slate-500 mt-1">Rancangan Pengajaran Tahunan semua subjek PPKI.</p>
+          </div>
+          <div onclick="showToast('Membuka folder DSKP...')" class="apple-card cursor-pointer p-6 rounded-3xl">
+            <div class="text-2xl mb-3">📘</div>
+            <h4 class="font-bold text-[#1d1d1f]">DSKP KSSRPK</h4>
+            <p class="text-xs text-slate-500 mt-1">Dokumen Standard Kurikulum & Pentaksiran terkini.</p>
+          </div>
+          <div onclick="showToast('Membuka Senarai Nama & Kelas...')" class="apple-card cursor-pointer p-6 rounded-3xl">
+            <div class="text-2xl mb-3">👥</div>
+            <h4 class="font-bold text-[#1d1d1f]">Senarai Nama & Kelas</h4>
+            <p class="text-xs text-slate-500 mt-1">Profil murid mengikut kelas dan tahap penguasaan.</p>
+          </div>
+          <div onclick="showToast('Membuka Pencapaian Murid...')" class="apple-card cursor-pointer p-6 rounded-3xl">
+            <div class="text-2xl mb-3">🏅</div>
+            <h4 class="font-bold text-[#1d1d1f]">Pencapaian Murid</h4>
+            <p class="text-xs text-slate-500 mt-1">Rekod pentaksiran, RPI dan kejayaan murid.</p>
+          </div>
+        </div>
+      `,
+      hem: `
+        <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f] mb-6">Hal Ehwal Murid (HEM)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div onclick="showToast('Membuka Kehadiran Harian...')" class="apple-card cursor-pointer p-6 rounded-3xl">
+            <div class="text-2xl mb-3">✅</div>
+            <h4 class="font-bold text-[#1d1d1f]">Kehadiran Harian Murid</h4>
+            <p class="text-xs text-slate-500 mt-1">Rekod harian & rumusan ketidakhadiran setiap kelas.</p>
+          </div>
+          <div onclick="showToast('Membuka Kebajikan & Sahsiah...')" class="apple-card cursor-pointer p-6 rounded-3xl">
+            <div class="text-2xl mb-3">🎓</div>
+            <h4 class="font-bold text-[#1d1d1f]">Sahsiah & Kebajikan</h4>
+            <p class="text-xs text-slate-500 mt-1">Pengurusan bantuan, EMK dan perkembangan sahsiah MBPK.</p>
+          </div>
+          <div onclick="showToast('Membuka Pencapaian Guru & PPM...')" class="apple-card cursor-pointer p-6 rounded-3xl">
+            <div class="text-2xl mb-3">🌟</div>
+            <h4 class="font-bold text-[#1d1d1f]">Pencapaian Guru & PPM</h4>
+            <p class="text-xs text-slate-500 mt-1">Rekod kecemerlangan, sijil dan sumbangan warga PPKI.</p>
+          </div>
+        </div>
+      `,
+      kokurikulum: `
+        <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f] mb-6">Kokurikulum</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="showToast('Membuka Unit Beruniform...')" class="apple-card cursor-pointer p-6 rounded-3xl">
+            <div class="text-2xl mb-3">⚜️</div>
+            <h4 class="font-bold text-[#1d1d1f]">Unit Beruniform</h4>
+            <p class="text-xs text-slate-500 mt-1">Pengakap Pendidikan Khas & rekod perjumpaan mingguan.</p>
+          </div>
+          <div onclick="showToast('Membuka Kelab & Persatuan...')" class="apple-card cursor-pointer p-6 rounded-3xl">
+            <div class="text-2xl mb-3">🎨</div>
+            <h4 class="font-bold text-[#1d1d1f]">Kelab & Persatuan</h4>
+            <p class="text-xs text-slate-500 mt-1">Aktiviti kreativiti, seni, kebudayaan & kemahiran hidup.</p>
+          </div>
+          <div onclick="showToast('Membuka Sukan & Permainan...')" class="apple-card cursor-pointer p-6 rounded-3xl">
+            <div class="text-2xl mb-3">⚽</div>
+            <h4 class="font-bold text-[#1d1d1f]">Sukan & Permainan</h4>
+            <p class="text-xs text-slate-500 mt-1">Latihan olahraga, sukaneka & penyertaan peringkat daerah.</p>
+          </div>
+          <div onclick="showToast('Membuka Pencapaian Kokurikulum...')" class="apple-card cursor-pointer p-6 rounded-3xl">
+            <div class="text-2xl mb-3">🏆</div>
+            <h4 class="font-bold text-[#1d1d1f]">Pencapaian & Sijil</h4>
+            <p class="text-xs text-slate-500 mt-1">Rekod kejayaan dan anugerah kokurikulum murid MBPK.</p>
+          </div>
+        </div>
+      `,
+      laporan: `
+        <div class="apple-card p-8 sm:p-10 rounded-3xl text-center max-w-2xl mx-auto">
+          <div class="text-4xl mb-3">📄</div>
+          <h3 class="text-xl font-bold text-[#1d1d1f] mb-2">Laporan & Dokumentasi Digital</h3>
+          <p class="text-sm text-slate-500 mb-6">Sediakan laporan guru bertugas harian dan jana PDF rasmi terus dari pelayar.</p>
+          <button onclick="showToast('Modul borang laporan sedia dibina!')" class="px-6 py-2.5 rounded-full bg-[#1d1d1f] text-white text-xs font-semibold hover:bg-slate-800 transition shadow-sm">Buka Borang Laporan</button>
+        </div>
+      `
+    };
+
+    function switchTab(tabKey, btnEl) {
+      // Desktop tabs
+      document.querySelectorAll('.pill-tab').forEach(btn => {
+        btn.className = 'pill-tab px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-[#1d1d1f] transition';
+      });
+      // Mobile tabs
+      document.querySelectorAll('.pill-tab-mobile').forEach(btn => {
+        btn.className = 'pill-tab-mobile whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 transition';
+      });
+
+      if (btnEl.classList.contains('pill-tab')) {
+        btnEl.className = 'pill-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1d1d1f] shadow-sm transition';
+      } else {
+        btnEl.className = 'pill-tab-mobile whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shadow-sm transition';
+      }
+
+      const contentEl = document.getElementById('tabContent');
+      contentEl.innerHTML = tabsData[tabKey] || '';
+      if (tabKey !== 'utama') {
+        contentEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2200);
+    }
+
+    window.addEventListener('resize', renderCarousel);
+
+    window.onload = function () {
+      renderCarousel();
+      startAutoRotate();
+      document.getElementById('tabContent').innerHTML = tabsData.utama;
+    };
+  </script>
+</body>
+</html>
