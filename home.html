@@ -393,73 +393,81 @@
       utama: `
         <div class="flex items-end justify-between mb-6">
           <div>
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">Modul Ekosistem PPKI</h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Akses pantas pengurusan dalaman untuk guru, PPM dan pentadbir.</p>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">Direktori Utama PPKI</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Pilih bidang pengurusan di bawah untuk akses tersusun dan pantas.</p>
           </div>
         </div>
+        <!-- Grid Utama 5 Hab Bidang (Tidak Berulang & Lebih Kemas) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div onclick="openLink('index.html', 'Membuka Kehadiran Harian Murid...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-4">✅</div>
+          <div onclick="switchTabFromCard('kurikulum')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl">📘</div>
+              <span class="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">4 modul</span>
+            </div>
             <div>
-              <h4 class="text-base font-bold text-[#1d1d1f]">Kehadiran Murid</h4>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Rekod kehadiran harian MBPK mengikut kelas dan analisis bulanan.</p>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Kurikulum</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">RPT Tahunan, DSKP KSSRPK, Senarai Nama & Kelas serta Pencapaian Murid.</p>
             </div>
           </div>
-          <div onclick="openLink('index.html', 'Membuka Senarai Nama & Kelas...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-4">👥</div>
+
+          <div onclick="switchTabFromCard('hem')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl">✅</div>
+              <span class="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">3 modul</span>
+            </div>
             <div>
-              <h4 class="text-base font-bold text-[#1d1d1f]">Senarai Nama & Kelas</h4>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Data lengkap murid mengikut kelas 1 Inovatif hingga 4 Generatif.</p>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Hal Ehwal Murid (HEM)</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Kehadiran Harian MBPK, Sahsiah & Kebajikan serta Pencapaian Guru & PPM.</p>
             </div>
           </div>
-          <div onclick="openLink('index.html', 'Membuka Jadual Waktu...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
-            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl mb-4">📅</div>
+
+          <div onclick="switchTabFromCard('kokurikulum')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl">🏆</div>
+              <span class="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">4 modul</span>
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Kokurikulum</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Unit Beruniform, Kelab & Persatuan, Sukan & Permainan serta Sijil.</p>
+            </div>
+          </div>
+
+          <div onclick="switchTabFromCard('jadual')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl">📅</div>
+              <span class="text-[11px] font-semibold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-full">4 kelas</span>
+            </div>
             <div>
               <h4 class="text-base font-bold text-[#1d1d1f]">Jadual Waktu</h4>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Paparan interaktif kelas & guru dengan warna subjek gradient.</p>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Jadual kelas 1 Inovatif, 1 Kreatif, 2 Efektif dan 4 Generatif.</p>
             </div>
           </div>
-          <div onclick="openLink('index.html', 'Membuka Pencapaian Murid...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
-            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-4">🏆</div>
+
+          <div onclick="switchTabFromCard('laporan')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[168px] sm:col-span-2 lg:col-span-2">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl">📝</div>
+              <span class="text-[11px] font-semibold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Digital & PDF</span>
+            </div>
             <div>
-              <h4 class="text-base font-bold text-[#1d1d1f]">Pencapaian Murid</h4>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Rekod kejayaan akademik, kokurikulum & bakat murid MBPK.</p>
+              <h4 class="text-base font-bold text-[#1d1d1f]">Laporan & Dokumentasi Digital</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Borang laporan guru bertugas harian, takwim tahunan, arkib mingguan dan One Page Report (OPR).</p>
             </div>
           </div>
-          <div onclick="openLink('index.html', 'Membuka Pencapaian Guru & PPM...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
-            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-4">🌟</div>
-            <div>
-              <h4 class="text-base font-bold text-[#1d1d1f]">Pencapaian Guru & PPM</h4>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Dokumentasi anugerah, inovasi dan kecemerlangan warga PPKI.</p>
-            </div>
-          </div>
-          <div onclick="openLink('index.html', 'Membuka Takwim Sekolah...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
-            <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-4">🗓️</div>
-            <div>
-              <h4 class="text-base font-bold text-[#1d1d1f]">Takwim & Aktiviti</h4>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Perancangan tahunan, tarikh penting dan program sepanjang tahun.</p>
-            </div>
-          </div>
-          <div onclick="openLink('index.html', 'Membuka RPT & DSKP...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
-            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-4">📚</div>
-            <div>
-              <h4 class="text-base font-bold text-[#1d1d1f]">RPT & DSKP</h4>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Himpunan Rancangan Pengajaran Tahunan & Dokumen Standard.</p>
-            </div>
-          </div>
-          <div onclick="openLink('index.html', 'Membuka Laporan Guru Bertugas...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
-            <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl mb-4">📝</div>
-            <div>
-              <h4 class="text-base font-bold text-[#1d1d1f]">Laporan Bertugas</h4>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Borang harian digital lengkap dengan tandatangan & jana PDF.</p>
-            </div>
-          </div>
-          <div onclick="openLink('index.html', 'Membuka Arkib & OPR...')" class="apple-card cursor-pointer p-6 rounded-3xl flex flex-col justify-between min-h-[160px]">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center text-2xl mb-4">🗂️</div>
-            <div>
-              <h4 class="text-base font-bold text-[#1d1d1f]">Arkib & OPR</h4>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Himpunan laporan mingguan dan One Page Report yang tersusun.</p>
-            </div>
+        </div>
+
+        <!-- Baris Akses Pantas Harian -->
+        <div class="mt-8 pt-6 border-t border-slate-200/70">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-400 mb-3">Akses Pantas Harian</p>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="openLink('index.html', 'Membuka Kehadiran Harian Murid...')" class="px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-medium text-[#1d1d1f] hover:border-slate-400 hover:shadow-sm transition flex items-center gap-2">
+              <span>✅</span> Rekod Kehadiran Hari Ini
+            </button>
+            <button onclick="openLink('index.html', 'Membuka Takwim & Aktiviti...')" class="px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-medium text-[#1d1d1f] hover:border-slate-400 hover:shadow-sm transition flex items-center gap-2">
+              <span>🗓️</span> Takwim & Aktiviti
+            </button>
+            <button onclick="openLink('index.html', 'Membuka Arkib & OPR...')" class="px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-medium text-[#1d1d1f] hover:border-slate-400 hover:shadow-sm transition flex items-center gap-2">
+              <span>🗂️</span> Arkib & OPR
+            </button>
           </div>
         </div>
       `,
@@ -588,6 +596,20 @@
       if (contentEl && tabsData[tabKey]) {
         contentEl.innerHTML = tabsData[tabKey];
         contentEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function switchTabFromCard(tabKey) {
+      const desktopBtn = document.querySelector(`.pill-tab[onclick*="'${tabKey}'"]`);
+      const mobileBtn = document.querySelector(`.pill-tab-mobile[onclick*="'${tabKey}'"]`);
+      const targetBtn = window.innerWidth >= 768 ? desktopBtn : mobileBtn;
+      if (targetBtn) {
+        switchTab(tabKey, targetBtn);
+      } else {
+        const contentEl = document.getElementById('tabContent');
+        if (contentEl && tabsData[tabKey]) {
+          contentEl.innerHTML = tabsData[tabKey];
+        }
       }
     }
 
