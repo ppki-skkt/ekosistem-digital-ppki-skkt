@@ -480,6 +480,109 @@
     </div>
   </div>
 
+  <!-- Modal Tambah / Kemaskini RPT & DSKP -->
+  <div id="rptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="rptModalTitle" class="text-lg font-bold text-[#1d1d1f]">Tambah RPT / DSKP</h3>
+        <button type="button" onclick="closeRptModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold">&times;</button>
+      </div>
+      <form onsubmit="saveRptItem(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="rptEditIdx" value="-1">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Jenis Dokumen *</label>
+            <select id="rptJenis" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none bg-white font-semibold">
+              <option value="RPT">RPT</option>
+              <option value="DSKP">DSKP</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Tahun / Kelas *</label>
+            <select id="rptTahun" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none bg-white font-semibold">
+              <option value="Tahun 1">Tahun 1</option>
+              <option value="Tahun 2">Tahun 2</option>
+              <option value="Tahun 3">Tahun 3</option>
+              <option value="Tahun 4">Tahun 4</option>
+              <option value="Tahun 5">Tahun 5</option>
+              <option value="Tahun 6">Tahun 6</option>
+              <option value="Semua Tahun">Semua Tahun</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Mata Pelajaran *</label>
+          <input type="text" id="rptSubjek" required placeholder="cth: Bahasa Melayu / Pengurusan Kehidupan" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Pautan Dokumen (Google Drive / PDF)</label>
+          <input type="url" id="rptLink" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none">
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeRptModal()" class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#1d1d1f] text-white font-bold hover:bg-slate-800">Simpan Dokumen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Kemaskini Pencapaian Murid -->
+  <div id="stuAchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="stuAchModalTitle" class="text-lg font-bold text-[#1d1d1f]">Rekod Pencapaian Murid</h3>
+        <button type="button" onclick="closeStuAchModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold">&times;</button>
+      </div>
+      <form onsubmit="saveStuAch(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="saEditIdx" value="-1">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nama Murid *</label>
+          <select id="saMurid" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none bg-white font-semibold"></select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Tajuk Pencapaian / Pertandingan / Anugerah *</label>
+          <input type="text" id="saTajuk" required placeholder="cth: Johan Pertandingan Mewarna Pendidikan Khas" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kategori</label>
+            <select id="saKategori" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none bg-white">
+              <option value="Akademik">Akademik</option>
+              <option value="Kokurikulum">Kokurikulum</option>
+              <option value="Sukan & Permainan">Sukan &amp; Permainan</option>
+              <option value="Sahsiah / Nilam">Sahsiah / Nilam</option>
+              <option value="Kreativiti / Seni">Kreativiti / Seni</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Peringkat</label>
+            <select id="saPeringkat" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none bg-white">
+              <option value="Sekolah">Sekolah</option>
+              <option value="Zon / Daerah">Zon / Daerah</option>
+              <option value="Negeri">Negeri</option>
+              <option value="Kebangsaan">Kebangsaan</option>
+              <option value="Antarabangsa">Antarabangsa</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Tarikh</label>
+            <input type="date" id="saTarikh" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Penganjur / Catatan</label>
+            <input type="text" id="saPenganjur" placeholder="cth: PPD Jasin" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none">
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeStuAchModal()" class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#1d1d1f] text-white font-bold hover:bg-slate-800">Simpan Pencapaian</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // DATA UTAMA & PEMBOLEHUBAH GLOBAL
@@ -555,6 +658,9 @@
 
     const attendanceRecords = {};
     const studentAchievements = [];
+    const rptDskpList = [];
+    let curRptFilter = 'all';
+    let curAchClass = 'all';
     const staffAchievements = [];
     const kokoRecords = {
       beruniform: [
@@ -1199,6 +1305,82 @@
     // TAB JADUAL WAKTU (MENGIKUT KELAS & GURU)
     // =========================================================================
     function renderJadualTab(main) {
+      const guruList = ['Rohaizi', 'Norzaitie', 'Inas', 'Azwin'];
+      const modeToggle = `
+        <div class="inline-flex bg-white border border-slate-200 p-1 rounded-full shadow-sm no-print">
+          <button type="button" onclick="curJadualMode='kelas';renderJadualTab(document.getElementById('mainContent'))" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${curJadualMode === 'kelas' ? 'bg-[#1d1d1f] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'}">🏫 Jadual Kelas</button>
+          <button type="button" onclick="curJadualMode='guru';renderJadualTab(document.getElementById('mainContent'))" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${curJadualMode === 'guru' ? 'bg-[#1d1d1f] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'}">👤 Jadual Guru</button>
+        </div>
+      `;
+
+      if (curJadualMode === 'guru') {
+        const days = ['ISN', 'SEL', 'RAB', 'KHA', 'JUM'];
+        const timeHeadersGuru = ['7:30–8:00', '8:00–8:30', '8:30–9:00', '9:00–9:30', '9:30–10:00', '10:00–10:30', '10:30–11:00', '11:00–11:30', '11:30–12:00', '12:00–12:30', '12:30–1:00'];
+        main.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-[#1d1d1f]">Jadual Persendirian Guru PPKI</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Dijana secara automatik daripada jadual semua kelas.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                ${modeToggle}
+                <button type="button" onclick="window.print()" class="px-4 py-2 rounded-full bg-[#1d1d1f] text-white text-xs font-semibold hover:bg-slate-800">🖨️ Cetak</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              ${guruList.map(g => `
+                <button type="button" onclick="curJadualGuru='${g}';renderJadualTab(document.getElementById('mainContent'))" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${curJadualGuru === g ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">${g}</button>
+              `).join('')}
+            </div>
+
+            <div class="apple-card rounded-3xl p-4 sm:p-6 overflow-x-auto">
+              <div class="mb-3 font-bold text-sm text-[#1d1d1f]">Jadual Guru: ${curJadualGuru}</div>
+              <table class="w-full min-w-[780px] text-[11px] border-collapse border border-slate-300">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 font-bold">
+                    <th class="p-2 border border-slate-300 w-14 text-center">HARI</th>
+                    ${timeHeadersGuru.map(t => `<th class="p-1.5 border border-slate-300 text-center">${t}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${days.map((h, dayIdx) => `
+                    <tr>
+                      <td class="p-2 border border-slate-300 font-bold text-center bg-slate-50">${h}</td>
+                      ${timeHeadersGuru.map((_, slotIdx) => {
+                        const found = [];
+                        Object.keys(jadualData).forEach(cls => {
+                          const row = jadualData[cls].rows[dayIdx];
+                          const idxMap = jadualData[cls].isThn1 ? (slotIdx >= 5 ? slotIdx + 1 : slotIdx) : slotIdx;
+                          const cell = row && row.s[idxMap];
+                          if (cell && cell[1] && cell[1].toLowerCase().includes(curJadualGuru.toLowerCase())) {
+                            found.push({ sub: cell[0], cls });
+                          }
+                        });
+                        if (slotIdx === 4 && found.length === 0) {
+                          return `<td class="p-1.5 border border-slate-300 text-center bg-slate-200 text-slate-600 font-bold h-14">REHAT</td>`;
+                        }
+                        if (found.length === 0) {
+                          return `<td class="p-1.5 border border-slate-300 text-center bg-white text-slate-300 h-14">-</td>`;
+                        }
+                        const f = found[0];
+                        const colorCls = subjColors[f.sub] || 'bg-indigo-50 text-indigo-800';
+                        return `<td class="p-1.5 border border-slate-300 text-center h-14 align-middle ${colorCls}">
+                          <div class="font-extrabold text-[11px]">${f.sub}</div>
+                          <div class="text-[9px] font-semibold">${f.cls}</div>
+                        </td>`;
+                      }).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
       const clsObj = jadualData[curJadualClass] || jadualData['1 Inovatif'];
       const isThn1 = clsObj.isThn1;
       const slotsCount = isThn1 ? 12 : 11;
@@ -1213,7 +1395,8 @@
               <h3 class="text-xl sm:text-2xl font-bold text-[#1d1d1f]">Jadual Waktu PdPc PPKI</h3>
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Klik mana-mana petak slot untuk mengisi subjek dan guru mengajar.</p>
             </div>
-            <div class="flex flex-wrap gap-2 no-print">
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              ${modeToggle}
               <button type="button" onclick="window.print()" class="px-4 py-2 rounded-full bg-[#1d1d1f] text-white text-xs font-semibold hover:bg-slate-800">🖨️ Cetak Jadual</button>
             </div>
           </div>
@@ -1294,6 +1477,569 @@
       closeJadualModal();
       showToast('Slot jadual dikosongkan.');
       renderJadualTab(document.getElementById('mainContent'));
+    }
+
+    // =========================================================================
+    // TAB KURIKULUM (SENARAI 35 MURID, RPT/DSKP, PENCAPAIAN)
+    // =========================================================================
+    function renderKurikulumTab(main) {
+      const subBtn = (id, label) => `<button type="button" onclick="curKuriSub='${id}';renderKurikulumTab(document.getElementById('mainContent'))" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${curKuriSub === id ? 'bg-[#1d1d1f] text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">${label}</button>`;
+      const subNav = `<div class="flex flex-wrap gap-2 mb-5 no-print">
+        ${subBtn('senarai', '👦 Senarai & Profil Murid (' + studentProfiles.length + ')')}
+        ${subBtn('rpt', '📚 RPT & DSKP')}
+        ${subBtn('pencapaian', '🏆 Pencapaian Murid')}
+      </div>`;
+
+      if (curKuriSub === 'rpt') {
+        const list = curRptFilter === 'all' ? rptDskpList : rptDskpList.filter(r => r.tahun === curRptFilter);
+        main.innerHTML = `<div>${subNav}
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#1d1d1f]">RPT &amp; DSKP Pendidikan Khas (MBPK)</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Koleksi Rancangan Pengajaran Tahunan dan Dokumen Standard Kurikulum &amp; Pentaksiran PPKI SK Kesang Tua.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <select onchange="curRptFilter=this.value;renderKurikulumTab(document.getElementById('mainContent'))" class="px-3 py-1.5 rounded-full border border-slate-200 text-xs bg-white font-semibold">
+                <option value="all" ${curRptFilter === 'all' ? 'selected' : ''}>Semua Tahun</option>
+                <option value="Tahun 1" ${curRptFilter === 'Tahun 1' ? 'selected' : ''}>Tahun 1</option>
+                <option value="Tahun 2" ${curRptFilter === 'Tahun 2' ? 'selected' : ''}>Tahun 2</option>
+                <option value="Tahun 3" ${curRptFilter === 'Tahun 3' ? 'selected' : ''}>Tahun 3</option>
+                <option value="Tahun 4" ${curRptFilter === 'Tahun 4' ? 'selected' : ''}>Tahun 4</option>
+                <option value="Tahun 5" ${curRptFilter === 'Tahun 5' ? 'selected' : ''}>Tahun 5</option>
+                <option value="Tahun 6" ${curRptFilter === 'Tahun 6' ? 'selected' : ''}>Tahun 6</option>
+              </select>
+              <button type="button" onclick="openRptModal(-1)" class="px-4 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">➕ Tambah RPT / DSKP</button>
+            </div>
+          </div>
+          <div class="apple-card rounded-3xl overflow-x-auto">
+            ${list.length === 0
+              ? `<div class="p-8 text-center text-xs text-slate-500">Belum ada dokumen RPT atau DSKP dimasukkan. Klik <b>➕ Tambah RPT / DSKP</b> untuk mula menambah pautan dokumen.</div>`
+              : `<table class="w-full min-w-[640px] text-xs text-left">
+                  <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                    <tr>
+                      <th class="p-3 text-center w-12">BIL</th>
+                      <th class="p-3 w-24">JENIS</th>
+                      <th class="p-3 w-28">TAHUN</th>
+                      <th class="p-3">MATA PELAJARAN</th>
+                      <th class="p-3 w-36 text-center">DOKUMEN</th>
+                      <th class="p-3 text-center w-24 no-print">TINDAKAN</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${list.map((r, i) => {
+                      const realIdx = rptDskpList.indexOf(r);
+                      return `<tr class="hover:bg-slate-50/70">
+                        <td class="p-3 text-center text-slate-400 font-semibold">${i + 1}</td>
+                        <td class="p-3"><span class="px-2.5 py-0.5 rounded-full font-bold text-[10px] ${r.jenis === 'RPT' ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700'}">${r.jenis}</span></td>
+                        <td class="p-3 font-semibold text-slate-700">${r.tahun}</td>
+                        <td class="p-3 font-bold text-[#1d1d1f]">${r.subjek}</td>
+                        <td class="p-3 text-center">${r.link ? `<a href="${r.link}" target="_blank" class="px-3 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px]">📂 Buka</a>` : `<span class="text-slate-400">-</span>`}</td>
+                        <td class="p-3 text-center whitespace-nowrap no-print">
+                          <button type="button" onclick="openRptModal(${realIdx})" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold">✏️</button>
+                          <button type="button" onclick="deleteRptItem(${realIdx})" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">🗑️</button>
+                        </td>
+                      </tr>`;
+                    }).join('')}
+                  </tbody>
+                </table>`}
+          </div></div>`;
+        return;
+      }
+
+      if (curKuriSub === 'pencapaian') {
+        const list = curAchClass === 'all' ? studentAchievements : studentAchievements.filter(a => a.kelas === curAchClass);
+        main.innerHTML = `<div>${subNav}
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#1d1d1f]">Rekod Pencapaian Murid MBPK (${list.length})</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Dokumentasi kejayaan, pertandingan dan anugerah murid PPKI SK Kesang Tua.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <select onchange="curAchClass=this.value;renderKurikulumTab(document.getElementById('mainContent'))" class="px-3 py-1.5 rounded-full border border-slate-200 text-xs bg-white font-semibold">
+                <option value="all" ${curAchClass === 'all' ? 'selected' : ''}>Semua Kelas</option>
+                <option value="1 Inovatif" ${curAchClass === '1 Inovatif' ? 'selected' : ''}>1 Inovatif</option>
+                <option value="1 Kreatif" ${curAchClass === '1 Kreatif' ? 'selected' : ''}>1 Kreatif</option>
+                <option value="2 Efektif" ${curAchClass === '2 Efektif' ? 'selected' : ''}>2 Efektif</option>
+                <option value="4 Generatif" ${curAchClass === '4 Generatif' ? 'selected' : ''}>4 Generatif</option>
+              </select>
+              <button type="button" onclick="openStuAchModal(-1)" class="px-4 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">➕ Rekod Pencapaian</button>
+            </div>
+          </div>
+          <div class="apple-card rounded-3xl overflow-x-auto">
+            ${list.length === 0
+              ? `<div class="p-8 text-center text-xs text-slate-500">Belum ada rekod pencapaian murid dimasukkan. Klik <b>➕ Rekod Pencapaian</b> untuk bermula.</div>`
+              : `<table class="w-full min-w-[740px] text-xs text-left">
+                  <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                    <tr>
+                      <th class="p-3 text-center w-12">BIL</th>
+                      <th class="p-3">NAMA MURID</th>
+                      <th class="p-3 w-28">KELAS</th>
+                      <th class="p-3">TAJUK PENCAPAIAN / ANUGERAH</th>
+                      <th class="p-3 w-28">KATEGORI</th>
+                      <th class="p-3 w-28">PERINGKAT</th>
+                      <th class="p-3">TARIKH &amp; PENGANJUR</th>
+                      <th class="p-3 text-center w-24 no-print">TINDAKAN</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${list.map((a, i) => {
+                      const realIdx = studentAchievements.indexOf(a);
+                      return `<tr class="hover:bg-slate-50/70">
+                        <td class="p-3 text-center text-slate-400 font-semibold">${i + 1}</td>
+                        <td class="p-3 font-bold text-[#1d1d1f]">${a.nama}</td>
+                        <td class="p-3"><span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px] whitespace-nowrap">${a.kelas}</span></td>
+                        <td class="p-3 font-semibold text-slate-800">${a.tajuk}</td>
+                        <td class="p-3 text-slate-600">${a.kategori}</td>
+                        <td class="p-3"><span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold text-[10px]">${a.peringkat}</span></td>
+                        <td class="p-3 text-slate-500 text-[11px]">${a.tarikh || '-'}<br>${a.penganjur || ''}</td>
+                        <td class="p-3 text-center whitespace-nowrap no-print">
+                          <button type="button" onclick="openStuAchModal(${realIdx})" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold">✏️</button>
+                          <button type="button" onclick="deleteStuAch(${realIdx})" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">🗑️</button>
+                        </td>
+                      </tr>`;
+                    }).join('')}
+                  </tbody>
+                </table>`}
+          </div></div>`;
+        return;
+      }
+
+      if (curKuriSub === 'pencapaian') {
+        main.innerHTML = `<div>${subNav}
+          <div class="apple-card rounded-3xl p-6 text-center space-y-2">
+            <h3 class="text-lg font-bold text-[#1d1d1f]">Rekod Pencapaian Murid MBPK</h3>
+            <p class="text-xs text-slate-500">Belum ada rekod pencapaian murid dimasukkan.</p>
+          </div></div>`;
+        return;
+      }
+
+      const filtered = curProfClass === 'all' ? studentProfiles : studentProfiles.filter(s => s.kelas === curProfClass);
+      main.innerHTML = `<div>${subNav}
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-[#1d1d1f]">Senarai &amp; Profil Murid MBPK (${filtered.length})</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Rekod lengkap 35 murid PPKI SK Kesang Tua.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <select onchange="curProfClass=this.value;renderKurikulumTab(document.getElementById('mainContent'))" class="px-3 py-1.5 rounded-full border border-slate-200 text-xs bg-white font-semibold">
+              <option value="all" ${curProfClass === 'all' ? 'selected' : ''}>Semua Kelas</option>
+              <option value="1 Inovatif" ${curProfClass === '1 Inovatif' ? 'selected' : ''}>1 Inovatif</option>
+              <option value="1 Kreatif" ${curProfClass === '1 Kreatif' ? 'selected' : ''}>1 Kreatif</option>
+              <option value="2 Efektif" ${curProfClass === '2 Efektif' ? 'selected' : ''}>2 Efektif</option>
+              <option value="4 Generatif" ${curProfClass === '4 Generatif' ? 'selected' : ''}>4 Generatif</option>
+            </select>
+            <button type="button" onclick="openStudentModal(-1)" class="px-4 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">➕ Tambah Murid</button>
+          </div>
+        </div>
+        <div class="apple-card rounded-3xl overflow-x-auto">
+          <table class="w-full min-w-[760px] text-xs text-left">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3 text-center w-12">BIL</th>
+                <th class="p-3">NAMA MURID</th>
+                <th class="p-3 w-28">KELAS</th>
+                <th class="p-3">NO. OKU / KATEGORI</th>
+                <th class="p-3">NO. TELEFON WARIS</th>
+                <th class="p-3 text-center w-24 no-print">TINDAKAN</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${filtered.map((s, i) => {
+                const realIdx = studentProfiles.indexOf(s);
+                return `<tr class="hover:bg-slate-50/70">
+                  <td class="p-3 text-center text-slate-400 font-semibold">${i + 1}</td>
+                  <td class="p-3">
+                    <div class="font-bold text-[#1d1d1f]">${s.name}</div>
+                    <div class="text-[11px] text-slate-400">${s.ic || '-'} &bull; ${s.dob || '-'}</div>
+                  </td>
+                  <td class="p-3"><span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px] whitespace-nowrap">${s.kelas}</span></td>
+                  <td class="p-3">
+                    <div class="font-semibold text-slate-700">${s.masalah || '-'}</div>
+                    <div class="text-[11px] text-slate-400">${s.oku || '-'}</div>
+                  </td>
+                  <td class="p-3 text-slate-600">${s.tel || '-'}</td>
+                  <td class="p-3 text-center whitespace-nowrap no-print">
+                    <button type="button" onclick="openStudentModal(${realIdx})" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold">✏️</button>
+                    <button type="button" onclick="deleteStudent(${realIdx})" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">🗑️</button>
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div></div>`;
+    }
+
+    function openStudentModal(idx) {
+      const m = document.getElementById('studentModal');
+      document.getElementById('stuEditIndex').value = idx;
+      if (idx >= 0 && studentProfiles[idx]) {
+        const s = studentProfiles[idx];
+        document.getElementById('studentModalTitle').textContent = 'Kemaskini Maklumat Murid';
+        document.getElementById('stuName').value = s.name || '';
+        document.getElementById('stuNoDaftar').value = s.noDaftar || '';
+        document.getElementById('stuKelas').value = s.kelas || '1 Inovatif';
+        document.getElementById('stuIc').value = s.ic || '';
+        document.getElementById('stuDob').value = s.dob || '';
+        document.getElementById('stuOku').value = s.oku || '';
+        document.getElementById('stuMasalah').value = s.masalah || '';
+        document.getElementById('stuBsn').value = s.bsn || '';
+        document.getElementById('stuTel').value = s.tel || '';
+        document.getElementById('stuAlamat').value = s.alamat || '';
+      } else {
+        document.getElementById('studentModalTitle').textContent = 'Tambah Murid Baharu';
+        ['stuName','stuNoDaftar','stuIc','stuDob','stuOku','stuMasalah','stuBsn','stuTel','stuAlamat'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('stuKelas').value = '1 Inovatif';
+      }
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeStudentModal() {
+      const m = document.getElementById('studentModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function saveStudent(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('stuEditIndex').value, 10);
+      const data = {
+        name: document.getElementById('stuName').value.trim().toUpperCase(),
+        noDaftar: document.getElementById('stuNoDaftar').value.trim(),
+        kelas: document.getElementById('stuKelas').value,
+        ic: document.getElementById('stuIc').value.trim(),
+        dob: document.getElementById('stuDob').value.trim(),
+        oku: document.getElementById('stuOku').value.trim(),
+        masalah: document.getElementById('stuMasalah').value.trim().toUpperCase(),
+        bsn: document.getElementById('stuBsn').value.trim(),
+        tel: document.getElementById('stuTel').value.trim(),
+        alamat: document.getElementById('stuAlamat').value.trim()
+      };
+      if (idx >= 0) { studentProfiles[idx] = data; showToast('Maklumat murid dikemaskini!'); }
+      else { studentProfiles.push(data); showToast('Murid baharu ditambah!'); }
+      closeStudentModal();
+      renderKurikulumTab(document.getElementById('mainContent'));
+    }
+    function deleteStudent(idx) {
+      studentProfiles.splice(idx, 1);
+      showToast('Rekod murid dipadam.');
+      renderKurikulumTab(document.getElementById('mainContent'));
+    }
+
+    function openRptModal(idx) {
+      const m = document.getElementById('rptModal');
+      document.getElementById('rptEditIdx').value = idx;
+      if (idx >= 0 && rptDskpList[idx]) {
+        const r = rptDskpList[idx];
+        document.getElementById('rptModalTitle').textContent = 'Kemaskini RPT / DSKP';
+        document.getElementById('rptJenis').value = r.jenis || 'RPT';
+        document.getElementById('rptTahun').value = r.tahun || 'Tahun 1';
+        document.getElementById('rptSubjek').value = r.subjek || '';
+        document.getElementById('rptLink').value = r.link || '';
+      } else {
+        document.getElementById('rptModalTitle').textContent = 'Tambah RPT / DSKP';
+        document.getElementById('rptJenis').value = 'RPT';
+        document.getElementById('rptTahun').value = 'Tahun 1';
+        document.getElementById('rptSubjek').value = '';
+        document.getElementById('rptLink').value = '';
+      }
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeRptModal() {
+      const m = document.getElementById('rptModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function saveRptItem(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('rptEditIdx').value, 10);
+      const data = {
+        jenis: document.getElementById('rptJenis').value,
+        tahun: document.getElementById('rptTahun').value,
+        subjek: document.getElementById('rptSubjek').value.trim(),
+        link: document.getElementById('rptLink').value.trim()
+      };
+      if (idx >= 0) { rptDskpList[idx] = data; showToast('Dokumen dikemaskini!'); }
+      else { rptDskpList.push(data); showToast('Dokumen RPT/DSKP ditambah!'); }
+      closeRptModal();
+      renderKurikulumTab(document.getElementById('mainContent'));
+    }
+    function deleteRptItem(idx) {
+      rptDskpList.splice(idx, 1);
+      showToast('Dokumen dipadam.');
+      renderKurikulumTab(document.getElementById('mainContent'));
+    }
+
+    function openStuAchModal(idx) {
+      const m = document.getElementById('stuAchModal');
+      const sel = document.getElementById('saMurid');
+      sel.innerHTML = studentProfiles.map(s => `<option value="${s.name}">${s.name} (${s.kelas})</option>`).join('');
+      document.getElementById('saEditIdx').value = idx;
+      if (idx >= 0 && studentAchievements[idx]) {
+        const a = studentAchievements[idx];
+        document.getElementById('stuAchModalTitle').textContent = 'Kemaskini Pencapaian Murid';
+        sel.value = a.nama;
+        document.getElementById('saTajuk').value = a.tajuk || '';
+        document.getElementById('saKategori').value = a.kategori || 'Akademik';
+        document.getElementById('saPeringkat').value = a.peringkat || 'Sekolah';
+        document.getElementById('saTarikh').value = a.tarikh || '';
+        document.getElementById('saPenganjur').value = a.penganjur || '';
+      } else {
+        document.getElementById('stuAchModalTitle').textContent = 'Rekod Pencapaian Murid';
+        document.getElementById('saTajuk').value = '';
+        document.getElementById('saKategori').value = 'Akademik';
+        document.getElementById('saPeringkat').value = 'Sekolah';
+        document.getElementById('saTarikh').value = new Date().toISOString().split('T')[0];
+        document.getElementById('saPenganjur').value = '';
+      }
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeStuAchModal() {
+      const m = document.getElementById('stuAchModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function saveStuAch(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('saEditIdx').value, 10);
+      const nama = document.getElementById('saMurid').value;
+      const stu = studentProfiles.find(s => s.name === nama);
+      const data = {
+        nama,
+        kelas: stu ? stu.kelas : '-',
+        tajuk: document.getElementById('saTajuk').value.trim(),
+        kategori: document.getElementById('saKategori').value,
+        peringkat: document.getElementById('saPeringkat').value,
+        tarikh: document.getElementById('saTarikh').value,
+        penganjur: document.getElementById('saPenganjur').value.trim()
+      };
+      if (idx >= 0) { studentAchievements[idx] = data; showToast('Pencapaian murid dikemaskini!'); }
+      else { studentAchievements.push(data); showToast('Pencapaian murid direkodkan!'); }
+      closeStuAchModal();
+      renderKurikulumTab(document.getElementById('mainContent'));
+    }
+    function deleteStuAch(idx) {
+      studentAchievements.splice(idx, 1);
+      showToast('Rekod pencapaian dipadam.');
+      renderKurikulumTab(document.getElementById('mainContent'));
+    }
+
+    // =========================================================================
+    // TAB HEM (KEHADIRAN HARIAN MURID)
+    // =========================================================================
+    function renderHemTab(main) {
+      const list = curHemClass === 'all' ? studentProfiles : studentProfiles.filter(s => s.kelas === curHemClass);
+      const hadirCount = list.filter(s => attendanceRecords[s.name]?.status === 'hadir').length;
+      const thCount = list.filter(s => attendanceRecords[s.name]?.status === 'th').length;
+      main.innerHTML = `<div class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-[#1d1d1f]">HEM &amp; Kehadiran Harian Murid</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hadir: <b class="text-emerald-600">${hadirCount}</b> &bull; Tidak Hadir: <b class="text-rose-600">${thCount}</b> &bull; Jumlah: <b>${list.length}</b></p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <select onchange="curHemClass=this.value;renderHemTab(document.getElementById('mainContent'))" class="px-3 py-1.5 rounded-full border border-slate-200 text-xs bg-white font-semibold">
+              <option value="all" ${curHemClass === 'all' ? 'selected' : ''}>Semua Kelas</option>
+              <option value="1 Inovatif" ${curHemClass === '1 Inovatif' ? 'selected' : ''}>1 Inovatif</option>
+              <option value="1 Kreatif" ${curHemClass === '1 Kreatif' ? 'selected' : ''}>1 Kreatif</option>
+              <option value="2 Efektif" ${curHemClass === '2 Efektif' ? 'selected' : ''}>2 Efektif</option>
+              <option value="4 Generatif" ${curHemClass === '4 Generatif' ? 'selected' : ''}>4 Generatif</option>
+            </select>
+            <button type="button" onclick="markAllHadir()" class="px-4 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">✅ Tandakan Semua Hadir</button>
+          </div>
+        </div>
+        <div class="apple-card rounded-3xl overflow-x-auto">
+          <table class="w-full min-w-[680px] text-xs text-left">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3 text-center w-12">BIL</th>
+                <th class="p-3">NAMA MURID</th>
+                <th class="p-3 w-28">KELAS</th>
+                <th class="p-3 w-40 text-center">STATUS</th>
+                <th class="p-3">CATATAN / SEBAB</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${list.map((s, i) => {
+                const rec = attendanceRecords[s.name] || { status: '', note: '' };
+                const safeName = s.name.replace(/'/g, "\\'");
+                return `<tr class="hover:bg-slate-50/70">
+                  <td class="p-3 text-center text-slate-400 font-semibold">${i + 1}</td>
+                  <td class="p-3 font-bold text-[#1d1d1f]">${s.name}</td>
+                  <td class="p-3"><span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px] whitespace-nowrap">${s.kelas}</span></td>
+                  <td class="p-3 text-center whitespace-nowrap">
+                    <button type="button" onclick="setAtt('${safeName}','hadir')" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${rec.status === 'hadir' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Hadir</button>
+                    <button type="button" onclick="setAtt('${safeName}','th')" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${rec.status === 'th' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">TH</button>
+                  </td>
+                  <td class="p-3"><input type="text" value="${rec.note || ''}" onchange="setAttNote('${safeName}', this.value)" placeholder="cth: Demam / MC" class="w-full px-2.5 py-1 rounded-lg border border-slate-200 text-xs"></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div></div>`;
+    }
+    function setAtt(name, status) {
+      if (!attendanceRecords[name]) attendanceRecords[name] = { status: '', note: '' };
+      attendanceRecords[name].status = status;
+      renderHemTab(document.getElementById('mainContent'));
+    }
+    function setAttNote(name, note) {
+      if (!attendanceRecords[name]) attendanceRecords[name] = { status: '', note: '' };
+      attendanceRecords[name].note = note;
+    }
+    function markAllHadir() {
+      const list = curHemClass === 'all' ? studentProfiles : studentProfiles.filter(s => s.kelas === curHemClass);
+      list.forEach(s => { attendanceRecords[s.name] = { status: 'hadir', note: '' }; });
+      showToast('Semua murid ditandakan Hadir!');
+      renderHemTab(document.getElementById('mainContent'));
+    }
+
+    // =========================================================================
+    // TAB KOKURIKULUM
+    // =========================================================================
+    function renderKokurikulumTab(main) {
+      const subBtn = (id, label) => `<button type="button" onclick="curKokoSub='${id}';renderKokurikulumTab(document.getElementById('mainContent'))" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${curKokoSub === id ? 'bg-[#1d1d1f] text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">${label}</button>`;
+      const list = kokoRecords[curKokoSub] || [];
+      main.innerHTML = `<div class="space-y-5">
+        <div class="flex flex-wrap gap-2 no-print">
+          ${subBtn('beruniform', '🏕️ Pengakap (Tahap 2)')}
+          ${subBtn('kelab', '🎨 Kelab & Persatuan')}
+          ${subBtn('sukan', '⚽ Sukan & Permainan')}
+          ${subBtn('sijil', '📜 Sijil & Pencapaian')}
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-[#1d1d1f]">Pengurusan Kokurikulum PPKI</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Rekod perjumpaan mingguan, kehadiran dan pencapaian.</p>
+          </div>
+          <button type="button" onclick="openKokoModal(-1)" class="px-4 py-2 rounded-full bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 no-print">➕ Tambah Rekod</button>
+        </div>
+        <div class="apple-card rounded-3xl p-4 sm:p-6 divide-y divide-slate-100 text-xs">
+          ${list.length === 0 ? `<div class="py-8 text-center text-slate-400">Belum ada rekod bagi kategori ini. Klik <b>➕ Tambah Rekod</b> untuk bermula.</div>` :
+            list.map((r, i) => `
+              <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-[#1d1d1f]">${r.tajuk}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${r.tarikh} &bull; ${r.unit} &bull; ${r.guru || '-'} &bull; <span class="font-semibold text-indigo-700">${r.status || '-'}</span></div>
+                  ${r.catatan ? `<div class="text-[11px] text-slate-400 mt-0.5">${r.catatan}</div>` : ''}
+                </div>
+                <div class="flex gap-1.5 no-print">
+                  <button type="button" onclick="openKokoModal(${i})" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-semibold">✏️</button>
+                  <button type="button" onclick="kokoRecords[curKokoSub].splice(${i},1);renderKokurikulumTab(document.getElementById('mainContent'))" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold">🗑️</button>
+                </div>
+              </div>`).join('')}
+        </div></div>`;
+    }
+    function openKokoModal(idx) {
+      const m = document.getElementById('kokoModal');
+      document.getElementById('kokoEditIdx').value = idx;
+      const list = kokoRecords[curKokoSub] || [];
+      if (idx >= 0 && list[idx]) {
+        const r = list[idx];
+        document.getElementById('kokoModalTitle').textContent = 'Kemaskini Rekod Kokurikulum';
+        document.getElementById('kokoTarikh').value = r.tarikh || '';
+        document.getElementById('kokoUnit').value = r.unit || '';
+        document.getElementById('kokoTajuk').value = r.tajuk || '';
+        document.getElementById('kokoGuru').value = r.guru || '';
+        document.getElementById('kokoStatus').value = r.status || '';
+        document.getElementById('kokoCatatan').value = r.catatan || '';
+      } else {
+        document.getElementById('kokoModalTitle').textContent = 'Tambah Rekod Kokurikulum';
+        document.getElementById('kokoTarikh').value = new Date().toISOString().split('T')[0];
+        ['kokoUnit','kokoTajuk','kokoGuru','kokoStatus','kokoCatatan'].forEach(id => document.getElementById(id).value = '');
+      }
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeKokoModal() {
+      const m = document.getElementById('kokoModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function saveKoko(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('kokoEditIdx').value, 10);
+      const data = {
+        tarikh: document.getElementById('kokoTarikh').value,
+        unit: document.getElementById('kokoUnit').value.trim(),
+        tajuk: document.getElementById('kokoTajuk').value.trim(),
+        guru: document.getElementById('kokoGuru').value.trim(),
+        status: document.getElementById('kokoStatus').value.trim(),
+        catatan: document.getElementById('kokoCatatan').value.trim()
+      };
+      if (!kokoRecords[curKokoSub]) kokoRecords[curKokoSub] = [];
+      if (idx >= 0) { kokoRecords[curKokoSub][idx] = data; showToast('Rekod kokurikulum dikemaskini!'); }
+      else { kokoRecords[curKokoSub].push(data); showToast('Rekod kokurikulum ditambah!'); }
+      closeKokoModal();
+      renderKokurikulumTab(document.getElementById('mainContent'));
+    }
+
+    // =========================================================================
+    // TAB GURU & PPM (DENGAN GAMBAR & BUTANG KEMASKINI PROFIL)
+    // =========================================================================
+    function renderGuruPpmTab(main) {
+      main.innerHTML = `<div class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-[#1d1d1f]">Direktori &amp; Profil Guru &amp; PPM</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">4 Guru Pendidikan Khas &amp; 2 Pembantu Pengurusan Murid SK Kesang Tua.</p>
+          </div>
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-full bg-[#1d1d1f] text-white text-xs font-semibold hover:bg-slate-800 no-print">🖨️ Cetak Direktori</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${teamMembers.map((m, i) => `
+            <div class="apple-card rounded-3xl p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br ${m.bg} border-2 ${m.ring} shrink-0 flex items-center justify-center font-bold text-slate-700">
+                  ${m.photo ? `<img src="${m.photo}" alt="${m.name}" class="w-full h-full object-cover object-top">` : m.initials}
+                </div>
+                <div>
+                  <div class="font-bold text-sm text-[#1d1d1f] leading-snug">${m.name}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${m.role}</div>
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-600 space-y-1 border-t border-slate-100 pt-3">
+                <div><span class="font-bold text-slate-700">Gred:</span> ${m.gred || '-'}</div>
+                <div><span class="font-bold text-slate-700">Tarikh Berkhidmat:</span> ${m.tarikh || '-'}</div>
+                <div><span class="font-bold text-slate-700">Kelulusan:</span> ${m.kelulusan || '-'}</div>
+                <div><span class="font-bold text-slate-700">Opsyen:</span> ${m.opsyen || '-'}</div>
+                <div><span class="font-bold text-slate-700">Tel:</span> ${m.tel || '-'}</div>
+                <div><span class="font-bold text-slate-700">E-mel:</span> ${m.email || '-'}</div>
+              </div>
+              <div class="flex justify-end no-print">
+                <button type="button" onclick="openStaffProfileModal(${i})" class="px-3.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-[11px]">✏️ Kemaskini</button>
+              </div>
+            </div>`).join('')}
+        </div></div>`;
+    }
+    function openStaffProfileModal(idx) {
+      const m = teamMembers[idx];
+      if (!m) return;
+      document.getElementById('spIdx').value = idx;
+      document.getElementById('spName').value = m.name || '';
+      document.getElementById('spRole').value = m.role || '';
+      document.getElementById('spGred').value = m.gred || '';
+      document.getElementById('spTarikh').value = m.tarikh || '';
+      document.getElementById('spKelulusan').value = m.kelulusan || '';
+      document.getElementById('spOpsyen').value = m.opsyen || '';
+      document.getElementById('spTel').value = m.tel || '';
+      document.getElementById('spEmail').value = m.email || '';
+      const modal = document.getElementById('staffProfileModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeStaffProfileModal() {
+      const modal = document.getElementById('staffProfileModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+    function saveStaffProfile(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('spIdx').value, 10);
+      if (idx < 0 || !teamMembers[idx]) return;
+      Object.assign(teamMembers[idx], {
+        name: document.getElementById('spName').value.trim(),
+        role: document.getElementById('spRole').value.trim(),
+        gred: document.getElementById('spGred').value.trim(),
+        tarikh: document.getElementById('spTarikh').value,
+        kelulusan: document.getElementById('spKelulusan').value.trim(),
+        opsyen: document.getElementById('spOpsyen').value.trim(),
+        tel: document.getElementById('spTel').value.trim(),
+        email: document.getElementById('spEmail').value.trim()
+      });
+      closeStaffProfileModal();
+      showToast('Profil staf berjaya dikemaskini!');
+      renderGuruPpmTab(document.getElementById('mainContent'));
     }
 
     // Mula dengan tab Utama apabila halaman siap dimuatkan
