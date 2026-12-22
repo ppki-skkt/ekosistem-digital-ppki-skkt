@@ -89,10 +89,24 @@
       border-color: #fde047;
     }
     .apple-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      border: 2.5px solid #1e1b4b;
+      box-shadow: 0 5px 0 #1e1b4b, 0 12px 24px -10px rgba(30, 27, 75, 0.2);
+    }
+    .neo-card-btn {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2.5px solid #1e1b4b;
+      box-shadow: 0 5px 0 #1e1b4b;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .neo-card-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #1e1b4b;
+    }
+    .neo-card-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #1e1b4b;
     }
     .liquid-glass {
       background: rgba(255, 255, 255, 0.48);
@@ -295,6 +309,9 @@
         </div>
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Tajuk / Perjumpaan / Nama Murid *</label>
+          <select id="kokoTajukPreset" onchange="applyKokoPreset(this.value)" class="w-full px-3 py-2 mb-1.5 rounded-xl border border-indigo-200 bg-indigo-50/50 text-indigo-900 font-semibold focus:outline-none">
+            <option value="">-- Pilih 20 Topik Modul Pengakap MBPK (Pilihan Pantas) --</option>
+          </select>
           <input type="text" id="kokoTajuk" required placeholder="cth: Perjumpaan Mingguan Kali Ke-1 (Kawad Kaki)" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none">
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -308,14 +325,28 @@
           </div>
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Catatan / Refleksi Ringkas</label>
-          <textarea id="kokoCatatan" rows="2" placeholder="Catatan aktiviti atau pencapaian..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none"></textarea>
+          <label class="block font-semibold text-slate-700 mb-1">Catatan / Refleksi</label>
+          <textarea id="kokoCatatan" rows="3" placeholder="cth: Aktiviti berjalan lancar dan murid memberi kerjasama yang baik." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-3">
           <button type="button" onclick="closeKokoModal()" class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">Batal</button>
-          <button type="submit" class="px-5 py-2 rounded-full bg-[#1d1d1f] text-white font-bold hover:bg-slate-800">Simpan Rekod</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#1d1d1f] text-white font-semibold hover:bg-slate-800">Simpan Rekod</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Cetak Laporan Perjumpaan Mingguan Pengakap -->
+  <div id="kokoPrintModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-2xl p-6 sm:p-8 shadow-2xl border border-slate-200 my-auto">
+      <div class="flex items-center justify-between mb-4 no-print">
+        <h3 class="text-base font-bold text-[#1d1d1f]">Pratonton Laporan Perjumpaan Mingguan</h3>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-1.5 rounded-full bg-[#1d1d1f] text-white text-xs font-bold hover:bg-slate-800">🖨️ Cetak / PDF</button>
+          <button type="button" onclick="closeKokoPrintModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold">&times;</button>
+        </div>
+      </div>
+      <div id="kokoPrintContent" class="text-xs text-[#1d1d1f]"></div>
     </div>
   </div>
 
@@ -602,12 +633,12 @@
     let carouselTimer = null;
 
     const teamMembers = [
-      { name: 'EN. ROHAIZI BIN ISMAIL', role: 'Penyelaras PPKI & Guru Kelas 4 Generatif', initials: 'RI', bg: 'from-blue-100 to-indigo-100', ring: 'border-blue-300', photo: 'https://drive.google.com/thumbnail?id=13Vt_iau3Aig7kaVz8qCyV80mZ99vE9dT&sz=w400' },
-      { name: 'PN. NORZAITIE AYU BINTI ZAIMI', role: 'Guru Kelas 1 Inovatif', initials: 'NZ', bg: 'from-pink-100 to-rose-100', ring: 'border-pink-300', photo: 'https://drive.google.com/thumbnail?id=1D4hrXxMkZqOoY7-rnMRcrepRS0Qe7w9l&sz=w400' },
-      { name: 'CIK NUR INAS FATHINI BINTI BADRUL HISHAM', role: 'Guru Kelas 1 Kreatif', initials: 'NI', bg: 'from-emerald-100 to-teal-100', ring: 'border-emerald-300', photo: 'https://drive.google.com/thumbnail?id=1vVQMUm-dpdEe7axfMiRA_cuDp9x6twUk&sz=w400' },
-      { name: 'PN. NOR AZWIN BINTI AZLAN', role: 'Guru Kelas 2 Efektif', initials: 'NA', bg: 'from-amber-100 to-yellow-100', ring: 'border-amber-300', photo: 'https://drive.google.com/thumbnail?id=1LIZPjFAQH28qYH1TfANJ7mNtAFF3oPjN&sz=w400' },
-      { name: 'PN. NURUL EMARINA', role: 'Pembantu Pengurusan Murid (PPM)', initials: 'NE', bg: 'from-violet-100 to-purple-100', ring: 'border-violet-300', photo: 'https://drive.google.com/thumbnail?id=1KX435zieg7iwD7hdsMvYzMgFslja8a9I&sz=w400' },
-      { name: 'PN. SUMITRA', role: 'Pembantu Pengurusan Murid (PPM)', initials: 'SM', bg: 'from-sky-100 to-cyan-100', ring: 'border-sky-300', photo: 'https://drive.google.com/thumbnail?id=15ISUGXUbDlICKpsBxQNPZNn6STpdnr9D&sz=w400' }
+      { name: 'EN. ROHAIZI BIN ISMAIL', role: 'Penyelaras PPKI & Guru Kelas 4 Generatif', initials: 'RI', bg: 'from-blue-100 to-indigo-100', ring: 'border-blue-300', photo: 'https://drive.google.com/thumbnail?id=1CC97xCZSVSBiCf0-cvB-d3W3mUCx5VVW&sz=w400' },
+      { name: 'PN. NORZAITIE AYU BINTI ZAIMI', role: 'Guru Kelas 1 Inovatif', initials: 'NZ', bg: 'from-pink-100 to-rose-100', ring: 'border-pink-300', photo: 'https://drive.google.com/thumbnail?id=1AI3GkMfa6ysmXEDMeDVfq9t6SG-Sp5Px&sz=w400' },
+      { name: 'CIK NUR INAS FATHINI BINTI BADRUL HISHAM', role: 'Guru Kelas 1 Kreatif', initials: 'NI', bg: 'from-emerald-100 to-teal-100', ring: 'border-emerald-300', photo: 'https://drive.google.com/thumbnail?id=1yccVQ3ZFd8GWFnNVJ55GzB1Bxc3lDmAs&sz=w400' },
+      { name: 'PN. NOR AZWIN BINTI AZLAN', role: 'Guru Kelas 2 Efektif', initials: 'NA', bg: 'from-amber-100 to-yellow-100', ring: 'border-amber-300', photo: 'https://drive.google.com/thumbnail?id=1TivC3HgVeRI7u1d-kDf_22MoldD5xuv-&sz=w400' },
+      { name: 'PN. NURUL EMARINA BINTI AHMAD', role: 'Pembantu Pengurusan Murid (PPM)', initials: 'NE', bg: 'from-violet-100 to-purple-100', ring: 'border-violet-300', photo: 'https://drive.google.com/thumbnail?id=1bjjM-A8YQXSFhD-qyIuPG2ZDliIV8Q7J&sz=w400' },
+      { name: 'PN. SUMITRA A/P SERIDARAN', role: 'Pembantu Pengurusan Murid (PPM)', initials: 'SM', bg: 'from-sky-100 to-cyan-100', ring: 'border-sky-300', photo: 'https://drive.google.com/thumbnail?id=1pBfBwLvZi9G_gdjPQ8o6W2jMyyyF-LFn&sz=w400' }
     ];
 
     const studentProfiles = [
@@ -664,53 +695,74 @@
     const staffAchievements = [];
     const kokoRecords = {
       beruniform: [
-        { tarikh: '2027-01-20', unit: 'Pengakap Pendidikan Khas', tajuk: 'Perjumpaan Mingguan (Khusus Murid Tahap 2 - 4 Generatif)', guru: 'En. Rohaizi Ismail', status: '10/10 Murid', catatan: 'Penglibatan khusus murid Tahap 2.' }
+        { tarikh: '2027-01-20', unit: 'Pengakap Pendidikan Khas', tajuk: 'Perjumpaan Mingguan Kali Ke-1: Pendaftaran & Pengenalan Pengakap', guru: 'En. Rohaizi bin Ismail', status: '10/10 Murid', catatan: 'Penglibatan khusus murid Tahap 2 (4 Generatif).' }
       ],
       kelab: [],
       sukan: [],
       sijil: []
     };
 
-    const subjColors = {
-      'BM': 'bg-indigo-100 text-indigo-800',
-      'BI': 'bg-rose-100 text-rose-800',
-      'MT': 'bg-emerald-100 text-emerald-800',
-      'PKH': 'bg-violet-100 text-violet-800',
-      'PJK': 'bg-sky-100 text-sky-800',
-      'PAI/MORAL': 'bg-teal-100 text-teal-800',
-      'PSV': 'bg-pink-100 text-pink-800',
-      'MZK': 'bg-fuchsia-100 text-fuchsia-800',
-      'PSSAS': 'bg-lime-100 text-lime-800',
-      'KH': 'bg-orange-100 text-orange-800',
-      'TMK': 'bg-cyan-100 text-cyan-800',
-      'PER': 'bg-amber-100 text-amber-800',
-      'PKR': 'bg-yellow-100 text-yellow-800',
-      'REHAT': 'bg-slate-200 text-slate-600'
-    };
-
-    function makeEmptyRows(isThn1) {
-      const days = ['ISN', 'SEL', 'RAB', 'KHA', 'JUM'];
-      return days.map(h => {
-        const s = isThn1
-          ? [['',''],['',''],['',''],['',''],['PKR',''],['REHAT',''],['',''],['',''],['',''],['',''],['',''],['','']]
-          : [['',''],['',''],['',''],['',''],['REHAT',''],['',''],['',''],['',''],['',''],['',''],['','']];
-        return { h, s };
-      });
-    }
-
-    const jadualData = {
-      '1 Inovatif': { guru: 'Pn. Norzaitie Ayu binti Zaimi', isThn1: true, rows: makeEmptyRows(true) },
-      '1 Kreatif': { guru: 'Cik Nur Inas Fathini binti Badrul Hisham', isThn1: true, rows: makeEmptyRows(true) },
-      '2 Efektif': { guru: 'Pn. Nor Azwin binti Azlan', isThn1: false, rows: makeEmptyRows(false) },
-      '4 Generatif': { guru: 'En. Rohaizi bin Ismail', isThn1: false, rows: makeEmptyRows(false) }
-    };
-
+    const pengakapTopicsMBPK = [
+      'Minggu 1: Pendaftaran, Pengenalan & Pakaian Seragam Pengakap',
+      'Minggu 2: Prinsip Rukun Negara & Hormat Bendera',
+      'Minggu 3: Lambang Pengakap Malaysia & Dunia',
+      'Minggu 4: Persetiaan Pengakap & Undang-Undang Pengakap',
+      'Minggu 5: Hormat, Isyarat & Cogan Kata Pengakap',
+      'Minggu 6: Sejarah Pengasas Pengakap (Lord Baden-Powell)',
+      'Minggu 7: Sejarah Ringkas Pengakap di Malaysia',
+      'Minggu 8: Laung Agung & Asas Kawad Kaki Statik',
+      'Minggu 9: Asas Kawad Kaki Dinamik',
+      'Minggu 10: Simpulan & Ikatan (Buku Sila & Bunga Geti)',
+      'Minggu 11: Simpulan & Ikatan (Simpul Manuk & Tindih Kasih)',
+      'Minggu 12: Asas Pertolongan Cemas & Peti Pertolongan Cemas',
+      'Minggu 13: Asas Balutan Anduh & Luka Ringan',
+      'Minggu 14: Kesihatan & Kebersihan Diri (Pengurusan Diri)',
+      'Minggu 15: Permainan Pengakap & Aktiviti Kumpulan',
+      'Minggu 16: Nyanyian Lagu-Lagu Pengakap',
+      'Minggu 17: Asas Mendirikan Khemah & Keselamatan',
+      'Minggu 18: Kemahiran Memasak Ringkas (Snek / Roti)',
+      'Minggu 19: Khidmat Masyarakat & Sayangi Alam Sekitar',
+      'Minggu 20: Ujian Lencana Keahlian & Majlis Penutupan'
+    ];
     const guruBertugasOrder = [
       'EN. ROHAIZI BIN ISMAIL',
-      'PN. NOR AZWIN BINTI AZLAN',
       'PN. NORZAITIE AYU BINTI ZAIMI',
-      'CIK NUR INAS FATHINI BINTI BADRUL HISHAM'
+      'CIK NUR INAS FATHINI BINTI BADRUL HISHAM',
+      'PN. NOR AZWIN BINTI AZLAN'
     ];
+    const subjColors = {
+      BM: 'bg-blue-50 text-blue-800 border-blue-200',
+      BI: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+      MT: 'bg-amber-50 text-amber-800 border-amber-200',
+      PKH: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      PJK: 'bg-rose-50 text-rose-800 border-rose-200',
+      'PAI/MORAL': 'bg-teal-50 text-teal-800 border-teal-200',
+      PSV: 'bg-pink-50 text-pink-800 border-pink-200',
+      MZK: 'bg-purple-50 text-purple-800 border-purple-200',
+      PSSAS: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+      KH: 'bg-orange-50 text-orange-800 border-orange-200',
+      TMK: 'bg-sky-50 text-sky-800 border-sky-200',
+      PER: 'bg-violet-50 text-violet-800 border-violet-200',
+      PKR: 'bg-lime-50 text-lime-800 border-lime-200',
+      REHAT: 'bg-slate-200 text-slate-700 border-slate-300 font-bold'
+    };
+    function makeEmptyRows(slotsCount) {
+      return ['ISN', 'SEL', 'RAB', 'KHA', 'JUM'].map(h => ({
+        h,
+        s: Array.from({ length: slotsCount }, (_, idx) => {
+          if (slotsCount === 12 && idx === 5) return ['REHAT', ''];
+          if (slotsCount === 11 && idx === 4) return ['REHAT', ''];
+          if (h === 'ISN' && idx === 0) return ['PER', ''];
+          return ['', ''];
+        })
+      }));
+    }
+    const jadualData = {
+      '1 Inovatif': { guru: 'Pn. Norzaitie Ayu binti Zaimi', isThn1: true, rows: makeEmptyRows(12) },
+      '1 Kreatif': { guru: 'Cik Nur Inas Fathini binti Badrul Hisham', isThn1: true, rows: makeEmptyRows(12) },
+      '2 Efektif': { guru: 'Pn. Nor Azwin binti Azlan', isThn1: false, rows: makeEmptyRows(11) },
+      '4 Generatif': { guru: 'En. Rohaizi bin Ismail', isThn1: false, rows: makeEmptyRows(11) }
+    };
     const jadualBertugas2027 = [
       { m: 1, g: 0, t: '04 JAN – 08 JAN 2027' },
       { m: 2, g: 1, t: '11 JAN – 15 JAN 2027' },
@@ -877,23 +929,23 @@
 
           <!-- Galeri 6 Guru & PPM -->
           <div class="rounded-[2rem] p-4 sm:p-6 bg-white/25 backdrop-blur-xl border border-white/50 shadow-xl">
-            <div id="carouselContent">${buildCarouselHTML()}</div>
-          </div>
-
-          <!-- Grid 6 Kad Direktori Utama PPKI -->
+          <!-- Grid Kad Direktori Utama PPKI (Gaya Neo-Brutalism Bersih & Comel) -->
           <div>
             <div class="flex items-center justify-between mb-3 px-1">
-              <h2 class="font-fun text-lg sm:text-xl font-bold text-[#1d1d1f]">Direktori Utama PPKI</h2>
+              <h2 class="font-fun text-lg sm:text-xl font-bold text-[#1e1b4b]">Direktori Utama PPKI</h2>
+              <span class="px-3 py-1 rounded-full bg-white border-2 border-[#1e1b4b] text-[10px] font-bold text-emerald-700 shadow-[0_2px_0_#1e1b4b]">✓ Sedia Digunakan</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${quickCards.map(c => `
-                <button type="button" onclick="${c.sub ? `openSubTab('${c.tab}','${c.sub}')` : `switchTab('${c.tab}')`}" class="apple-card rounded-3xl p-5 text-left transition hover:-translate-y-1 hover:shadow-xl cursor-pointer group">
-                  <div class="flex items-center justify-between mb-3">
-                    <span class="w-11 h-11 rounded-2xl ${c.badge} flex items-center justify-center text-xl shadow-sm">${c.icon}</span>
-                    <span class="text-xs font-bold text-slate-400 group-hover:text-indigo-600 transition">Buka &rarr;</span>
+                <button type="button" onclick="${c.sub ? `openSubTab('${c.tab}','${c.sub}')` : `switchTab('${c.tab}')`}" class="neo-card-btn rounded-2xl p-4 sm:p-5 text-left cursor-pointer flex items-center gap-4 group">
+                  <span class="w-14 h-14 rounded-2xl ${c.badge} border-2 border-[#1e1b4b] flex items-center justify-center text-2xl shrink-0 shadow-[0_3px_0_#1e1b4b]">${c.icon}</span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="font-fun text-base sm:text-lg font-extrabold text-[#1e1b4b] leading-tight">${c.title}</h3>
+                      <span class="text-xs font-extrabold text-indigo-600 group-hover:translate-x-1 transition">&rarr;</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug line-clamp-2">${c.desc}</p>
                   </div>
-                  <h3 class="font-fun text-base font-bold text-[#1d1d1f]">${c.title}</h3>
-                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">${c.desc}</p>
                 </button>
               `).join('')}
             </div>
@@ -2109,14 +2161,30 @@
                   ${r.catatan ? `<div class="text-[11px] text-slate-400 mt-0.5">${r.catatan}</div>` : ''}
                 </div>
                 <div class="flex gap-1.5 no-print">
+                  <button type="button" onclick="openKokoPrintModal(${i})" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold" title="Cetak Laporan Perjumpaan">🖨️ Laporan</button>
                   <button type="button" onclick="openKokoModal(${i})" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-semibold">✏️</button>
                   <button type="button" onclick="kokoRecords[curKokoSub].splice(${i},1);renderKokurikulumTab(document.getElementById('mainContent'))" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold">🗑️</button>
                 </div>
               </div>`).join('')}
         </div></div>`;
     }
+    function applyKokoPreset(val) {
+      if (val) {
+        document.getElementById('kokoTajuk').value = val;
+        if (!document.getElementById('kokoUnit').value.trim()) {
+          document.getElementById('kokoUnit').value = 'Pengakap Pendidikan Khas';
+        }
+      }
+    }
     function openKokoModal(idx) {
       const m = document.getElementById('kokoModal');
+      const presetSel = document.getElementById('kokoTajukPreset');
+      if (presetSel) {
+        presetSel.innerHTML = `<option value="">-- Pilih 20 Topik Modul Pengakap MBPK (Pilihan Pantas) --</option>` +
+          pengakapTopicsMBPK.map(t => `<option value="${t}">${t}</option>`).join('');
+        presetSel.value = '';
+        presetSel.style.display = curKokoSub === 'beruniform' ? 'block' : 'none';
+      }
       document.getElementById('kokoEditIdx').value = idx;
       const list = kokoRecords[curKokoSub] || [];
       if (idx >= 0 && list[idx]) {
@@ -2131,13 +2199,78 @@
       } else {
         document.getElementById('kokoModalTitle').textContent = 'Tambah Rekod Kokurikulum';
         document.getElementById('kokoTarikh').value = new Date().toISOString().split('T')[0];
-        ['kokoUnit','kokoTajuk','kokoGuru','kokoStatus','kokoCatatan'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('kokoUnit').value = curKokoSub === 'beruniform' ? 'Pengakap Pendidikan Khas' : '';
+        ['kokoTajuk','kokoGuru','kokoStatus','kokoCatatan'].forEach(id => document.getElementById(id).value = '');
       }
       m.classList.remove('hidden'); m.classList.add('flex');
     }
+    function openKokoPrintModal(idx) {
+      const list = kokoRecords[curKokoSub] || [];
+      const r = list[idx];
+      if (!r) return;
+      const box = document.getElementById('kokoPrintContent');
+      box.innerHTML = `
+        <div class="border-2 border-slate-800 p-5 sm:p-6 rounded-xl space-y-4">
+          <div class="text-center border-b-2 border-slate-800 pb-3">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Program Pendidikan Khas Integrasi (PPKI)</div>
+            <div class="text-base font-extrabold uppercase">SK Kesang Tua, 77000 Jasin, Melaka</div>
+            <div class="text-sm font-bold uppercase mt-1 text-indigo-800">Laporan Perjumpaan Mingguan Kokurikulum</div>
+          </div>
+          <table class="w-full border-collapse border border-slate-400 text-xs">
+            <tbody>
+              <tr>
+                <td class="border border-slate-400 p-2 font-bold bg-slate-50 w-44">UNIT / PASUKAN</td>
+                <td class="border border-slate-400 p-2 font-semibold">${r.unit || '-'}</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 p-2 font-bold bg-slate-50">TARIKH</td>
+                <td class="border border-slate-400 p-2 font-semibold">${formatTarikhBM(r.tarikh)} (${formatHariBM(r.tarikh)})</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 p-2 font-bold bg-slate-50">GURU PEMIMPIN / PENASIHAT</td>
+                <td class="border border-slate-400 p-2 font-semibold">${r.guru || '-'}</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 p-2 font-bold bg-slate-50">KEHADIRAN / PENCAPAIAN</td>
+                <td class="border border-slate-400 p-2 font-semibold">${r.status || '-'}</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 p-2 font-bold bg-slate-50 align-top">TAJUK / AKTIVITI</td>
+                <td class="border border-slate-400 p-2 font-semibold">${r.tajuk || '-'}</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 p-2 font-bold bg-slate-50 align-top h-24">CATATAN / REFLEKSI</td>
+                <td class="border border-slate-400 p-2 align-top">${r.catatan || 'Aktiviti berjalan dengan lancar dan murid memberikan kerjasama yang baik.'}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="grid grid-cols-2 gap-8 pt-8 text-xs font-bold">
+            <div>
+              <div>Disediakan oleh,</div>
+              <div class="mt-10 border-t border-slate-400 pt-1">(${(r.guru || 'GURU PEMIMPIN').toUpperCase()})</div>
+              <div class="text-[10px] font-normal text-slate-500">Guru Pemimpin / Penasihat</div>
+            </div>
+            <div>
+              <div>Disahkan oleh,</div>
+              <div class="mt-10 border-t border-slate-400 pt-1">(PENYELARAS PPKI / GPK KOKURIKULUM)</div>
+              <div class="text-[10px] font-normal text-slate-500">SK Kesang Tua, Jasin, Melaka</div>
+            </div>
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById('kokoPrintModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeKokoPrintModal() {
+      const modal = document.getElementById('kokoPrintModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
     function closeKokoModal() {
       const m = document.getElementById('kokoModal');
-      m.classList.add('hidden'); m.classList.remove('flex');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
     }
     function saveKoko(e) {
       e.preventDefault();
@@ -2151,68 +2284,15 @@
         catatan: document.getElementById('kokoCatatan').value.trim()
       };
       if (!kokoRecords[curKokoSub]) kokoRecords[curKokoSub] = [];
-      if (idx >= 0) { kokoRecords[curKokoSub][idx] = data; showToast('Rekod kokurikulum dikemaskini!'); }
-      else { kokoRecords[curKokoSub].push(data); showToast('Rekod kokurikulum ditambah!'); }
+      if (idx >= 0) {
+        kokoRecords[curKokoSub][idx] = data;
+        showToast('Rekod kokurikulum berjaya dikemaskini!');
+      } else {
+        kokoRecords[curKokoSub].push(data);
+        showToast('Rekod kokurikulum baharu ditambah!');
+      }
       closeKokoModal();
       renderKokurikulumTab(document.getElementById('mainContent'));
-    }
-
-    // =========================================================================
-    // TAB GURU & PPM (DENGAN GAMBAR & BUTANG KEMASKINI PROFIL)
-    // =========================================================================
-    function renderGuruPpmTab(main) {
-      main.innerHTML = `<div class="space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h3 class="text-xl sm:text-2xl font-bold text-[#1d1d1f]">Direktori &amp; Profil Guru &amp; PPM</h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">4 Guru Pendidikan Khas &amp; 2 Pembantu Pengurusan Murid SK Kesang Tua.</p>
-          </div>
-          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-full bg-[#1d1d1f] text-white text-xs font-semibold hover:bg-slate-800 no-print">🖨️ Cetak Direktori</button>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          ${teamMembers.map((m, i) => `
-            <div class="apple-card rounded-3xl p-5 flex flex-col justify-between gap-3">
-              <div class="flex items-center gap-3.5">
-                <div class="w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br ${m.bg} border-2 ${m.ring} shrink-0 flex items-center justify-center font-bold text-slate-700">
-                  ${m.photo ? `<img src="${m.photo}" alt="${m.name}" class="w-full h-full object-cover object-top">` : m.initials}
-                </div>
-                <div>
-                  <div class="font-bold text-sm text-[#1d1d1f] leading-snug">${m.name}</div>
-                  <div class="text-[11px] text-slate-500 mt-0.5">${m.role}</div>
-                </div>
-              </div>
-              <div class="text-[11px] text-slate-600 space-y-1 border-t border-slate-100 pt-3">
-                <div><span class="font-bold text-slate-700">Gred:</span> ${m.gred || '-'}</div>
-                <div><span class="font-bold text-slate-700">Tarikh Berkhidmat:</span> ${m.tarikh || '-'}</div>
-                <div><span class="font-bold text-slate-700">Kelulusan:</span> ${m.kelulusan || '-'}</div>
-                <div><span class="font-bold text-slate-700">Opsyen:</span> ${m.opsyen || '-'}</div>
-                <div><span class="font-bold text-slate-700">Tel:</span> ${m.tel || '-'}</div>
-                <div><span class="font-bold text-slate-700">E-mel:</span> ${m.email || '-'}</div>
-              </div>
-              <div class="flex justify-end no-print">
-                <button type="button" onclick="openStaffProfileModal(${i})" class="px-3.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-[11px]">✏️ Kemaskini</button>
-              </div>
-            </div>`).join('')}
-        </div></div>`;
-    }
-    function openStaffProfileModal(idx) {
-      const m = teamMembers[idx];
-      if (!m) return;
-      document.getElementById('spIdx').value = idx;
-      document.getElementById('spName').value = m.name || '';
-      document.getElementById('spRole').value = m.role || '';
-      document.getElementById('spGred').value = m.gred || '';
-      document.getElementById('spTarikh').value = m.tarikh || '';
-      document.getElementById('spKelulusan').value = m.kelulusan || '';
-      document.getElementById('spOpsyen').value = m.opsyen || '';
-      document.getElementById('spTel').value = m.tel || '';
-      document.getElementById('spEmail').value = m.email || '';
-      const modal = document.getElementById('staffProfileModal');
-      modal.classList.remove('hidden'); modal.classList.add('flex');
-    }
-    function closeStaffProfileModal() {
-      const modal = document.getElementById('staffProfileModal');
-      modal.classList.add('hidden'); modal.classList.remove('flex');
     }
     function saveStaffProfile(e) {
       e.preventDefault();
@@ -2231,6 +2311,84 @@
       closeStaffProfileModal();
       showToast('Profil staf berjaya dikemaskini!');
       renderGuruPpmTab(document.getElementById('mainContent'));
+    }
+
+    // =========================================================================
+    // TAB GURU & PPM (DIREKTORI & PROFIL STAF)
+    // =========================================================================
+    function renderGuruPpmTab(main) {
+      const list = curStaffFilter === 'all'
+        ? teamMembers
+        : teamMembers.filter(m => curStaffFilter === 'ppm' ? m.role.includes('PPM') : !m.role.includes('PPM'));
+      const btnCls = (f) => `px-4 py-1.5 rounded-full text-xs font-semibold transition ${curStaffFilter === f ? 'bg-[#1d1d1f] text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`;
+
+      main.innerHTML = `<div class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-[#1d1d1f]">Direktori Guru &amp; PPM (${list.length})</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Warga pendidik Program Pendidikan Khas Integrasi SK Kesang Tua.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button type="button" onclick="curStaffFilter='all';renderGuruPpmTab(document.getElementById('mainContent'))" class="${btnCls('all')}">Semua (${teamMembers.length})</button>
+            <button type="button" onclick="curStaffFilter='guru';renderGuruPpmTab(document.getElementById('mainContent'))" class="${btnCls('guru')}">Guru (4)</button>
+            <button type="button" onclick="curStaffFilter='ppm';renderGuruPpmTab(document.getElementById('mainContent'))" class="${btnCls('ppm')}">PPM (2)</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${list.map(m => {
+            const realIdx = teamMembers.indexOf(m);
+            const isPpm = m.role.includes('PPM');
+            return `<div class="apple-card rounded-3xl p-5 flex flex-col gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br ${m.bg} border-2 ${m.ring} shrink-0 flex items-center justify-center">
+                  ${m.photo
+                    ? `<img src="${m.photo}" alt="${m.name}" class="w-full h-full object-cover object-top" onerror="this.style.display='none';this.parentElement.textContent='${m.initials}';">`
+                    : `<span class="font-extrabold text-lg text-slate-700">${m.initials}</span>`}
+                </div>
+                <div class="min-w-0">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[9px] font-bold text-white mb-1 ${isPpm ? 'bg-pink-500' : 'bg-indigo-600'}">${isPpm ? 'PPM' : 'GURU'}</span>
+                  <div class="font-bold text-xs sm:text-sm text-[#1d1d1f] leading-snug">${m.name}</div>
+                  <div class="text-[11px] text-slate-500 leading-tight mt-0.5">${m.role}</div>
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-600 space-y-1 border-t border-slate-100 pt-3">
+                <div><span class="font-semibold text-slate-400">Gred:</span> ${m.gred || '-'} &bull; <span class="font-semibold text-slate-400">Opsyen:</span> ${m.opsyen || '-'}</div>
+                <div><span class="font-semibold text-slate-400">Tel:</span> ${m.tel || '-'}</div>
+                <div class="truncate"><span class="font-semibold text-slate-400">E-mel:</span> ${m.email || '-'}</div>
+              </div>
+              <div class="flex justify-end pt-1 no-print">
+                <button type="button" onclick="openStaffProfileModal(${realIdx})" class="px-3.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold">✏️ Kemaskini Profil</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+
+    function openStaffProfileModal(idx) {
+      const m = document.getElementById('staffProfileModal');
+      const s = teamMembers[idx];
+      if (!m || !s) return;
+      document.getElementById('spIdx').value = idx;
+      document.getElementById('staffProfileModalTitle').textContent = 'Kemaskini Profil: ' + s.name;
+      document.getElementById('spName').value = s.name || '';
+      document.getElementById('spRole').value = s.role || '';
+      document.getElementById('spGred').value = s.gred || '';
+      document.getElementById('spTarikh').value = s.tarikh || '';
+      document.getElementById('spKelulusan').value = s.kelulusan || '';
+      document.getElementById('spOpsyen').value = s.opsyen || '';
+      document.getElementById('spTel').value = s.tel || '';
+      document.getElementById('spEmail').value = s.email || '';
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeStaffProfileModal() {
+      const m = document.getElementById('staffProfileModal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
     }
 
     // Mula dengan tab Utama apabila halaman siap dimuatkan
